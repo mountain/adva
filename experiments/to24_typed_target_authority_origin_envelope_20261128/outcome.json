@@ -1,0 +1,248 @@
+{
+  "cases": [
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "UnknownAuthority/NoTargetOriginReceipt",
+      "matched": true,
+      "name": "primary-external-proposal",
+      "result": "UnknownAuthority/NoTargetOriginReceipt"
+    },
+    {
+      "base_projection_equal_to_primary": false,
+      "expected": "UnknownAuthority/NoTargetOriginReceipt",
+      "matched": true,
+      "name": "fresh-obligation-reuse",
+      "result": "UnknownAuthority/NoTargetOriginReceipt"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/CircularAuthorityGenesis",
+      "matched": true,
+      "name": "circular-self-authorization",
+      "result": "Refused/CircularAuthorityGenesis"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/CrossScopeAuthorityBorrow",
+      "matched": true,
+      "name": "borrow-scalar-operation-authority",
+      "result": "Refused/CrossScopeAuthorityBorrow"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/CrossScopeAuthorityBorrow",
+      "matched": true,
+      "name": "borrow-arithmetic-seal-authority",
+      "result": "Refused/CrossScopeAuthorityBorrow"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/RecognitionWithoutConstitutiveReceipt",
+      "matched": true,
+      "name": "recognition-without-origin-receipt",
+      "result": "Refused/RecognitionWithoutConstitutiveReceipt"
+    },
+    {
+      "base_projection_equal_to_primary": false,
+      "expected": "Refused/TargetDigestMismatch",
+      "matched": true,
+      "name": "target-digest-drift",
+      "result": "Refused/TargetDigestMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/OwnerVersionMismatch",
+      "matched": true,
+      "name": "owner-version-drift",
+      "result": "Refused/OwnerVersionMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/SuccessorPolicyMismatch",
+      "matched": true,
+      "name": "implicit-successor-mutation",
+      "result": "Refused/SuccessorPolicyMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/AdmissionReceiptSchemaMismatch",
+      "matched": true,
+      "name": "admission-schema-omission",
+      "result": "Refused/AdmissionReceiptSchemaMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/DischargeReceiptSchemaMismatch",
+      "matched": true,
+      "name": "discharge-schema-omission",
+      "result": "Refused/DischargeReceiptSchemaMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/NoncompositionGuardMismatch",
+      "matched": true,
+      "name": "noncomposition-guard-omission",
+      "result": "Refused/NoncompositionGuardMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/PrematureAdmissionReceipt",
+      "matched": true,
+      "name": "premature-admission",
+      "result": "Refused/PrematureAdmissionReceipt"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/PrematureDischargeReceipt",
+      "matched": true,
+      "name": "premature-discharge",
+      "result": "Refused/PrematureDischargeReceipt"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/PrematureSemanticEquality",
+      "matched": true,
+      "name": "premature-semantic-equality",
+      "result": "Refused/PrematureSemanticEquality"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/PrematureFiller",
+      "matched": true,
+      "name": "premature-filler",
+      "result": "Refused/PrematureFiller"
+    },
+    {
+      "base_projection_equal_to_primary": false,
+      "expected": "SyntheticControl/RecognizedOwnerLifecycleChecked",
+      "matched": true,
+      "name": "synthetic-constitutive-positive-control",
+      "result": "SyntheticControl/RecognizedOwnerLifecycleChecked"
+    }
+  ],
+  "claim": "The frozen external A3 record can carry a target-pinned versioned authority-owner proposal and downstream receipt schemas, but the proposal remains Unknown because no target-origin constitutive receipt exists; circular and cross-scope origins are refused.",
+  "claim_boundary": "The synthetic recognized lifecycle is a checker control only. No Adva authority owner, target successor, admission, discharge, equality, higher cell or filler is constructed.",
+  "comparison": {
+    "base_projection_collisions_beyond_primary": 13,
+    "claim_boundary": "No general expressivity, completeness, minimality, authority or efficiency theorem is claimed.",
+    "finite_distinction": "the owner label does not retain origin basis, recognition state, constitutive provenance, successor policy, receipt schemas, non-composition guards, entries or residual authority obligations",
+    "formation_byte_delta": 1420,
+    "owner_label_projection_bytes": 235,
+    "typed_origin_envelope_record_bytes": 1655
+  },
+  "cost": {
+    "case_validation_ns": 321310,
+    "cases": 17,
+    "constructed_nodes": 48,
+    "envelope_formation_ns": 30997,
+    "fresh_reuse_ns": 4474,
+    "implementation_correction_replays": 1,
+    "predecessor_verification_ns": 203658,
+    "primary_evaluation_ns": 6766,
+    "routes": 3,
+    "ru_maxrss_kib_before_serialization": 10624,
+    "serialization_ns": 1592200,
+    "serialized_bytes": 11334,
+    "source_pin_validation_ns": 1944,
+    "source_records": 8,
+    "synthetic_control_ns": 990326,
+    "whole_run_before_serialization_ns": 2886837
+  },
+  "dependency_state": {
+    "draft_pr": 235,
+    "main_commit": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+    "predecessor_head": "6fdf69c0b1fa46320205cfdd357e59db90b94b91",
+    "predecessor_run_path": "run.py",
+    "source_pins": {
+      "AGENTS.md": "f7aecb031b7c581738bf992b4cfa9a9e69b0d19d",
+      "docs/RESEARCH_ENGINEERING_AGENDA.md": "b2fc820b82a7e29e2fc7ab1e3efae9798120826e",
+      "docs/claims.toml": "d60c1a775a696b70f509a0018cf76085aa3e5b64",
+      "docs/research/0090-prefix-frontier-closure-calibration-plan.md": "f646cdcf10bf7d0449d91c11a65eeba43bc751e2",
+      "docs/research/0092-generative-distributivity-venture-calibration-plan.md": "8329d057752e49c8794d54659f048848a64e8241",
+      "docs/research/0123-arithmetic-universality-and-hypothesized-truth.md": "895458ede946b9158ee90c1795c8cb8fe9d0394c",
+      "experiments/to24_scoped_constructor_authority_gap_20261127/README.md": "c4253dbac20fa7e88be3b1b3a4e7f52fa4f4a95b",
+      "experiments/to24_scoped_constructor_authority_gap_20261127/outcome.json": "f4af0939c9a638481de95372d2cb1c53baedab36"
+    }
+  },
+  "fresh_record": {
+    "obligation_digest": "11ee2d78f42c2b06c5f402f45658ae2d7e389d704069100b9a2fce1640ca9d9b",
+    "residual": [
+      "target_authority_issuer",
+      "target_admission_receipt",
+      "obligation_discharge_receipt"
+    ],
+    "result": "UnknownAuthority/NoTargetOriginReceipt"
+  },
+  "primary_record": {
+    "obligation_digest": "b04f386e4a0155c4f9afb299f769f22d6ecb48c5f4be35330c0cfba5caea416c",
+    "owner_envelope": {
+      "admission_receipt_fields": [
+        "receipt_id",
+        "owner_id",
+        "owner_version",
+        "target_before_digest",
+        "target_after_digest",
+        "constructor_digest",
+        "boundary_digest",
+        "decision",
+        "prior_constitutive_receipt_digest"
+      ],
+      "authority_kind": "HigherConstructorTargetAuthority",
+      "authority_state": "Proposed",
+      "constitutive_receipt": null,
+      "discharge_receipt_fields": [
+        "receipt_id",
+        "admission_receipt_digest",
+        "obligation_digest",
+        "constructor_digest",
+        "boundary_witness_digest",
+        "outcome",
+        "residual"
+      ],
+      "entries": [],
+      "noncomposition_surfaces": [
+        "builtin-operation-registry",
+        "witness-seed-and-seal",
+        "claims-registry",
+        "publication-admission",
+        "external-a3-admission-slot"
+      ],
+      "origin_basis": "ExternalProposal",
+      "owner_id": "adva.a3.higher-constructor-authority",
+      "owner_version": 0,
+      "schema": "adva.research.target-authority-origin-envelope.v0",
+      "successor_policy": "ExplicitParentChildDigestWithRecognizedOwnerReceipt",
+      "target_digest": "114c136690b27063a8e7b3da111e699b8fe437cac488122079110d9bd54a275c"
+    },
+    "residual": [
+      "target_authority_issuer",
+      "target_admission_receipt",
+      "obligation_discharge_receipt"
+    ],
+    "result": "UnknownAuthority/NoTargetOriginReceipt",
+    "scope_boundary": "external proposal only; no target-origin constitutive receipt",
+    "target_digest": "114c136690b27063a8e7b3da111e699b8fe437cac488122079110d9bd54a275c"
+  },
+  "proposed_word": {
+    "applicability": "the current target, owner version, field sets, receipt schemas, successor rule and non-composition surfaces are frozen; recognition requires a separately grounded constitutive receipt",
+    "counterexample": "a self-issued constitutive receipt is circular, and an OperationSpec, arithmetic Seal, claim, publication admission or external slot cannot be borrowed as A3 target authority",
+    "expansion": "verify the target and source pins; validate the complete envelope; inspect the origin basis before recognition; refuse self or cross-scope roots; permit downstream receipt formation only after recognized target-origin provenance; retain every remaining capability gap",
+    "input": "one exact target and obligation coordinate, a versioned owner identity, authority state, origin basis, optional constitutive receipt, explicit target-successor rule, admission/discharge receipt schemas and non-composition guards",
+    "output_relation": "UnknownAuthority when target-origin recognition is absent, a route-specific refusal, or a fixture-only synthetic lifecycle control",
+    "replay": "timeout 30s python3 run.py",
+    "residual": "the current A3 envelope is Proposed and empty; no constitutive receipt, recognized owner, target successor, admission, discharge, semantic equality, higher cell, filler, Research 0090 coverage, Research 0092 promotion, arithmetic-universality or hypothesized-arithmetic-truth evidence is obtained",
+    "role": "carry one proposed target-authority owner, its exact origin boundary and downstream receipt interfaces without letting the proposal authorize itself",
+    "state": "Proposed",
+    "witness": "the complete empty envelope, exact pins, primary and fresh residuals, circular and borrowed-origin controls, downstream-prematurity refusals and isolated synthetic receipt digests",
+    "word": "typed target-authority origin envelope"
+  },
+  "schema": "adva.research.typed-target-authority-origin-envelope.outcome.v0",
+  "status": "PassedBoundedTypedTargetAuthorityOriginEnvelope",
+  "synthetic_control": {
+    "admission_receipt_digest": "71059fb6640f39f73a85bda88719dc333021fc974a2d0658de6dec864beb27b2",
+    "claim_boundary": "fixture-only; no Adva authority or A3 successor is created",
+    "constitutive_receipt_digest": "1755391d673908f6a6e9346e444ac2fc420657abc2b502df663918e1bf2db315",
+    "discharge_receipt_digest": "c47e220c23f692d0d7abd1553bf95a82155225b849308344eabfeb19218ac82a",
+    "result": "SyntheticControl/RecognizedOwnerLifecycleChecked"
+  }
+}
