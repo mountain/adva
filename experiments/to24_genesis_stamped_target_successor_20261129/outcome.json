@@ -1,0 +1,261 @@
+{
+  "cases": [
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "FrozenParent/ExternalProposalRetained",
+      "matched": true,
+      "name": "real-immutable-parent",
+      "result": "FrozenParent/ExternalProposalRetained"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "ProposedSuccessor/GenesisStampedExternalSyntax",
+      "matched": true,
+      "name": "real-genesis-stamped-successor",
+      "result": "ProposedSuccessor/GenesisStampedExternalSyntax"
+    },
+    {
+      "base_projection_equal_to_primary": false,
+      "expected": "ProposedSuccessor/GenesisStampedExternalSyntax",
+      "matched": true,
+      "name": "fresh-parent-reuse",
+      "result": "ProposedSuccessor/GenesisStampedExternalSyntax"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/SameDigestAuthorityRetrofit",
+      "matched": true,
+      "name": "same-digest-retrofit",
+      "result": "Refused/SameDigestAuthorityRetrofit"
+    },
+    {
+      "base_projection_equal_to_primary": false,
+      "expected": "Refused/ParentDigestMismatch",
+      "matched": true,
+      "name": "changed-real-parent",
+      "result": "Refused/ParentDigestMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": false,
+      "expected": "Refused/MissingParentDigest",
+      "matched": true,
+      "name": "missing-parent",
+      "result": "Refused/MissingParentDigest"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/MissingAuthorityOriginEnvelope",
+      "matched": true,
+      "name": "missing-origin-envelope",
+      "result": "Refused/MissingAuthorityOriginEnvelope"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/OwnerVersionMismatch",
+      "matched": true,
+      "name": "owner-version-drift",
+      "result": "Refused/OwnerVersionMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/ConstitutiveRuleMismatch",
+      "matched": true,
+      "name": "constitutive-rule-drift",
+      "result": "Refused/ConstitutiveRuleMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/InvalidSuccessorOrdinal",
+      "matched": true,
+      "name": "zero-successor-ordinal",
+      "result": "Refused/InvalidSuccessorOrdinal"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/NonretroactivityGuardMissing",
+      "matched": true,
+      "name": "missing-nonretroactivity-guard",
+      "result": "Refused/NonretroactivityGuardMissing"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/ImplicitTargetMutation",
+      "matched": true,
+      "name": "implicit-target-mutation",
+      "result": "Refused/ImplicitTargetMutation"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/CrossScopeAuthorityBorrow",
+      "matched": true,
+      "name": "borrow-scalar-authority",
+      "result": "Refused/CrossScopeAuthorityBorrow"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/CrossScopeAuthorityBorrow",
+      "matched": true,
+      "name": "borrow-seal-authority",
+      "result": "Refused/CrossScopeAuthorityBorrow"
+    },
+    {
+      "base_projection_equal_to_primary": false,
+      "expected": "Refused/GenesisReceiptTransplant",
+      "matched": true,
+      "name": "receipt-transplant-to-fresh",
+      "result": "Refused/GenesisReceiptTransplant"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/SuccessorPayloadDigestMismatch",
+      "matched": true,
+      "name": "payload-digest-tamper",
+      "result": "Refused/SuccessorPayloadDigestMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/PrematureNativePromotion",
+      "matched": true,
+      "name": "premature-native-promotion",
+      "result": "Refused/PrematureNativePromotion"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/PrematureFiller",
+      "matched": true,
+      "name": "premature-filler",
+      "result": "Refused/PrematureFiller"
+    }
+  ],
+  "claim": "The frozen external contract distinguishes retaining the existing A3 parent from proposing a distinct genesis-stamped successor, and it refuses retroactive same-digest authority, receipt transplant and borrowed authority.",
+  "claim_boundary": "No native Adva target version, authority, constructor admission, obligation discharge, semantic equality, higher cell or filler is constructed.",
+  "comparison": {
+    "base_projection_collisions_beyond_primary_successor": 13,
+    "claim_boundary": "No general expressivity, minimality, authority, security or efficiency theorem is claimed.",
+    "finite_distinction": "the base projection cannot express immutable versus successor choice, creation-time origin, ordinal, non-retroactivity, payload binding or receipt provenance",
+    "formation_byte_delta": 2105,
+    "parent_owner_projection_bytes": 151,
+    "typed_two_branch_record_bytes": 2256
+  },
+  "cost": {
+    "case_validation_ns": 282665,
+    "cases": 18,
+    "constructed_nodes": 47,
+    "fresh_reuse_formation_and_validation_ns": 128913,
+    "immutable_branch_ns": 912,
+    "implementation_correction_replays": 0,
+    "predecessor_verification_ns": 367874,
+    "routes": 2,
+    "ru_maxrss_kib_before_serialization": 10368,
+    "serialization_ns": 514784,
+    "serialized_bytes": 12389,
+    "source_pin_validation_ns": 1562,
+    "source_records": 8,
+    "successor_formation_ns": 173070,
+    "whole_run_before_serialization_ns": 1077190
+  },
+  "dependency_state": {
+    "draft_pr": 235,
+    "main_commit": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+    "predecessor_head": "561ccb67a87ebb00eea28f37987075cc0ccf14bc",
+    "source_pins": {
+      "AGENTS.md": "f7aecb031b7c581738bf992b4cfa9a9e69b0d19d",
+      "docs/RESEARCH_ENGINEERING_AGENDA.md": "b2fc820b82a7e29e2fc7ab1e3efae9798120826e",
+      "docs/claims.toml": "d60c1a775a696b70f509a0018cf76085aa3e5b64",
+      "docs/research/0090-prefix-frontier-closure-calibration-plan.md": "f646cdcf10bf7d0449d91c11a65eeba43bc751e2",
+      "docs/research/0092-generative-distributivity-venture-calibration-plan.md": "8329d057752e49c8794d54659f048848a64e8241",
+      "docs/research/0123-arithmetic-universality-and-hypothesized-truth.md": "895458ede946b9158ee90c1795c8cb8fe9d0394c",
+      "experiments/to24_typed_target_authority_origin_envelope_20261128/README.md": "1b1dea14d43b75faae8956cb23dfe7e5ad909b94",
+      "experiments/to24_typed_target_authority_origin_envelope_20261128/outcome.json": "5a6d12773363c2ed395d84233f5d43b9047f35be"
+    }
+  },
+  "fresh_record": {
+    "genesis_receipt": {
+      "authority_origin_envelope_digest": "fixture:fresh-origin-envelope:v0",
+      "decision": "ProposedExternalSuccessor",
+      "owner_id": "fixture.fresh-a3-authority",
+      "owner_version": 0,
+      "parent_target_digest": "fixture:fresh-a3-parent:v0",
+      "schema": "adva.research.genesis-stamped-target-successor.receipt.v0",
+      "scope": "ExternalSyntaxOnly",
+      "successor_ordinal": 1,
+      "successor_payload_digest": "be13af104c4e68a3a7301aa7260bd4e5d2d3ce29caf4850e6d0f911f22cc8a47",
+      "successor_target_digest": "be13af104c4e68a3a7301aa7260bd4e5d2d3ce29caf4850e6d0f911f22cc8a47"
+    },
+    "genesis_receipt_digest": "a3febf44a50f2ce606187e7d93492630d3676c0ceb381a5371b948cfd029e8b8",
+    "result": "ProposedSuccessor/GenesisStampedExternalSyntax",
+    "successor_payload": {
+      "authority_origin_envelope_digest": "fixture:fresh-origin-envelope:v0",
+      "constitutive_rule": "OwnerDeclaredOnlyAtTargetCreation",
+      "creation_mode": "ExternalProposedTargetVersion",
+      "nonretroactivity_guard": true,
+      "owner": {
+        "id": "fixture.fresh-a3-authority",
+        "version": 0
+      },
+      "parent_target_digest": "fixture:fresh-a3-parent:v0",
+      "schema": "adva.research.genesis-stamped-target-successor.payload.v0",
+      "successor_ordinal": 1
+    },
+    "successor_payload_digest": "be13af104c4e68a3a7301aa7260bd4e5d2d3ce29caf4850e6d0f911f22cc8a47",
+    "successor_target_digest": "be13af104c4e68a3a7301aa7260bd4e5d2d3ce29caf4850e6d0f911f22cc8a47"
+  },
+  "primary_record": {
+    "immutable_branch": {
+      "authority_origin_envelope_digest": "predecessor:typed-target-authority-origin-envelope:v0",
+      "parent_bytes_changed": false,
+      "parent_target_digest": "114c136690b27063a8e7b3da111e699b8fe437cac488122079110d9bd54a275c",
+      "result": "FrozenParent/ExternalProposalRetained",
+      "scope": "ExternalProposalOnly",
+      "successor_target_digest": null
+    },
+    "parent_target_digest": "114c136690b27063a8e7b3da111e699b8fe437cac488122079110d9bd54a275c",
+    "scope_boundary": "two external decisions; the current parent is never mutated",
+    "successor_branch": {
+      "genesis_receipt": {
+        "authority_origin_envelope_digest": "predecessor:typed-target-authority-origin-envelope:v0",
+        "decision": "ProposedExternalSuccessor",
+        "owner_id": "adva.a3.higher-constructor-authority",
+        "owner_version": 0,
+        "parent_target_digest": "114c136690b27063a8e7b3da111e699b8fe437cac488122079110d9bd54a275c",
+        "schema": "adva.research.genesis-stamped-target-successor.receipt.v0",
+        "scope": "ExternalSyntaxOnly",
+        "successor_ordinal": 1,
+        "successor_payload_digest": "0dfab6394036aedce6f9c36712aa0f0df459ee5d1222d552f2a55a1957038815",
+        "successor_target_digest": "0dfab6394036aedce6f9c36712aa0f0df459ee5d1222d552f2a55a1957038815"
+      },
+      "genesis_receipt_digest": "b2cd1470b86b26e708c95e36777829579ad154adcdec61e1a057fa6c5286178f",
+      "result": "ProposedSuccessor/GenesisStampedExternalSyntax",
+      "successor_payload": {
+        "authority_origin_envelope_digest": "predecessor:typed-target-authority-origin-envelope:v0",
+        "constitutive_rule": "OwnerDeclaredOnlyAtTargetCreation",
+        "creation_mode": "ExternalProposedTargetVersion",
+        "nonretroactivity_guard": true,
+        "owner": {
+          "id": "adva.a3.higher-constructor-authority",
+          "version": 0
+        },
+        "parent_target_digest": "114c136690b27063a8e7b3da111e699b8fe437cac488122079110d9bd54a275c",
+        "schema": "adva.research.genesis-stamped-target-successor.payload.v0",
+        "successor_ordinal": 1
+      },
+      "successor_payload_digest": "0dfab6394036aedce6f9c36712aa0f0df459ee5d1222d552f2a55a1957038815",
+      "successor_target_digest": "0dfab6394036aedce6f9c36712aa0f0df459ee5d1222d552f2a55a1957038815"
+    }
+  },
+  "proposed_word": {
+    "applicability": "finite canonical JSON and SHA-256 syntax with owner version zero, a positive ordinal, creation-only authority and an explicit external version mode",
+    "counterexample": "same-digest authority retrofit, a receipt transplanted between parents, borrowed scalar/Seal authority, payload tamper or implicit mutation is refused",
+    "expansion": "verify predecessor and pins; choose immutable or successor branch; for a successor validate every field; serialize the complete payload; derive its digest; bind it with parent and origin in the receipt; replay all refusal guards",
+    "input": "one parent target digest, successor ordinal, versioned owner, authority-origin envelope digest, constitutive rule, non-retroactivity guard and explicit creation mode",
+    "output_relation": "FrozenParent with no successor, ProposedSuccessor with deterministic payload and genesis receipt, or one exact refusal",
+    "replay": "timeout 30s python3 run.py",
+    "residual": "external syntax only; no native successor/authority/admission/discharge/equality/higher cell/filler, no Research 0090 coverage, no Research 0092 promotion, and no arithmetic-universality or hypothesized-arithmetic-truth evidence",
+    "role": "separate immutable retention from a new externally proposed target version whose canonical creation bytes bind the authority origin",
+    "state": "Proposed",
+    "witness": "the unchanged-parent record, distinct primary and fresh successor digests, complete payload and genesis receipts, exact pins and eighteen matched cases",
+    "word": "genesis-stamped target successor"
+  },
+  "schema": "adva.research.genesis-stamped-target-successor.outcome.v0",
+  "status": "PassedBoundedGenesisStampedTargetSuccessor"
+}
