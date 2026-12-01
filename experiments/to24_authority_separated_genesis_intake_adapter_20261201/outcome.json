@@ -1,0 +1,218 @@
+{
+  "cases": [
+    {
+      "bare_payload_projection_equal_to_primary": true,
+      "expected": "UnknownIntake/IndependentIssuerRequired",
+      "matched": true,
+      "name": "real-missing-independent-issuer",
+      "result": "UnknownIntake/IndependentIssuerRequired"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": true,
+      "expected": "FixtureIntakeChecked/RegistrationForbidden",
+      "matched": true,
+      "name": "fixture-independent-issuer",
+      "result": "FixtureIntakeChecked/RegistrationForbidden"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": false,
+      "expected": "FixtureIntakeChecked/RegistrationForbidden",
+      "matched": true,
+      "name": "fresh-fixture-reuse",
+      "result": "FixtureIntakeChecked/RegistrationForbidden"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": true,
+      "expected": "Refused/StructuralPrecedentPinMismatch",
+      "matched": true,
+      "name": "precedent-blob-drift",
+      "result": "Refused/StructuralPrecedentPinMismatch"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": true,
+      "expected": "Refused/BorrowedInquiryAuthority",
+      "matched": true,
+      "name": "borrow-inquiry-authority",
+      "result": "Refused/BorrowedInquiryAuthority"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": true,
+      "expected": "Refused/AuthoritySeparationGuardMissing",
+      "matched": true,
+      "name": "missing-separation-guard",
+      "result": "Refused/AuthoritySeparationGuardMissing"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": true,
+      "expected": "Refused/TargetRegistrationOutsideAdapter",
+      "matched": true,
+      "name": "request-registration",
+      "result": "Refused/TargetRegistrationOutsideAdapter"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": true,
+      "expected": "Refused/PrematureFiller",
+      "matched": true,
+      "name": "premature-filler",
+      "result": "Refused/PrematureFiller"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": true,
+      "expected": "Refused/SuccessorPayloadDigestMismatch",
+      "matched": true,
+      "name": "payload-digest-tamper",
+      "result": "Refused/SuccessorPayloadDigestMismatch"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": false,
+      "expected": "Refused/SuccessorPayloadDigestMismatch",
+      "matched": true,
+      "name": "same-digest-retrofit",
+      "result": "Refused/SuccessorPayloadDigestMismatch"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": false,
+      "expected": "Refused/InvalidSuccessorOrdinal",
+      "matched": true,
+      "name": "zero-ordinal",
+      "result": "Refused/InvalidSuccessorOrdinal"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": false,
+      "expected": "Refused/OwnerVersionMismatch",
+      "matched": true,
+      "name": "owner-version-drift",
+      "result": "Refused/OwnerVersionMismatch"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": false,
+      "expected": "Refused/ConstitutiveRuleMismatch",
+      "matched": true,
+      "name": "constitutive-rule-drift",
+      "result": "Refused/ConstitutiveRuleMismatch"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": false,
+      "expected": "Refused/NonretroactivityGuardMissing",
+      "matched": true,
+      "name": "missing-nonretroactivity",
+      "result": "Refused/NonretroactivityGuardMissing"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": true,
+      "expected": "Refused/IssuerScopeMismatch",
+      "matched": true,
+      "name": "issuer-scope-escalation",
+      "result": "Refused/IssuerScopeMismatch"
+    },
+    {
+      "bare_payload_projection_equal_to_primary": true,
+      "expected": "Refused/AdapterKindEscalation",
+      "matched": true,
+      "name": "adapter-kind-escalation",
+      "result": "Refused/AdapterKindEscalation"
+    }
+  ],
+  "claim": "The bounded external adapter parses and binds the complete proposed genesis payload without borrowing InquiryFrontierV0 authority: the real record remains Unknown without an independent issuer, while isolated independently-issued fixtures produce only adapter-scoped draft receipts and never register a target.",
+  "claim_boundary": "No native Adva receiver, target version, issuer authority, registration, admission, discharge, equality, higher cell or filler is constructed; the positive receipt cases are fixtures only.",
+  "comparison": {
+    "bare_payload_bytes": 522,
+    "bare_projection_collisions_beyond_primary": 9,
+    "claim_boundary": "No general expressivity, minimality, security, performance or native-integration theorem is claimed.",
+    "finite_distinction": "the bare payload cannot retain structural pin provenance, authority separation, independent issuer scope, registration refusal, filler refusal, or the real Unknown residual",
+    "formation_byte_delta": 823,
+    "typed_adapter_request_bytes": 1345
+  },
+  "cost": {
+    "case_validation_ns": 232492,
+    "cases": 16,
+    "constructed_nodes": 68,
+    "fixture_formation_and_validation_ns": 40512,
+    "fresh_reuse_formation_and_validation_ns": 49385,
+    "implementation_correction_replays": 1,
+    "predecessor_verification_ns": 2207054,
+    "real_parse_and_unknown_ns": 30686,
+    "routes": 3,
+    "ru_maxrss_kib_before_serialization": 10496,
+    "serialization_ns": 331,
+    "serialized_bytes": 10879,
+    "source_pin_validation_ns": 1863,
+    "whole_run_before_serialization_ns": 3143037
+  },
+  "dependency_state": {
+    "draft_pr": 235,
+    "main_commit": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+    "predecessor_head": "670686ac47467f98fc7f656d7f2e45f6e7e2fc84",
+    "source_pins": {
+      "AGENTS.md": "f7aecb031b7c581738bf992b4cfa9a9e69b0d19d",
+      "crates/adva-witness/src/inquiry.rs": "df6fd8a1191f49417b79ea9e564ad77ceae2a278",
+      "docs/RESEARCH_ENGINEERING_AGENDA.md": "b2fc820b82a7e29e2fc7ab1e3efae9798120826e",
+      "docs/claims.toml": "d60c1a775a696b70f509a0018cf76085aa3e5b64",
+      "docs/research/0090-prefix-frontier-closure-calibration-plan.md": "f646cdcf10bf7d0449d91c11a65eeba43bc751e2",
+      "docs/research/0092-generative-distributivity-venture-calibration-plan.md": "8329d057752e49c8794d54659f048848a64e8241",
+      "docs/research/0123-arithmetic-universality-and-hypothesized-truth.md": "895458ede946b9158ee90c1795c8cb8fe9d0394c",
+      "experiments/to24_native_genesis_intake_frontier_20261130/README.md": "7d01c4648da75e66513d3c6d1d1dff7b80cd8745",
+      "experiments/to24_native_genesis_intake_frontier_20261130/outcome.json": "706ae27b3224c36aab93094d653efec9cd2525c5"
+    }
+  },
+  "fixture_record": {
+    "draft_receipt": {
+      "authority_origin_envelope_digest": "predecessor:typed-target-authority-origin-envelope:v0",
+      "decision": "ExternallyParsedNoRegistration",
+      "issuer_authority_receipt_digest": "fixture:independent-target-authority-receipt:v0",
+      "issuer_id": "fixture.independent-target-authority",
+      "issuer_version": 0,
+      "parent_target_digest": "114c136690b27063a8e7b3da111e699b8fe437cac488122079110d9bd54a275c",
+      "registration_performed": false,
+      "schema": "adva.research.authority-separated-genesis-intake-adapter.draft-receipt.v0",
+      "scope": "AdapterOnly",
+      "successor_ordinal": 1,
+      "successor_payload_digest": "0dfab6394036aedce6f9c36712aa0f0df459ee5d1222d552f2a55a1957038815",
+      "successor_target_digest": "0dfab6394036aedce6f9c36712aa0f0df459ee5d1222d552f2a55a1957038815"
+    },
+    "draft_receipt_digest": "fcfd63d0779548f8cba5f99e632437685e8da68ace1d0dbd09b522bf0b333bce",
+    "result": "FixtureIntakeChecked/RegistrationForbidden"
+  },
+  "fresh_reuse": {
+    "draft_receipt": {
+      "authority_origin_envelope_digest": "fixture:fresh-authority-origin-envelope:v0",
+      "decision": "ExternallyParsedNoRegistration",
+      "issuer_authority_receipt_digest": "fixture:independent-target-authority-receipt:v0",
+      "issuer_id": "fixture.independent-target-authority",
+      "issuer_version": 0,
+      "parent_target_digest": "fixture:fresh-parent-target:v0",
+      "registration_performed": false,
+      "schema": "adva.research.authority-separated-genesis-intake-adapter.draft-receipt.v0",
+      "scope": "AdapterOnly",
+      "successor_ordinal": 2,
+      "successor_payload_digest": "69a6f83723dc43c38c6b7f19367d92946104d13d4f04459f06c62ccca7516f7c",
+      "successor_target_digest": "69a6f83723dc43c38c6b7f19367d92946104d13d4f04459f06c62ccca7516f7c"
+    },
+    "draft_receipt_digest": "bbd42a31c28b429e70c5df642e2c37badc8d238780a1f070b7014f16dfc6b320",
+    "payload_digest": "69a6f83723dc43c38c6b7f19367d92946104d13d4f04459f06c62ccca7516f7c",
+    "result": "FixtureIntakeChecked/RegistrationForbidden"
+  },
+  "proposed_word": {
+    "applicability": "canonical JSON and SHA-256 syntax with positive ordinal, owner version zero, creation-only rule, external proposal mode and no registration",
+    "counterexample": "borrowed Inquiry authority, a changed structural pin, missing separation guard, issuer scope escalation, payload tamper, registration request or filler claim is refused",
+    "expansion": "verify both predecessor runs and source pins; validate the exact request and payload shapes; recompute the payload digest; check separation and registration guards; require an independent issuer before drafting an adapter-only receipt; replay refusal mutations",
+    "input": "a complete genesis payload and digest, exact InquiryFrontierV0 structural pin, authority-separation guard, optional independent issuer, registration=false and filler=false",
+    "output_relation": "UnknownIntake when issuer evidence is absent, FixtureIntakeChecked with an adapter-only draft receipt for an isolated issuer, or one exact refusal",
+    "replay": "timeout 30s python3 run.py",
+    "residual": "the real target still lacks an independent issuer and any native receiver/registration path; fixture receipts do not transfer authority; no Research 0090 coverage, Research 0092 promotion, arithmetic universality or hypothesized arithmetic truth follows",
+    "role": "parse and bind a complete external target-genesis proposal while keeping structural precedent, issuer authority and registration as separate typed concerns",
+    "state": "Proposed",
+    "witness": "one exact real Unknown, two distinct independently-issued fixture draft receipts, source pins and sixteen matched cases",
+    "word": "authority-separated genesis intake adapter"
+  },
+  "real_record": {
+    "missing": [
+      "independent_target_authority_issuer"
+    ],
+    "parsed_payload_digest": "0dfab6394036aedce6f9c36712aa0f0df459ee5d1222d552f2a55a1957038815",
+    "registration_performed": false,
+    "result": "UnknownIntake/IndependentIssuerRequired"
+  },
+  "schema": "adva.research.authority-separated-genesis-intake-adapter.outcome.v0",
+  "status": "PassedBoundedAuthoritySeparatedGenesisIntakeAdapter"
+}

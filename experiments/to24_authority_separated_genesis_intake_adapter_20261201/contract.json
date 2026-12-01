@@ -1,0 +1,51 @@
+{
+  "schema": "adva.research.authority-separated-genesis-intake-adapter.contract.v0",
+  "frozen_at": "2026-12-01",
+  "problem": "Can an external adapter reuse the InquiryFrontierV0 parent/sequence/digest shape to parse and bind the complete proposed target genesis payload while refusing borrowed authority and target registration?",
+  "objects": [
+    "one source-pinned InquiryFrontierV0 structural precedent",
+    "one externally proposed target genesis payload and receipt from Research 20261129",
+    "one independently issued fixture envelope",
+    "one fresh fixture payload for reuse"
+  ],
+  "types": [
+    "canonical JSON payload",
+    "SHA-256 digest",
+    "structural precedent pin",
+    "independent issuer envelope",
+    "adapter-only draft receipt",
+    "exact refusal or residual"
+  ],
+  "quantifiers": "Exhaustive only over the sixteen declared cases and two independently-issued fixtures; no native receiver, registry, or repository-wide absence claim.",
+  "arithmetic_domain": "SHA-256 canonical-byte equality, positive successor ordinal, version zero, and exact string equality; no field, ring, additive cancellation, multiplicative normalization, or arithmetic truth claim.",
+  "candidate_grammar": "A complete payload plus exact structural pin, an authority-separation guard, an optional independent issuer, and registration=false maps to UnknownIntake, FixtureIntakeChecked, or one exact refusal.",
+  "evaluation": [
+    "real payload is parsed but remains Unknown without an independent issuer",
+    "InquiryFrontierV0 cannot be borrowed as issuer",
+    "fixture issuer yields only an adapter-scoped draft receipt",
+    "fresh instance reuses the word",
+    "registration and filler claims are refused",
+    "all sixteen cases match"
+  ],
+  "budget": {
+    "routes": 3,
+    "cases": 16,
+    "max_candidates_or_nodes": 100000,
+    "max_seconds_per_route": 30,
+    "implementation_correction_replays": 1
+  },
+  "routes": [
+    "real predecessor payload with no independent issuer",
+    "independently-issued fixture plus exact refusal mutations",
+    "fresh independently-issued fixture reuse"
+  ],
+  "non_goals": [
+    "native Rust receiver",
+    "target-version registration",
+    "authority creation",
+    "constructor admission or obligation discharge",
+    "Research 0090 coverage or Research 0092 promotion",
+    "M6 filler",
+    "arithmetic-universality or hypothesized-arithmetic-truth evidence"
+  ]
+}
