@@ -298,8 +298,7 @@ outcome = {
     },
 }
 
-serialization0 = time.perf_counter_ns()
-outcome["cost"]["serialization_ns"] = time.perf_counter_ns() - serialization0
+outcome["cost"]["serialization_latency_measurement"] = "unavailable: the retained timer covered setup rather than the complete self-referential final encoding"
 outcome["cost"]["serialized_bytes"] = 0
 while True:
     measured = len(canonical_bytes(outcome))

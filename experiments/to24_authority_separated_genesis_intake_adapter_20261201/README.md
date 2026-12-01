@@ -166,8 +166,8 @@ security, performance or native-integration theorem.
 | fresh reuse formation and validation | 49,385 ns |
 | sixteen-case validation | 232,492 ns |
 | whole run before serialization | 3,143,037 ns |
-| serialization timer | 331 ns |
-| serialized outcome | 10,879 bytes |
+| serialization latency | unmeasured; setup-only timer rejected |
+| serialized outcome | 10,997 bytes |
 | process `ru_maxrss` before serialization | 10,496 KiB |
 | correction replays | 1 |
 
