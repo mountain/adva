@@ -1,0 +1,81 @@
+name: Issuer-deferred exact command
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/issuer-deferred-exact-command.yml"
+      - "experiments/to24_issuer_deferred_inert_intake_20261202/**"
+      - "experiments/to24_exact_command_discharge_20261204/**"
+
+permissions:
+  contents: read
+
+jobs:
+  exact-command:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 07a380877336a743747686381342e634caa5e4cd
+          fetch-depth: 1
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Verify immutable challenge coordinates
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "07a380877336a743747686381342e634caa5e4cd"
+          test -z "$(git status --porcelain)"
+          test "$(sha256sum experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml | cut -d' ' -f1)" = "31514d543ec93f3c56e85cc40a4baa723027806e014b5ce6539ba35ca3c91f42"
+          test "$(sha256sum experiments/to24_issuer_deferred_inert_intake_20261202/src/lib.rs | cut -d' ' -f1)" = "74f96fc70c5b53492e7602c08b99cfbbdfd3dbe82ed4ad9352fa7f6e313a208a"
+      - name: Execute the exact command once and retain evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/issuer-deferred-exact-command"
+          mkdir -p "$evidence"
+          cat > "$evidence/run-exact.sh" <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          timeout 30s cargo test --manifest-path experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml
+          EOF
+          chmod +x "$evidence/run-exact.sh"
+          ulimit -v 524288
+          start_ns="$(date +%s%N)"
+          set +e
+          /usr/bin/time -v -o "$evidence/host-cost.txt" \
+            bash "$evidence/run-exact.sh" \
+            >"$evidence/stdout.txt" 2>"$evidence/stderr.txt"
+          exit_code="$?"
+          set -e
+          end_ns="$(date +%s%N)"
+          {
+            echo "challenge_id=issuer-deferred-intake-rust-20261203"
+            echo "repository=mountain/adva"
+            echo "commit=$(git rev-parse HEAD)"
+            echo "manifest_sha256=$(sha256sum experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml | cut -d' ' -f1)"
+            echo "source_sha256=$(sha256sum experiments/to24_issuer_deferred_inert_intake_20261202/src/lib.rs | cut -d' ' -f1)"
+            echo "exact_command=timeout 30s cargo test --manifest-path experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml"
+            echo "rustc_version=$(rustc --version)"
+            echo "cargo_version=$(cargo --version)"
+            echo "clean_checkout=true"
+            echo "exit_code=$exit_code"
+            echo "stdout_sha256=$(sha256sum "$evidence/stdout.txt" | cut -d' ' -f1)"
+            echo "stderr_sha256=$(sha256sum "$evidence/stderr.txt" | cut -d' ' -f1)"
+            echo "wall_time_ns=$((end_ns - start_ns))"
+            echo "scope=ExactCommandExecutionOnly"
+          } > "$evidence/metadata.env"
+          cat "$evidence/metadata.env"
+          cat "$evidence/stdout.txt"
+          cat "$evidence/stderr.txt" >&2
+          cat "$evidence/host-cost.txt"
+          test "$exit_code" -eq 0
+          grep -F "test result: ok. 14 passed; 0 failed" "$evidence/stdout.txt"
+      - name: Retain exact-command evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: issuer-deferred-exact-command
+          path: ${{ runner.temp }}/issuer-deferred-exact-command/
+          if-no-files-found: error
+          retention-days: 7
