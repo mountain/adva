@@ -1,0 +1,257 @@
+{
+  "cases": [
+    {
+      "expected": "UnknownExecution/ExactCommandAbsent",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "observed-green-ci-exact-command-absent",
+      "result": "UnknownExecution/ExactCommandAbsent"
+    },
+    {
+      "expected": "UnknownExecution/NoAttestation",
+      "green_conclusion_projection_equal_to_primary": false,
+      "matched": true,
+      "name": "no-attestation",
+      "result": "UnknownExecution/NoAttestation"
+    },
+    {
+      "expected": "FixtureExecutionWitnessComplete/ExactCommandBound",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "complete-fixture-attestation",
+      "result": "FixtureExecutionWitnessComplete/ExactCommandBound"
+    },
+    {
+      "expected": "FixtureExecutionWitnessComplete/ExactCommandBound",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "fresh-challenge-reuse",
+      "result": "FixtureExecutionWitnessComplete/ExactCommandBound"
+    },
+    {
+      "expected": "Refused/ChallengeIdMismatch",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "challenge-id-drift",
+      "result": "Refused/ChallengeIdMismatch"
+    },
+    {
+      "expected": "Refused/CommitCoordinateMismatch",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "commit-drift",
+      "result": "Refused/CommitCoordinateMismatch"
+    },
+    {
+      "expected": "Refused/ManifestDigestMismatch",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "manifest-digest-drift",
+      "result": "Refused/ManifestDigestMismatch"
+    },
+    {
+      "expected": "Refused/SourceDigestMismatch",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "source-digest-drift",
+      "result": "Refused/SourceDigestMismatch"
+    },
+    {
+      "expected": "Refused/ExactCommandMismatch",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "command-drift",
+      "result": "Refused/ExactCommandMismatch"
+    },
+    {
+      "expected": "Refused/RustVersionTooOld",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "old-rust",
+      "result": "Refused/RustVersionTooOld"
+    },
+    {
+      "expected": "Refused/DirtyCheckout",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "dirty-checkout",
+      "result": "Refused/DirtyCheckout"
+    },
+    {
+      "expected": "Refused/NonzeroExit",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "nonzero-exit",
+      "result": "Refused/NonzeroExit"
+    },
+    {
+      "expected": "Refused/TestCountMismatch",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "test-count-drift",
+      "result": "Refused/TestCountMismatch"
+    },
+    {
+      "expected": "Refused/EvidenceDigestMalformed",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "malformed-stdout-digest",
+      "result": "Refused/EvidenceDigestMalformed"
+    },
+    {
+      "expected": "Refused/ExecutionBudgetExceeded",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "execution-timeout",
+      "result": "Refused/ExecutionBudgetExceeded"
+    },
+    {
+      "expected": "Refused/PromotionOutsideExecutionWitness",
+      "green_conclusion_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "scope-promotion",
+      "result": "Refused/PromotionOutsideExecutionWitness"
+    }
+  ],
+  "claim": "The observed green CI job did not discharge the isolated Rust candidate's execution obligation because its exact manifest command, manifest path and package name were absent; the bounded relation accepts only a field-complete exact-command fixture attestation and otherwise retains Unknown or an exact refusal.",
+  "claim_boundary": "No actual missing command was executed. Fixture attestations are sensitivity controls, not authenticated runner evidence, Rust correctness, native integration, authority, social trust or practical use.",
+  "comparison": {
+    "base_projection_collisions_beyond_primary": 14,
+    "claim_boundary": "No general expressivity, minimality, security, authentication, performance or trust theorem is claimed.",
+    "finite_distinction": "a green run conclusion cannot retain subject commit, exact command, source/manifest hashes, environment, clean checkout, exit, test count, evidence digests, budgets or scope",
+    "formation_byte_delta": 1799,
+    "green_conclusion_projection_bytes": 30,
+    "typed_challenge_record_bytes": 1829
+  },
+  "cost": {
+    "case_validation_ns": 70346,
+    "cases": 16,
+    "connector_job_log_retrieval_latency": "unavailable; run/job ids and returned step/log observations are retained",
+    "constructed_nodes": 74,
+    "first_pass_serialization_and_write_ns": 624123,
+    "fixture_formation_and_validation_ns": 8773,
+    "fresh_reuse_ns": 7422,
+    "implementation_correction_replays": 0,
+    "observed_ci_evaluation_ns": 671,
+    "predecessor_verification_ns": 289527,
+    "routes": 3,
+    "ru_maxrss_kib_before_serialization": 10240,
+    "serialized_bytes": 11950,
+    "source_pin_validation_ns": 961,
+    "whole_run_before_serialization_ns": 497542
+  },
+  "dependency_state": {
+    "draft_pr": 235,
+    "main_commit": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+    "predecessor_head": "07a380877336a743747686381342e634caa5e4cd",
+    "source_pins": {
+      "AGENTS.md": "f7aecb031b7c581738bf992b4cfa9a9e69b0d19d",
+      "docs/RESEARCH_ENGINEERING_AGENDA.md": "b2fc820b82a7e29e2fc7ab1e3efae9798120826e",
+      "docs/claims.toml": "d60c1a775a696b70f509a0018cf76085aa3e5b64",
+      "docs/research/0090-prefix-frontier-closure-calibration-plan.md": "f646cdcf10bf7d0449d91c11a65eeba43bc751e2",
+      "docs/research/0092-generative-distributivity-venture-calibration-plan.md": "8329d057752e49c8794d54659f048848a64e8241",
+      "docs/research/0123-arithmetic-universality-and-hypothesized-truth.md": "895458ede946b9158ee90c1795c8cb8fe9d0394c",
+      "experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml": "a9e0b12d2e81cab5580c6f7589ded33269dae686",
+      "experiments/to24_issuer_deferred_inert_intake_20261202/README.md": "995616e7f3dc6644fa58529bb58e237a3136913f",
+      "experiments/to24_issuer_deferred_inert_intake_20261202/outcome.json": "0cdbc727428d52525bfdf2a3947caa9e38615b7c",
+      "experiments/to24_issuer_deferred_inert_intake_20261202/src/lib.rs": "816f0a5ad9d584a625005c15a9bbd42ad1383a5c"
+    }
+  },
+  "fixture_control": {
+    "attestation": {
+      "cargo_version": "1.85.0",
+      "challenge_id": "issuer-deferred-intake-rust-20261203",
+      "clean_checkout": true,
+      "commit": "07a380877336a743747686381342e634caa5e4cd",
+      "exact_command": "timeout 30s cargo test --manifest-path experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml",
+      "exit_code": 0,
+      "failed_test_count": 0,
+      "manifest_sha256": "31514d543ec93f3c56e85cc40a4baa723027806e014b5ce6539ba35ca3c91f42",
+      "passed_test_count": 14,
+      "repository": "mountain/adva",
+      "ru_maxrss_kib": 65536,
+      "rustc_version": "1.85.1",
+      "scope": "FixtureExecutionOnly",
+      "source_sha256": "74f96fc70c5b53492e7602c08b99cfbbdfd3dbe82ed4ad9352fa7f6e313a208a",
+      "stderr_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "stdout_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "wall_time_ns": 5000000000
+    },
+    "result": "FixtureExecutionWitnessComplete/ExactCommandBound",
+    "scope": "FixtureOnlyNoActualExecution"
+  },
+  "fresh_reuse": {
+    "challenge_id": "fixture-fresh-rust-candidate-20261203",
+    "result": "FixtureExecutionWitnessComplete/ExactCommandBound",
+    "scope": "FixtureOnlyNoActualExecution"
+  },
+  "primary_record": {
+    "challenge": {
+      "challenge_id": "issuer-deferred-intake-rust-20261203",
+      "clean_checkout_required": true,
+      "commit": "07a380877336a743747686381342e634caa5e4cd",
+      "exact_command": "timeout 30s cargo test --manifest-path experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml",
+      "expected_test_count": 14,
+      "manifest_path": "experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml",
+      "manifest_sha256": "31514d543ec93f3c56e85cc40a4baa723027806e014b5ce6539ba35ca3c91f42",
+      "repository": "mountain/adva",
+      "required_evidence_fields": [
+        "challenge_id",
+        "repository",
+        "commit",
+        "manifest_sha256",
+        "source_sha256",
+        "exact_command",
+        "rustc_version",
+        "cargo_version",
+        "clean_checkout",
+        "exit_code",
+        "passed_test_count",
+        "failed_test_count",
+        "stdout_sha256",
+        "stderr_sha256",
+        "wall_time_ns",
+        "ru_maxrss_kib",
+        "scope"
+      ],
+      "rust_minimum": "1.85",
+      "schema": "adva.research.command-bound-execution-challenge.v0",
+      "source_path": "experiments/to24_issuer_deferred_inert_intake_20261202/src/lib.rs",
+      "source_sha256": "74f96fc70c5b53492e7602c08b99cfbbdfd3dbe82ed4ad9352fa7f6e313a208a",
+      "timeout_seconds": 30
+    },
+    "observed_ci": {
+      "candidate_package_name_present": false,
+      "conclusion": "success",
+      "exact_command_present": false,
+      "job_id": 143538324950,
+      "job_name": "rust",
+      "log_characters": 737117,
+      "manifest_path_present": false,
+      "result": "UnknownExecution/ExactCommandAbsent",
+      "run_id": 46903247034,
+      "workspace_command": "cargo test --workspace",
+      "workspace_command_present": true
+    },
+    "residual": [
+      "exact_command_execution",
+      "command_bound_attestation"
+    ],
+    "result": "UnknownExecution/ExactCommandAbsent"
+  },
+  "proposed_word": {
+    "applicability": "finite command-level execution handoff where the challenged source and command are immutable and authentication is outside scope",
+    "counterexample": "green workspace CI without the exact manifest command remains Unknown; commit, source, manifest, command, Rust version, checkout, exit, test-count, digest, timeout or scope drift is refused",
+    "expansion": "verify predecessor and pins; serialize the exact challenge; obtain an attestation; compare every immutable coordinate and budget; retain output digests and costs; reject promotion beyond exact-command execution",
+    "input": "repository and commit, source and manifest hashes, exact command, toolchain minimum, timeout, expected test count, clean-checkout rule and required attestation fields",
+    "output_relation": "UnknownExecution for absent or nonmatching generic evidence, FixtureExecutionWitnessComplete for a complete isolated control, or one exact refusal",
+    "replay": "timeout 30s python3 run.py; actual discharge still requires the exact Cargo command recorded in the challenge",
+    "residual": "no actual exact-command attestation, runner authentication, Rust correctness, native integration, issuer, receipt, registration, Research 0090 coverage, Research 0092 promotion, arithmetic universality or hypothesized arithmetic truth is obtained",
+    "role": "turn an unexecuted tool obligation into a portable finite challenge whose discharge requires evidence for one exact command and subject coordinate rather than generic CI success",
+    "state": "Proposed",
+    "witness": "one observed green CI gap, one complete fixture attestation, one fresh challenge reuse and sixteen matched cases",
+    "word": "command-bound execution challenge"
+  },
+  "schema": "adva.research.command-bound-execution-challenge.outcome.v0",
+  "status": "PassedBoundedCommandBoundExecutionChallenge"
+}

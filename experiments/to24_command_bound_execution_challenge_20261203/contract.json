@@ -1,0 +1,54 @@
+{
+  "schema": "adva.research.command-bound-execution-challenge.contract.v0",
+  "frozen_at": "2026-12-03",
+  "problem": "When a repository CI run is green but omits the exact isolated Cargo command, what finite challenge-and-attestation relation permits conditional execution trust without promoting generic CI success to Rust correctness or native integration?",
+  "objects": [
+    "one exact issuer-deferred Rust candidate",
+    "one exact Cargo command",
+    "one completed generic CI Rust job",
+    "one fixture-only complete execution attestation",
+    "one fresh challenge reuse",
+    "sixteen declared cases"
+  ],
+  "types": [
+    "command-bound execution challenge",
+    "execution attestation",
+    "Unknown execution residual",
+    "fixture-only complete witness",
+    "typed refusal"
+  ],
+  "quantifiers": "All sixteen declared cases, one current CI run/job observation, one primary complete fixture and one fresh complete fixture; no statement about unobserved runners or commands.",
+  "arithmetic_domain": "Exact string, Boolean, integer, SHA-256 and Git-coordinate equality only; no additive-zero, multiplicative-one, inverse, ring, field, or arithmetic-truth claim.",
+  "candidate_grammar": "An exact challenge and optional attestation map to UnknownExecution, FixtureExecutionWitnessComplete, or one exact refusal; generic run success is insufficient.",
+  "evaluation": [
+    "verify predecessor and source pins",
+    "bind subject commit, source hashes, manifest hash, exact command, timeout and expected test count",
+    "evaluate the observed green CI evidence without inventing an exact-command witness",
+    "validate one complete fixture attestation",
+    "reuse the evaluator on a fresh challenge",
+    "refuse commit, source, command, environment, exit, test-count, clean-tree, evidence-digest and scope-promotion drift"
+  ],
+  "budget": {
+    "routes": 3,
+    "cases": 16,
+    "max_candidates_or_nodes": 100000,
+    "max_seconds_per_route": 30,
+    "implementation_correction_replays": 1
+  },
+  "routes": [
+    "observed current generic CI evidence",
+    "complete fixture attestation plus exact refusal mutations",
+    "fresh command-bound challenge reuse"
+  ],
+  "non_goals": [
+    "running the missing Cargo command",
+    "authentication or cryptographic runner identity",
+    "Rust behavioral correctness",
+    "native Adva integration",
+    "issuer authority, receipt issuance or target registration",
+    "social trust or practical adoption",
+    "Research 0090 coverage or Research 0092 promotion",
+    "M6 filler",
+    "arithmetic-universality or hypothesized-arithmetic-truth evidence"
+  ]
+}

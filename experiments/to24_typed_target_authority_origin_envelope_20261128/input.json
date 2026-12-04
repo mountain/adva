@@ -1,0 +1,87 @@
+{
+  "schema": "adva.research.typed-target-authority-origin-envelope.input.v0",
+  "repository": "mountain/adva",
+  "main_commit": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+  "draft_pr": 235,
+  "predecessor": {
+    "head_commit": "6fdf69c0b1fa46320205cfdd357e59db90b94b91",
+    "run_sha256": "c3ed14df4c370a0a86ab5f6c49c2d5c11b7bb44b2e6cc47a6f66810847283621",
+    "outcome_sha256": "e2486557793cb0fca0229606195b4cb2916b87c8ff93983e4cca06f783fb06c4",
+    "target_digest": "114c136690b27063a8e7b3da111e699b8fe437cac488122079110d9bd54a275c",
+    "primary_obligation_digest": "b04f386e4a0155c4f9afb299f769f22d6ecb48c5f4be35330c0cfba5caea416c",
+    "fresh_obligation_digest": "11ee2d78f42c2b06c5f402f45658ae2d7e389d704069100b9a2fce1640ca9d9b",
+    "missing_authority_capabilities": [
+      "target_authority_issuer",
+      "target_admission_receipt",
+      "obligation_discharge_receipt"
+    ],
+    "word": "scoped constructor authority gap"
+  },
+  "source_pins": {
+    "AGENTS.md": "f7aecb031b7c581738bf992b4cfa9a9e69b0d19d",
+    "docs/RESEARCH_ENGINEERING_AGENDA.md": "b2fc820b82a7e29e2fc7ab1e3efae9798120826e",
+    "docs/claims.toml": "d60c1a775a696b70f509a0018cf76085aa3e5b64",
+    "docs/research/0090-prefix-frontier-closure-calibration-plan.md": "f646cdcf10bf7d0449d91c11a65eeba43bc751e2",
+    "docs/research/0092-generative-distributivity-venture-calibration-plan.md": "8329d057752e49c8794d54659f048848a64e8241",
+    "docs/research/0123-arithmetic-universality-and-hypothesized-truth.md": "895458ede946b9158ee90c1795c8cb8fe9d0394c",
+    "experiments/to24_scoped_constructor_authority_gap_20261127/README.md": "c4253dbac20fa7e88be3b1b3a4e7f52fa4f4a95b",
+    "experiments/to24_scoped_constructor_authority_gap_20261127/outcome.json": "f4af0939c9a638481de95372d2cb1c53baedab36"
+  },
+  "owner_envelope": {
+    "schema": "adva.research.target-authority-origin-envelope.v0",
+    "target_digest": "114c136690b27063a8e7b3da111e699b8fe437cac488122079110d9bd54a275c",
+    "owner_id": "adva.a3.higher-constructor-authority",
+    "owner_version": 0,
+    "authority_kind": "HigherConstructorTargetAuthority",
+    "authority_state": "Proposed",
+    "origin_basis": "ExternalProposal",
+    "constitutive_receipt": null,
+    "successor_policy": "ExplicitParentChildDigestWithRecognizedOwnerReceipt",
+    "admission_receipt_fields": [
+      "receipt_id",
+      "owner_id",
+      "owner_version",
+      "target_before_digest",
+      "target_after_digest",
+      "constructor_digest",
+      "boundary_digest",
+      "decision",
+      "prior_constitutive_receipt_digest"
+    ],
+    "discharge_receipt_fields": [
+      "receipt_id",
+      "admission_receipt_digest",
+      "obligation_digest",
+      "constructor_digest",
+      "boundary_witness_digest",
+      "outcome",
+      "residual"
+    ],
+    "noncomposition_surfaces": [
+      "builtin-operation-registry",
+      "witness-seed-and-seal",
+      "claims-registry",
+      "publication-admission",
+      "external-a3-admission-slot"
+    ],
+    "entries": []
+  },
+  "synthetic_fixture": {
+    "target_digest": "fixture:target-authority-origin-control:v0",
+    "owner_id": "fixture.recognized-owner",
+    "owner_version": 0,
+    "authority_kind": "HigherConstructorTargetAuthority",
+    "authority_state": "Recognized",
+    "origin_basis": "FixtureConstitutiveRule",
+    "constitutive_receipt": {
+      "receipt_id": "fixture:constitutive-receipt:v0",
+      "target_digest": "fixture:target-authority-origin-control:v0",
+      "subject_owner_id": "fixture.recognized-owner",
+      "subject_owner_version": 0,
+      "issuer_id": "fixture.predeclared-constitutive-authority",
+      "issuer_authority_receipt_digest": "fixture:predeclared-authority:v0",
+      "decision": "Recognized"
+    },
+    "obligation_digest": "fixture:obligation:v0"
+  }
+}
