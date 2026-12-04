@@ -2,86 +2,113 @@
 
 Date: 2026-12-04
 
-## Preflight state
+## Result
 
-This continuation takes the single residual retained by the 2026-12-03
-`command-bound execution challenge`: the isolated Rust candidate has not yet
-been compiled or executed by its exact Cargo command.
+The retained 2026-12-03 command-level residual is discharged at exactly its
+declared scope. On immutable candidate commit
+`07a380877336a743747686381342e634caa5e4cd`, GitHub Actions run
+[`47359838970`](https://github.com/mountain/adva/actions/runs/47359838970)
+executed the literal command
 
-The repository remains pinned to main
-`6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9`; draft PR #235 is open, draft,
-unmerged and mergeable at predecessor head
-`0e2c08da439e7cb9b59ac7d355afc6710b170133`. CI run `47126884502`, publication
-boundary run `47126884242`, and machine-dependency run `47126884359` all
-completed successfully, but the ordinary CI remains outside the exact-command
-challenge.
+```sh
+timeout 30s cargo test --manifest-path experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml
+```
 
-The finite TO24 boundary remains merged mathematics. PR #235 contains
-unmerged experiments. Research 0090 coverage is open; Research 0092
-all-fillings closure and vocabulary promotion remain blocked. Research 0123's
-`arithmetic-universality` and `hypothesized-arithmetic-truth` remain Proposed.
+and returned exit code 0 with 14 passed and 0 failed tests. Wall time was
+12,318,572,983 ns and maximum resident set size was 264,284 KiB. Rust and
+Cargo were 1.100.1. The source, manifest, commit and clean-checkout controls
+matched their frozen coordinates. Artifact `15853472786` has digest
+`sha256:95662a4421a9ce8b0f0745faf5b97fa2f1101979cf8d06dae9fc2bb42f7ae124`.
 
-## Frozen question and budget
+The finite verifier matched all sixteen cases, including the actual
+attestation, thirteen field/scope controls, absent evidence and one fresh
+synthetic challenge reuse. Its result is
+`PassedBoundedExactCommandDischarge`; the direct relation result is
+`ExactCommandDischarged/Passed`.
 
-Can one path-scoped, one-shot CI job execute the exact retained Cargo command
-against immutable candidate commit `07a3808` and return enough evidence to
-discharge only that command-level execution obligation?
+## Frozen question, domain and budget
 
-Three routes are frozen: source/workflow preflight; one remote execution; and
-attestation verification with field mutations plus one fresh fixture reuse.
-The exact command has a 30-second timeout, the job has a five-minute timeout,
-virtual memory is bounded at 512 MiB, retained artifact size is bounded at
-1 MiB, the verifier has at most sixteen cases and 100,000 nodes, and one
-implementation correction replay is available.
+The question was whether one path-scoped job could execute the exact retained
+Cargo command against an immutable commit and return enough evidence to
+discharge only that execution obligation. Three routes were frozen:
+source/workflow preflight, one remote execution and attestation verification.
+The command timeout was 30 seconds, the job limit five minutes, retained
+artifact limit 1 MiB, verifier limit sixteen cases and 100,000 nodes, with at
+most one implementation correction replay.
 
-The arithmetic domain is finite counts, nanoseconds, KiB, semantic-version
-tuples, booleans, exact strings and SHA-256 syntax. Additive-zero and
-multiplicative-unit reasoning are not used.
+The arithmetic domain is nonnegative counts, nanoseconds, KiB,
+semantic-version tuples, booleans, exact strings and SHA-256 syntax. No
+additive-zero or multiplicative-unit identification is used.
 
-## Preflight result
+## One correction replay
 
-The local verifier matched all sixteen declared preflight/fixture cases and
-reused the relation on one fresh synthetic challenge. Its primary result is
-honestly `UnknownExecution/AttestationAbsent`. The dedicated workflow follows
-the repository's existing path-scoped one-shot evidence pattern and checks the
-candidate commit, manifest digest, source digest and clean checkout before
-execution.
+Initial run [`47359324035`](https://github.com/mountain/adva/actions/runs/47359324035)
+failed before candidate tests started. The wrapper had imposed
+`ulimit -v 524288`; four linker processes aborted with `Resource temporarily
+unavailable`. Exit code was 101, wall time 8,392,423,297 ns and measured peak
+RSS 123,120 KiB. This was classified
+`Refused/WrapperChangedExecutionSemantics`, not a candidate counterexample.
 
-This preflight is not the research success. The next state depends on exactly
-one dedicated remote execution. Its output must be retained even on failure.
+The only permitted correction removed that virtual-address-space restriction
+while retaining the literal command, timeout, host-cost measurement and
+512 MiB RSS acceptance check. The correction replay then passed. No further
+execution was requested; the workflow is retained for manual replay only.
 
-## Candidate word
+## Proposed word
 
-`exact-command discharge receipt` is only a candidate until real evidence is
-available. Its intended boundary is:
+`exact-command discharge receipt` remains **Proposed**.
 
-- input: a command-bound challenge and field-complete runner evidence;
-- output: `ExactCommandDischarged/Passed`, `UnknownExecution`, or one typed
-  refusal;
-- applicability: one immutable, bounded command with a fixed expected finite
-  result and execution-only scope;
-- refusal: missing evidence, coordinate/toolchain/checkout/exit/test/digest/
-  budget/memory/scope drift;
-- expansion: verify pins, execute the literal command once, retain separate
-  stdout/stderr and host cost, form the attestation, then replay the verifier;
-- residual: no native integration, issuer, target receipt, registration,
+- Role: retain the checked transition from one immutable command challenge to
+  one environment-bound execution result without promoting generic CI green.
+- Input: a command-bound challenge plus a field-complete runner attestation.
+- Output relation: `ExactCommandDischarged/Passed`, `UnknownExecution`, or one
+  exact refusal.
+- Applicability: one bounded command whose subject bytes, environment floor,
+  expected finite result and scope are fixed before execution.
+- Witness: the dedicated runner evidence, sixteen matched cases and one fresh
+  fixture reuse.
+- Counterexample/refusal: missing evidence remains Unknown; coordinate,
+  environment, checkout, exit, test-count, digest, budget, memory or scope
+  drift is refused.
+- Expansion/replay: verify immutable pins; execute the literal command once;
+  retain separate stdout/stderr and host cost; form the attestation; validate
+  every coordinate and scope with `timeout 30s python3 verify.py`.
+- Residual: runner identity is GitHub-hosted but not independently
+  cryptographically authenticated here. The receipt grants no native
+  integration, issuer authority, target-protocol receipt, registration,
   Research 0090 coverage, Research 0092 promotion, arithmetic universality,
-  hypothesized arithmetic truth or M6 filler follows.
+  hypothesized arithmetic truth or M6 filler.
 
-## Preflight replay
+Against the 25-byte generic `{"conclusion":"success"}` projection, the
+755-byte typed receipt costs 730 additional bytes and separates fourteen
+finite controls that the generic projection collapses. This is only a finite
+distinction; no general expressivity, minimality, security, performance or
+social-trust theorem is claimed.
+
+## Status boundaries and costs
+
+The finite TO24 boundary remains merged mathematics. PR #235 remains draft,
+open and unmerged; this record and the issuer-deferred experiment are
+unmerged finite tool evidence. Research 0090 coverage remains open, so
+Research 0092 all-fillings closure and vocabulary promotion remain blocked.
+Research 0123's `arithmetic-universality` and
+`hypothesized-arithmetic-truth` remain Proposed.
+
+The successful remote execution used 9.98 user CPU seconds, 2.03 system CPU
+seconds, 12.30 wall seconds and 264,284 KiB peak RSS. The verifier constructed
+71 recorded nodes, checked 16 cases in 62,504 ns, reused the relation in
+11,397 ns, serialized 5,514 bytes and peaked at 9,984 KiB locally. Network and
+GitHub runner provisioning costs were not measured. One implementation
+correction replay was consumed.
+
+## Replay
 
 ```sh
 timeout 30s python3 experiments/to24_exact_command_discharge_20261204/verify.py
 ```
 
-Expected before the artifact is retained:
-`UnknownExecution/AttestationAbsent`.
-
-Exact remote command:
-
-```sh
-timeout 30s cargo test --manifest-path experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml
-```
+Expected result: `PassedBoundedExactCommandDischarge` with sixteen matched
+cases.
 
 Authorship: research direction by Mingli Yuan; contract, workflow, checker,
 controls and report authored by Codex (OpenAI), submitted through Mingli

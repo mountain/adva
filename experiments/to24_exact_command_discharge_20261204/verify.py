@@ -192,7 +192,7 @@ outcome = {
         "primary_validation_ns": primary_validation_ns, "fresh_reuse_ns": fresh_reuse_ns,
         "case_validation_ns": case_validation_ns, "whole_run_before_serialization_ns": time.perf_counter_ns() - started,
         "ru_maxrss_kib_before_serialization": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-        "implementation_correction_replays": 0
+        "implementation_correction_replays": 1
     }
 }
 output_name = "outcome.json" if attestation is not None else "preflight-outcome.json"
