@@ -40,7 +40,6 @@ jobs:
           timeout 30s cargo test --manifest-path experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml
           EOF
           chmod +x "$evidence/run-exact.sh"
-          ulimit -v 524288
           start_ns="$(date +%s%N)"
           set +e
           /usr/bin/time -v -o "$evidence/host-cost.txt" \
