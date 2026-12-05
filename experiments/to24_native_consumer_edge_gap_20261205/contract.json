@@ -1,0 +1,14 @@
+{
+  "schema": "adva.research.native-consumer-edge-gap.contract.v0",
+  "frozen_at": "2026-12-05",
+  "question": "Does the tested issuer-deferred intake candidate have a declared native consumer edge through the frozen root workspace and adva-witness surfaces?",
+  "objects": ["one tested candidate crate", "the root workspace manifest", "the adva-witness manifest and module export surface", "PR 235 changed paths", "default-branch symbol search"],
+  "types": ["isolated execution receipt", "workspace membership edge", "Cargo dependency edge", "Rust module or call edge", "integration-test edge", "typed residual"],
+  "quantifiers": "All five declared native-consumption edge components on four exact pinned surfaces; no whole-repository absence claim.",
+  "arithmetic_domain": "Nonnegative file, symbol and edge counts; exact booleans, strings, Git blob ids and SHA-256 digests. Additive zero means an observed count of no edge on a named surface; it is not identified with a multiplicative unit or a global nonexistence proof.",
+  "candidate_grammar": "A tested candidate plus a pinned integration-surface record maps to NativeConsumerEdgeChecked, UnknownNativeIntegration/NoDeclaredConsumerEdge, UnknownNativeIntegration/IncompleteConsumerEdge, or one exact refusal.",
+  "evaluation": ["retain the successful exact-command receipt", "check root workspace membership", "check adva-witness Cargo dependency", "check module/import/call exposure", "check an integration-test edge", "refuse native promotion unless every edge is present and pinned"],
+  "budget": {"routes": 3, "max_candidates_or_nodes": 100000, "max_seconds_per_route": 30, "max_cases": 16, "implementation_correction_replays": 1},
+  "routes": ["manifest and PR-path audit", "module and default-branch symbol audit", "finite relation verification with fresh isolated and complete fixtures"],
+  "non_goals": ["modify Cargo workspace membership", "modify adva-witness", "compile a synthetic dual-dependency wrapper", "issue target authority", "Research 0090 coverage", "Research 0092 promotion", "arithmetic universality", "hypothesized arithmetic truth", "M6 filler"]
+}
