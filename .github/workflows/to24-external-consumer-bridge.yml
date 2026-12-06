@@ -1,0 +1,69 @@
+name: TO24 external consumer bridge
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/to24-external-consumer-bridge.yml"
+      - "experiments/to24_external_consumer_bridge_20261206/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-bridge-command:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 72112e91949e24dffcbee2d8cb9aafc9722563c6
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Verify frozen input
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "72112e91949e24dffcbee2d8cb9aafc9722563c6"
+          test -z "$(git status --porcelain)"
+          test "$(sha256sum experiments/to24_external_consumer_bridge_20261206/Cargo.toml | cut -d' ' -f1)" = "dfff922b36d8f37eccbd46fdf2d78fcbdeaa699f2e59b511d12314cdd550c1b9"
+          test "$(sha256sum experiments/to24_external_consumer_bridge_20261206/src/lib.rs | cut -d' ' -f1)" = "7513517f8283d1d9c94791b3e411a9ffee15a5f48c214b0ca055ac343a1bcbb0"
+      - name: Execute exact bounded command once
+        id: exact
+        shell: bash
+        run: |
+          set -uo pipefail
+          evidence="$RUNNER_TEMP/to24-external-consumer-bridge"
+          mkdir -p "$evidence"
+          start_ns="$(date +%s%N)"
+          set +e
+          /usr/bin/time -v -o "$evidence/time.txt" sh -c 'timeout 30s cargo test --manifest-path experiments/to24_external_consumer_bridge_20261206/Cargo.toml' >"$evidence/stdout.txt" 2>"$evidence/stderr.txt"
+          exit_code=$?
+          set -e
+          end_ns="$(date +%s%N)"
+          {
+            echo "repository=mountain/adva"
+            echo "commit=72112e91949e24dffcbee2d8cb9aafc9722563c6"
+            echo "command=timeout 30s cargo test --manifest-path experiments/to24_external_consumer_bridge_20261206/Cargo.toml"
+            echo "scope=ExternalBridgeOnly"
+            echo "rustc=$(rustc --version)"
+            echo "cargo=$(cargo --version)"
+            echo "start_ns=$start_ns"
+            echo "end_ns=$end_ns"
+            echo "wall_ns=$((end_ns - start_ns))"
+            echo "exit_code=$exit_code"
+            echo "stdout_sha256=$(sha256sum "$evidence/stdout.txt" | cut -d' ' -f1)"
+            echo "stderr_sha256=$(sha256sum "$evidence/stderr.txt" | cut -d' ' -f1)"
+          } > "$evidence/metadata.env"
+          cat "$evidence/stdout.txt"
+          cat "$evidence/stderr.txt" >&2
+          cat "$evidence/time.txt"
+          test "$exit_code" -eq 0
+          grep -F "test result: ok. 8 passed; 0 failed" "$evidence/stdout.txt"
+      - name: Upload exact-command evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: to24-external-consumer-bridge-evidence
+          path: ${{ runner.temp }}/to24-external-consumer-bridge
+          retention-days: 7
+
