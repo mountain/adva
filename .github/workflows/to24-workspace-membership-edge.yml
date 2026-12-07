@@ -1,0 +1,96 @@
+name: TO24 workspace membership edge
+
+on:
+  pull_request:
+    paths:
+      - "Cargo.toml"
+      - ".github/workflows/to24-workspace-membership-edge.yml"
+      - "experiments/to24_external_consumer_bridge_20261206/**"
+      - "experiments/to24_workspace_membership_edge_20261207/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-workspace-edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b6e644aec17b3659c748b651d00755edfec7d2b3
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Verify frozen manifests and unchanged bridge source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "b6e644aec17b3659c748b651d00755edfec7d2b3"
+          test -z "$(git status --porcelain)"
+          test "$(sha256sum Cargo.toml | cut -d' ' -f1)" = "e4d3974da22550c0e01b340de27cea8c98bacb792840d1c25786c0b6407a2e00"
+          test "$(sha256sum experiments/to24_external_consumer_bridge_20261206/Cargo.toml | cut -d' ' -f1)" = "58aaa15e9556096508eed88a76caf0f6fc464da4e2ec2a9d9d8ceee1dcc85980"
+          test "$(sha256sum experiments/to24_external_consumer_bridge_20261206/src/lib.rs | cut -d' ' -f1)" = "7513517f8283d1d9c94791b3e411a9ffee15a5f48c214b0ca055ac343a1bcbb0"
+      - name: Check the single workspace-membership coordinate
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/to24-workspace-membership-edge"
+          mkdir -p "$evidence"
+          start_ns="$(date +%s%N)"
+          timeout 30s cargo metadata --no-deps --format-version 1 > "$evidence/metadata.json"
+          end_ns="$(date +%s%N)"
+          python3 - "$evidence/metadata.json" "$GITHUB_WORKSPACE" <<'PY'
+          import json, pathlib, sys
+          data = json.load(open(sys.argv[1], encoding="utf-8"))
+          root = pathlib.Path(sys.argv[2]).resolve()
+          package = next(p for p in data["packages"] if p["name"] == "adva-external-genesis-bridge-candidate")
+          assert pathlib.Path(data["workspace_root"]).resolve() == root
+          assert package["id"] in data["workspace_members"]
+          assert pathlib.Path(package["manifest_path"]).resolve() == root / "experiments/to24_external_consumer_bridge_20261206/Cargo.toml"
+          assert package["publish"] == []
+          print("WorkspaceMemberObserved/ExternalBridgeOnly")
+          PY
+          {
+            echo "metadata_start_ns=$start_ns"
+            echo "metadata_end_ns=$end_ns"
+            echo "metadata_wall_ns=$((end_ns-start_ns))"
+            echo "metadata_bytes=$(wc -c < "$evidence/metadata.json")"
+            echo "metadata_sha256=$(sha256sum "$evidence/metadata.json" | cut -d' ' -f1)"
+          } > "$evidence/metadata-cost.env"
+      - name: Execute exact root-workspace command once
+        shell: bash
+        run: |
+          set -uo pipefail
+          evidence="$RUNNER_TEMP/to24-workspace-membership-edge"
+          start_ns="$(date +%s%N)"
+          set +e
+          /usr/bin/time -v -o "$evidence/time.txt" sh -c 'timeout 30s cargo test -p adva-external-genesis-bridge-candidate' >"$evidence/stdout.txt" 2>"$evidence/stderr.txt"
+          exit_code=$?
+          set -e
+          end_ns="$(date +%s%N)"
+          {
+            echo "repository=mountain/adva"
+            echo "commit=b6e644aec17b3659c748b651d00755edfec7d2b3"
+            echo "command=timeout 30s cargo test -p adva-external-genesis-bridge-candidate"
+            echo "scope=WorkspaceMember/ExternalBridgeOnly"
+            echo "rustc=$(rustc --version)"
+            echo "cargo=$(cargo --version)"
+            echo "start_ns=$start_ns"
+            echo "end_ns=$end_ns"
+            echo "wall_ns=$((end_ns-start_ns))"
+            echo "exit_code=$exit_code"
+            echo "stdout_sha256=$(sha256sum "$evidence/stdout.txt" | cut -d' ' -f1)"
+            echo "stderr_sha256=$(sha256sum "$evidence/stderr.txt" | cut -d' ' -f1)"
+          } > "$evidence/test-cost.env"
+          cat "$evidence/stdout.txt"
+          cat "$evidence/stderr.txt" >&2
+          cat "$evidence/time.txt"
+          test "$exit_code" -eq 0
+          grep -F "test result: ok. 8 passed; 0 failed" "$evidence/stdout.txt"
+      - name: Upload workspace-edge evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: to24-workspace-membership-edge-evidence
+          path: ${{ runner.temp }}/to24-workspace-membership-edge
+          retention-days: 7
