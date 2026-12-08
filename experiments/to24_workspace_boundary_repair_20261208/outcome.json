@@ -1,0 +1,90 @@
+{
+  "assertions": {
+    "both_workspace_roots_match": true,
+    "exclude_bridge_member": true,
+    "exclude_dependency_not_member": true,
+    "promote_bridge_member": true,
+    "promote_dependency_member": true
+  },
+  "comparison": {
+    "claim": "finite authority-residual distinction only",
+    "exit_only_bytes": 35,
+    "typed_comparison_bytes": 523
+  },
+  "cost": {
+    "comparison_formation_ns": 108574,
+    "correction_replays": 0,
+    "search_candidates": 2,
+    "serialization_ns": 20932,
+    "variants": 2
+  },
+  "residual": [
+    "cargo tests",
+    "module export",
+    "module import",
+    "native call",
+    "registry insertion",
+    "issuer",
+    "Research 0090 coverage",
+    "Research 0092 promotion",
+    "arithmetic universality",
+    "hypothesized arithmetic truth",
+    "M6 filler"
+  ],
+  "schema": "adva.research.workspace-boundary-repair-comparison.outcome.v0",
+  "status": "BothRepairsMetadataValid/DifferentDependencyMembership",
+  "variants": {
+    "exclude": {
+      "bridge_member": true,
+      "coordinate_changes": ["bridge_member", "dependency_excluded", "bridge_nested_root_removed", "dependency_nested_root_removed"],
+      "dependency_member": false,
+      "exact_command": "timeout 30s cargo metadata --no-deps --format-version 1",
+      "exit_code": 0,
+      "manifest_sha256": {
+        "bridge_after": "38c42183fa8d2bb0bf1f31e1b830e6d13dc0ca1e9340a38683e8fe80b19335f8",
+        "bridge_before": "dfff922b36d8f37eccbd46fdf2d78fcbdeaa699f2e59b511d12314cdd550c1b9",
+        "dependency_after": "8ccc0b2c63a2b09ba07608e37063310a391e5dda85970d356580fec92415b667",
+        "dependency_before": "31514d543ec93f3c56e85cc40a4baa723027806e014b5ce6539ba35ca3c91f42",
+        "root_after": "b5c3e2502824e6749f9c9dacedb6ebae200eabcff680817b2ab6fa5013cf6ca0",
+        "root_before": "1c3753b86bb0e7be491ae33ad7a5a895f443da9a0c33850a6794ec9d648fd10c"
+      },
+      "metadata_parse_error": null,
+      "mode": "exclude",
+      "package_count": 6,
+      "peak_rss_kib": 29288,
+      "schema": "adva.research.workspace-boundary-repair.variant.v0",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 23465,
+      "stdout_sha256": "34e74d8652aa4ab55cca0cb5dd603d26f4dd74c07872c61ba9b9169644ec9dba",
+      "wall_ns": 29929533,
+      "workspace_root_ok": true
+    },
+    "promote": {
+      "bridge_member": true,
+      "coordinate_changes": ["bridge_member", "dependency_member", "bridge_nested_root_removed", "dependency_nested_root_removed"],
+      "dependency_member": true,
+      "exact_command": "timeout 30s cargo metadata --no-deps --format-version 1",
+      "exit_code": 0,
+      "manifest_sha256": {
+        "bridge_after": "38c42183fa8d2bb0bf1f31e1b830e6d13dc0ca1e9340a38683e8fe80b19335f8",
+        "bridge_before": "dfff922b36d8f37eccbd46fdf2d78fcbdeaa699f2e59b511d12314cdd550c1b9",
+        "dependency_after": "8ccc0b2c63a2b09ba07608e37063310a391e5dda85970d356580fec92415b667",
+        "dependency_before": "31514d543ec93f3c56e85cc40a4baa723027806e014b5ce6539ba35ca3c91f42",
+        "root_after": "6f15a70768e786a9b14569b010e99d369b1662f08c6a1d84c3b4b9b592106302",
+        "root_before": "1c3753b86bb0e7be491ae33ad7a5a895f443da9a0c33850a6794ec9d648fd10c"
+      },
+      "metadata_parse_error": null,
+      "mode": "promote",
+      "package_count": 7,
+      "peak_rss_kib": 29240,
+      "schema": "adva.research.workspace-boundary-repair.variant.v0",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 25203,
+      "stdout_sha256": "d9d1fb5209c3b623e6c5f071deda7bef4e6aca8ea2454cf5118768743c962649",
+      "wall_ns": 863598571,
+      "workspace_root_ok": true
+    }
+  }
+}
