@@ -1,0 +1,14 @@
+{
+  "schema": "adva.research.workspace-boundary-repair-comparison.contract.v0",
+  "frozen_at": "2026-12-08",
+  "question": "Which explicit second coordinate makes the bridge workspace-membership request Cargo-valid: promoting its nested-workspace dependency too, or flattening and excluding that dependency?",
+  "objects": ["root Cargo workspace", "external bridge", "issuer-deferred path dependency", "promote repair", "exclude repair", "two isolated worktrees"],
+  "types": ["member edge", "dependency workspace boundary", "excluded path dependency", "Cargo metadata receipt", "authority residual"],
+  "quantifiers": "Exactly two manifest variants, one metadata execution per variant, and one comparison; no tests or compilation.",
+  "arithmetic_domain": "Nonnegative member counts, changed-coordinate counts, bytes, nanoseconds and KiB only. Additive zero and multiplicative unity remain distinct and uninterpreted.",
+  "candidate_grammar": "promote := add bridge and dependency as members and remove both nested workspace roots; exclude := add bridge as member, explicitly exclude dependency and remove both nested workspace roots",
+  "evaluation": ["Cargo metadata exit status", "bridge membership", "dependency membership", "workspace root", "manifest change count", "retained publish=false", "residual authority difference"],
+  "budget": {"routes": 3, "variants": 2, "max_candidates_or_nodes": 2, "max_seconds_per_metadata_command": 30, "max_minutes_ci_job": 5, "implementation_correction_replays": 1, "max_retained_artifact_bytes": 1048576},
+  "routes": ["promote repair metadata", "exclude repair metadata", "typed comparison and refusal review"],
+  "non_goals": ["cargo test", "module export", "module import", "native call site", "registry insertion", "target-authority issuer", "Research 0090 coverage", "Research 0092 promotion", "arithmetic universality", "hypothesized arithmetic truth", "M6 filler"]
+}
