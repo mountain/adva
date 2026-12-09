@@ -1,0 +1,76 @@
+name: to24 excluded dependency bridge test
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/to24-excluded-dependency-bridge-test.yml"
+      - "experiments/to24_excluded_dependency_bridge_test_20261209/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a14bcda99430376d86b0d694fa258c2cd135dcb3
+          fetch-depth: 0
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify pinned preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a14bcda99430376d86b0d694fa258c2cd135dcb3"
+          git diff --exit-code
+          test "$(sha256sum experiments/to24_excluded_dependency_bridge_test_20261209/run.py | cut -d' ' -f1)" = "8c03c0bd6d40215d6c5385488bb5796b14bc67c5abe60c0f7436de65626ff882"
+          test "$(sha256sum experiments/to24_excluded_dependency_bridge_test_20261209/contract.json | cut -d' ' -f1)" = "eb3eb9eacbd3da26323e301b5fcd775c692fbc683a7774a2c63fc70db3d2397f"
+
+      - name: Prepare isolated worktree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/exclude-bridge-worktree" HEAD
+
+      - name: Run bounded excluded-dependency test
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 experiments/to24_excluded_dependency_bridge_test_20261209/run.py \
+            --repo "$RUNNER_TEMP/exclude-bridge-worktree" \
+            --output "$RUNNER_TEMP/exclude-bridge-evidence"
+
+      - name: Validate typed receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/exclude-bridge-evidence/outcome.json" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          outcome = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          assert outcome["repair"] == "exclude"
+          assert outcome["cost"]["repair_variants"] == 1
+          assert outcome["cost"]["candidate_nodes"] == 1
+          assert outcome["metadata"]["exact_command"] == "timeout 30s cargo metadata --no-deps --format-version 1"
+          if outcome["test"] is not None:
+              assert outcome["test"]["exact_command"] == "timeout 30s cargo test --manifest-path experiments/to24_external_consumer_bridge_20261206/Cargo.toml -- --nocapture"
+              assert outcome["test"]["wall_ns"] < 35_000_000_000
+          print(json.dumps(outcome, indent=2, sort_keys=True))
+          PY
+          test "$(du -sb "$RUNNER_TEMP/exclude-bridge-evidence" | cut -f1)" -lt 1048576
+
+      - name: Upload bounded evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: to24-excluded-dependency-bridge-test-evidence
+          path: ${{ runner.temp }}/exclude-bridge-evidence
+          retention-days: 7
+          if-no-files-found: error
