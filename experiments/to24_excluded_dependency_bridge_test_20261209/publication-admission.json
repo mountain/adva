@@ -4,13 +4,15 @@
   "resource_id": "to24-excluded-dependency-bridge-test-preflight-2026-12-09",
   "eligible_basis": "project-original",
   "files": [
-    {"path": "experiments/to24_excluded_dependency_bridge_test_20261209/README.md", "bytes": 1280, "sha256": "039683fe50f5c762efba0ad4b96cf654db165dc7a6ca9d90b1c65b1c6cc29e02"},
+    {"path": "experiments/to24_excluded_dependency_bridge_test_20261209/README.md", "bytes": 2325, "sha256": "94de64cafcf2ff898d4dd53380c315c6b08f7ede942eceab228e19da411b516a"},
     {"path": "experiments/to24_excluded_dependency_bridge_test_20261209/contract.json", "bytes": 2179, "sha256": "eb3eb9eacbd3da26323e301b5fcd775c692fbc683a7774a2c63fc70db3d2397f"},
-    {"path": "experiments/to24_excluded_dependency_bridge_test_20261209/run.py", "bytes": 9855, "sha256": "8c03c0bd6d40215d6c5385488bb5796b14bc67c5abe60c0f7436de65626ff882"}
+    {"path": "experiments/to24_excluded_dependency_bridge_test_20261209/run.py", "bytes": 9855, "sha256": "8c03c0bd6d40215d6c5385488bb5796b14bc67c5abe60c0f7436de65626ff882"},
+    {"path": "experiments/to24_excluded_dependency_bridge_test_20261209/outcome.json", "bytes": 2625, "sha256": "070fa1f8966a50ba18b6ec25a6862d73814048235b344895ec2bcb4c30cb1d16"},
+    {"path": "experiments/to24_excluded_dependency_bridge_test_20261209/attestation.json", "bytes": 789, "sha256": "58118458cfb18773f512b9e455175923a781de3a2acad9f905d01c2985be34cf"}
   ],
   "provenance": {
     "source_url": "https://github.com/mountain/adva",
-    "source_version": "Adva main 6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9 and draft PR 235 head 2615c5b27fc8f6f1a7464f4b8962b81d6b5f48df",
+    "source_version": "Adva main 6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9 and bounded workflow trigger f3f277e912e97702dcbb696319cf577ec076138b",
     "creator_or_rights_holder": "Research direction by Mingli Yuan. Original bounded contract, runner and prose by Codex (OpenAI), contributed under Unknown v0.3.",
     "publication_basis_evidence_urls": [
       "https://github.com/mountain/adva/blob/6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9/Unknown-LICENSE-v0.3.md",
@@ -22,7 +24,7 @@
     "jurisdictions_and_limitations": "Unknown v0.3 applies to the original contribution to the extent provided by its dedication and fallback. Existing Adva manifests and Rust crates remain separately governed and are referenced rather than copied into the retained evidence.",
     "incorporated_components": [
       {"component": "Existing root, bridge and issuer-deferred Cargo manifests and bridge tests", "basis": "Existing Adva project material", "review": "Used as temporary-worktree inputs; no manifest mutation is retained by the preflight commit."},
-      {"component": "Bounded contract, runner and report", "basis": "Project-original", "review": "New code and prose; execution status remains Unknown until exact remote evidence exists."}
+      {"component": "Bounded contract, runner, report and evidence receipt", "basis": "Project-original", "review": "New code and prose plus machine-produced bounded test receipts; exact hashes and remote identifiers are retained."}
     ],
     "transformations": ["Defined one explicit excluded-dependency workspace repair.", "Gated the exact test command on membership verification.", "Separated test replay from native integration and authority claims."]
   },
@@ -32,6 +34,6 @@
     "all_components_reviewed": true,
     "output_publication_reviewed": true,
     "unresolved_questions": [],
-    "decision_reason": "Admit the three project-original preflight files under Unknown v0.3. No repaired manifest is retained, and exact execution remains an explicit residual."
+    "decision_reason": "Admit the project-original preflight and bounded machine evidence under Unknown v0.3. No repaired manifest is retained; the result establishes one membership boundary and eight existing tests only."
   }
 }
