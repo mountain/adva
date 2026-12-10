@@ -1,0 +1,79 @@
+name: to24 promote lint inheritance
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6c78bd7e96761af68387a20b442d8b2a48c9cf29
+          fetch-depth: 0
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify pinned preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "6c78bd7e96761af68387a20b442d8b2a48c9cf29"
+          git diff --exit-code
+          test "$(sha256sum experiments/to24_promote_lint_inheritance_20261210/run.py | cut -d' ' -f1)" = "fd145a76cf0d38814824763ce5f9765fa03fc3735a89eb798b678e48b62b8daa"
+          test "$(sha256sum experiments/to24_promote_lint_inheritance_20261210/contract.json | cut -d' ' -f1)" = "4be5424970c3c0a3cfba7df0f483a363b8f16aa46a6ae491e5b7083df3525e82"
+          test "$(sha256sum experiments/to24_promote_lint_inheritance_20261210/input.json | cut -d' ' -f1)" = "31d9dce9f3c4972f80384a34e7fec11c9afe0d5d70671c880d127a4a5f1a9eb5"
+
+      - name: Prepare isolated worktree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/promote-lint-worktree" HEAD
+
+      - name: Run bounded promoted lint-inheritance replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 experiments/to24_promote_lint_inheritance_20261210/run.py \
+            --repo "$RUNNER_TEMP/promote-lint-worktree" \
+            --output "$RUNNER_TEMP/promote-lint-evidence"
+
+      - name: Validate typed receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/promote-lint-evidence/outcome.json" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          outcome = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          assert outcome["repair"] == "promote-with-lint-inheritance"
+          assert outcome["cost"]["routes"] == 3
+          assert outcome["cost"]["repair_variants"] == 1
+          assert outcome["cost"]["candidate_nodes"] == 1
+          assert outcome["metadata"]["exact_command"] == "timeout 30s cargo metadata --no-deps --format-version 1"
+          assert outcome["bridge_test"]["exact_command"] == "timeout 30s cargo test -p adva-external-genesis-bridge-candidate --lib -- --nocapture"
+          assert outcome["candidate_test"]["exact_command"] == "timeout 30s cargo test -p adva-issuer-deferred-genesis-intake-candidate --lib -- --nocapture"
+          assert outcome["metadata"]["wall_ns"] < 35_000_000_000
+          assert outcome["bridge_test"]["wall_ns"] < 35_000_000_000
+          assert outcome["candidate_test"]["wall_ns"] < 35_000_000_000
+          assert outcome["status"] == "PromoteLintInheritancePassed/BothMembersRootVisible"
+          print(json.dumps(outcome, indent=2, sort_keys=True))
+          PY
+          test "$(du -sb "$RUNNER_TEMP/promote-lint-evidence" | cut -f1)" -lt 1048576
+
+      - name: Upload bounded evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: to24-promote-lint-inheritance-evidence
+          path: ${{ runner.temp }}/promote-lint-evidence
+          retention-days: 7
+          if-no-files-found: error
