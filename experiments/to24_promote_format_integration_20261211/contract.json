@@ -1,0 +1,66 @@
+{
+  "schema": "adva.research.promote-format-integration.contract.v0",
+  "frozen_at": "2026-12-11",
+  "question": "Can the verified promote-with-lint-inheritance repair be formatted and admitted as one root-workspace integration while preserving the standard Rust formatting, Clippy, and workspace-test boundaries?",
+  "source": {
+    "main": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+    "branch_predecessor": "6cea5b2124e21c3d0038d18fc26f75bfc47f49b5",
+    "predecessor_status": "PromoteLintInheritancePassed/BothMembersRootVisible",
+    "predecessor_patch_sha256": "fa264f08dfe030967b9f6ee8eb12a35d33f15602d698e5026df957395efefa7f",
+    "predecessor_lock_sha256": "c2294c9af1f94f0fd35eb04c1f64edc842499946d77a1bd5b58f7004369fb815"
+  },
+  "objects": {
+    "repair_patch": "experiments/to24_promote_lint_inheritance_20261210/promote-with-lints.patch",
+    "root_lock": "experiments/to24_promote_lint_inheritance_20261210/Cargo.lock.promoted",
+    "bridge": "experiments/to24_external_consumer_bridge_20261206",
+    "candidate": "experiments/to24_issuer_deferred_inert_intake_20261202"
+  },
+  "types": {
+    "construction": "deterministic Cargo manifest, lock, and rustfmt byte transformation",
+    "verification": "process exit, exact changed-path set, test-count and digest receipt",
+    "authority": "finite repository engineering evidence only"
+  },
+  "quantifiers": {
+    "integration_candidates": 1,
+    "routes": 3,
+    "format_construction_runs": 1,
+    "format_check_runs": 1,
+    "clippy_runs": 1,
+    "workspace_test_runs": 1
+  },
+  "arithmetic_domain": "finite integer counts, nanosecond durations, byte lengths and SHA-256 digests; additive zero and multiplicative unit remain separate and no quotient is formed",
+  "candidate_grammar": [
+    "apply the exact predecessor three-manifest patch",
+    "install the exact predecessor root lock",
+    "run rustfmt once over the promoted workspace",
+    "retain only the declared six integration paths"
+  ],
+  "acceptance": [
+    "exact predecessor patch and lock hashes match",
+    "rustfmt construction and subsequent fmt check exit zero",
+    "the changed path set is exactly root manifest, root lock, two package manifests, and two package lib.rs files",
+    "workspace Clippy with -D warnings exits zero",
+    "workspace tests exit zero with 303 passed and 0 failed",
+    "the retained bytes match the artifact receipt"
+  ],
+  "budget": {
+    "routes": 3,
+    "integration_candidates": 1,
+    "maximum_candidates_or_nodes": 100000,
+    "per_command_timeout_seconds": 30,
+    "workflow_timeout_minutes": 6,
+    "maximum_correction_replays": 1,
+    "artifact_bytes": 2097152
+  },
+  "non_goals": [
+    "semantic changes to bridge or candidate logic",
+    "new vocabulary promotion",
+    "native adva-witness consumer call",
+    "registry insertion or issuer authority",
+    "Research 0090 coverage",
+    "Research 0092 promotion",
+    "arithmetic universality",
+    "hypothesized arithmetic truth",
+    "M6 filler"
+  ]
+}
