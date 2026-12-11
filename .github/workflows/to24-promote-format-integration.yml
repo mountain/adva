@@ -1,0 +1,82 @@
+name: to24 promote format integration
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8fd130f290c53ab633f1c36da2095bf98e49cc65
+          fetch-depth: 0
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Verify pinned preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "8fd130f290c53ab633f1c36da2095bf98e49cc65"
+          git diff --exit-code
+          test "$(sha256sum experiments/to24_promote_format_integration_20261211/run.py | cut -d' ' -f1)" = "11922860b3bee2709908f85ae2979033c544d5d16cf6db2487a371bd55c2956f"
+          test "$(sha256sum experiments/to24_promote_format_integration_20261211/contract.json | cut -d' ' -f1)" = "68df82af4c129a4e794b3e4dee25a862ea3df7f93cb9c2a55f22479034e744af"
+          test "$(sha256sum experiments/to24_promote_format_integration_20261211/input.json | cut -d' ' -f1)" = "a99720496f60623a9a5d25f577af665c9edcf2274c95f3f9e83d0b9434b1e23b"
+
+      - name: Prepare isolated worktree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/promote-format-worktree" HEAD
+
+      - name: Run bounded format integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 experiments/to24_promote_format_integration_20261211/run.py \
+            --repo "$RUNNER_TEMP/promote-format-worktree" \
+            --output "$RUNNER_TEMP/promote-format-evidence"
+
+      - name: Validate typed receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/promote-format-evidence/outcome.json" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          outcome = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          assert outcome["cost"]["routes"] == 3
+          assert outcome["cost"]["integration_candidates"] == 1
+          assert outcome["cost"]["candidate_nodes"] == 1
+          assert outcome["path_boundary_ok"] is True
+          assert outcome["route_1_format"]["format_check"]["wall_ns"] < 35_000_000_000
+          assert outcome["route_2_clippy"]["wall_ns"] < 35_000_000_000
+          assert outcome["route_3_workspace_tests"]["wall_ns"] < 35_000_000_000
+          assert outcome["status"] == "PromoteFormatIntegrationPassed/StandardRustRoutesGreen"
+          assert outcome["route_3_workspace_tests"]["passed_total"] == 303
+          assert outcome["route_3_workspace_tests"]["failed_total"] == 0
+          print(json.dumps(outcome, indent=2, sort_keys=True))
+          PY
+          test "$(du -sb "$RUNNER_TEMP/promote-format-evidence" | cut -f1)" -lt 2097152
+
+      - name: Upload bounded evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: to24-promote-format-integration-evidence
+          path: ${{ runner.temp }}/promote-format-evidence
+          retention-days: 7
+          if-no-files-found: error
