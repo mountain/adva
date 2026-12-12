@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d50e15ea2e01891bc3d577479f9a55e4041e7afa
+          ref: fb589ab239403d7a3b33b2091bf46b7a1bdfbd9e
           fetch-depth: 0
 
       - uses: dtolnay/rust-toolchain@stable
@@ -28,10 +28,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "d50e15ea2e01891bc3d577479f9a55e4041e7afa"
+          test "$(git rev-parse HEAD)" = "fb589ab239403d7a3b33b2091bf46b7a1bdfbd9e"
           git diff --exit-code
-          test "$(sha256sum experiments/to24_promote_test_shards_20261212/run.py | cut -d' ' -f1)" = "8ca98dbe4caed9b499b9a4792f4d8e81b608f63f868be2b9653f3fa1ff1555c7"
-          test "$(sha256sum experiments/to24_promote_test_shards_20261212/contract.json | cut -d' ' -f1)" = "a9c8bc8b5341555f1ebce621f787ed866a648db1a690762b7f16c26519ef5618"
+          test "$(sha256sum experiments/to24_promote_test_shards_20261212/run.py | cut -d' ' -f1)" = "9b45629d419dd104426537c7fe3372873cf2c2c63127eb20b63c8bbcc9da70b3"
+          test "$(sha256sum experiments/to24_promote_test_shards_20261212/contract.json | cut -d' ' -f1)" = "0017180932326a57921f32445d090e5c0a5a7f33a7bcf4207a7258447625a611"
           test "$(sha256sum experiments/to24_promote_test_shards_20261212/input.json | cut -d' ' -f1)" = "9d2af75af0ae8a377ed9db7dcae382ed608a8a60693a0580f7b035324e76564c"
 
       - name: Prepare isolated worktree
