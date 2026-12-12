@@ -1,0 +1,14 @@
+{
+  "schema": "adva.research.external-consumer-bridge.contract.v0",
+  "frozen_at": "2026-12-06",
+  "question": "Can one isolated dual-dependency Rust consumer call the tested issuer-deferred parser and reference adva-witness while structurally refusing native registration?",
+  "objects": ["the tested issuer-deferred candidate", "adva-witness", "one isolated dual-dependency consumer", "one exact Cargo execution receipt"],
+  "types": ["external request", "candidate parse result", "external bridge receipt", "native-registration refusal", "execution residual"],
+  "quantifiers": "One real payload, one fresh payload, six refusal or invariance controls, and one exact bounded Cargo execution; no native integration claim.",
+  "arithmetic_domain": "Nonnegative test counts, nanoseconds and KiB; exact version numbers, booleans, strings and digests. No additive-zero or multiplicative-unit identification is used.",
+  "candidate_grammar": "A payload, bound digest and registration flag map to ExternalBridgeObserved, a candidate refusal, or NativeRegistrationForbidden; no output can register or issue authority.",
+  "evaluation": ["compile both path dependencies", "call the real candidate parser", "bind the adva-witness research schema", "reuse on a fresh payload", "refuse registration before parse", "retain exact command output and resource cost"],
+  "budget": {"routes": 3, "max_candidates_or_nodes": 100000, "max_seconds_exact_command": 30, "max_minutes_ci_job": 5, "max_tests": 8, "implementation_correction_replays": 1, "max_retained_artifact_bytes": 1048576},
+  "routes": ["source and dependency preflight", "one exact remote Cargo execution", "receipt and refusal review"],
+  "non_goals": ["root workspace membership", "adva-witness dependency or module changes", "native registration", "issuer authority", "Research 0090 coverage", "Research 0092 promotion", "arithmetic universality", "hypothesized arithmetic truth", "M6 filler"]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "adva.research.authority-separated-genesis-intake-adapter.input.v0",
+  "repository": "mountain/adva",
+  "main_commit": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+  "draft_pr": 235,
+  "predecessor_frontier": {
+    "head_commit": "670686ac47467f98fc7f656d7f2e45f6e7e2fc84",
+    "input_sha256": "42f564d4140a453fec2b62650aeb8387046ff0d9d60912a5ff8bd04cb4e77070",
+    "run_sha256": "4912beb1eb52267797e9368e5f16a85bebd0def4225d4562e93b398a8ab7d136",
+    "outcome_sha256": "c157771cb97e5f20c6601e1bc6007ac4698a01919d740e3f553e7008a7a9387c",
+    "status": "PassedBoundedNativeGenesisIntakeFrontier",
+    "word": "native genesis intake frontier"
+  },
+  "payload_source": {
+    "head_commit": "6e23e19c183dc866632986845f274d7e52f3fe01",
+    "input_sha256": "e0c64f69491294266db4ab303158e3dd9320334c8512e381001ceb067ba18099",
+    "run_sha256": "af706920e3fe221bd6a1adfef32da717bf4cabd6006314e1be9c87163b412435",
+    "outcome_sha256": "0403153d6b515a9653ec82abacee566a48ebccfdebd35667707f29bbafdad844",
+    "status": "PassedBoundedGenesisStampedTargetSuccessor",
+    "word": "genesis-stamped target successor"
+  },
+  "source_pins": {
+    "AGENTS.md": "f7aecb031b7c581738bf992b4cfa9a9e69b0d19d",
+    "docs/RESEARCH_ENGINEERING_AGENDA.md": "b2fc820b82a7e29e2fc7ab1e3efae9798120826e",
+    "docs/claims.toml": "d60c1a775a696b70f509a0018cf76085aa3e5b64",
+    "docs/research/0090-prefix-frontier-closure-calibration-plan.md": "f646cdcf10bf7d0449d91c11a65eeba43bc751e2",
+    "docs/research/0092-generative-distributivity-venture-calibration-plan.md": "8329d057752e49c8794d54659f048848a64e8241",
+    "docs/research/0123-arithmetic-universality-and-hypothesized-truth.md": "895458ede946b9158ee90c1795c8cb8fe9d0394c",
+    "crates/adva-witness/src/inquiry.rs": "df6fd8a1191f49417b79ea9e564ad77ceae2a278",
+    "experiments/to24_native_genesis_intake_frontier_20261130/README.md": "7d01c4648da75e66513d3c6d1d1dff7b80cd8745",
+    "experiments/to24_native_genesis_intake_frontier_20261130/outcome.json": "706ae27b3224c36aab93094d653efec9cd2525c5"
+  },
+  "structural_precedent": {
+    "id": "InquiryFrontierV0",
+    "path": "crates/adva-witness/src/inquiry.rs",
+    "blob": "df6fd8a1191f49417b79ea9e564ad77ceae2a278",
+    "borrowed_shape_only": [
+      "parent_frontier_digest",
+      "sequence",
+      "digest"
+    ],
+    "authority_scope": "NoneForTargetGenesis"
+  },
+  "real_request": {
+    "schema": "adva.research.authority-separated-genesis-intake-adapter.request.v0",
+    "adapter_kind": "ExternalParserOnly",
+    "authority_separation_guard": true,
+    "structural_precedent_id": "InquiryFrontierV0",
+    "registration_requested": false,
+    "filler_claimed": false,
+    "independent_issuer": null
+  },
+  "fixture_issuer": {
+    "schema": "adva.research.fixture-independent-target-authority-issuer.v0",
+    "id": "fixture.independent-target-authority",
+    "version": 0,
+    "authority_receipt_digest": "fixture:independent-target-authority-receipt:v0",
+    "scope": "FixtureOnlyNoNativeAuthority"
+  },
+  "noncomposition_rule": "InquiryFrontierStructureDoesNotConferTargetAuthority"
+}

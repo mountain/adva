@@ -1,0 +1,80 @@
+name: to24 promote test shards
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fb589ab239403d7a3b33b2091bf46b7a1bdfbd9e
+          fetch-depth: 0
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Verify pinned preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "fb589ab239403d7a3b33b2091bf46b7a1bdfbd9e"
+          git diff --exit-code
+          test "$(sha256sum experiments/to24_promote_test_shards_20261212/run.py | cut -d' ' -f1)" = "9b45629d419dd104426537c7fe3372873cf2c2c63127eb20b63c8bbcc9da70b3"
+          test "$(sha256sum experiments/to24_promote_test_shards_20261212/contract.json | cut -d' ' -f1)" = "0017180932326a57921f32445d090e5c0a5a7f33a7bcf4207a7258447625a611"
+          test "$(sha256sum experiments/to24_promote_test_shards_20261212/input.json | cut -d' ' -f1)" = "9d2af75af0ae8a377ed9db7dcae382ed608a8a60693a0580f7b035324e76564c"
+
+      - name: Prepare isolated worktree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/promote-shards-worktree" HEAD
+
+      - name: Run bounded test shards
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 experiments/to24_promote_test_shards_20261212/run.py \
+            --repo "$RUNNER_TEMP/promote-shards-worktree" \
+            --output "$RUNNER_TEMP/promote-shards-evidence"
+
+      - name: Validate typed receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/promote-shards-evidence/outcome.json" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          outcome = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          assert outcome["cost"]["substantive_routes"] == 3
+          assert outcome["cost"]["integration_candidates"] == 1
+          assert outcome["coverage_inventory"]["intersection"] == []
+          assert outcome["coverage_inventory"]["union_complete"] is True
+          assert outcome["coverage_inventory"]["target_inventory_ok"] is True
+          assert outcome["status"] == "PromoteShardedIntegrationPassed/Exact303Union"
+          assert outcome["test_totals"] == {"failed": 0, "passed": 303}
+          for route in outcome["routes"].values():
+              for receipt in route.values():
+                  assert receipt["wall_ns"] < 35_000_000_000
+          print(json.dumps(outcome, indent=2, sort_keys=True))
+          PY
+          test "$(du -sb "$RUNNER_TEMP/promote-shards-evidence" | cut -f1)" -lt 3145728
+
+      - name: Upload bounded evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: to24-promote-test-shards-evidence
+          path: ${{ runner.temp }}/promote-shards-evidence
+          retention-days: 7
+          if-no-files-found: error
