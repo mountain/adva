@@ -70,6 +70,16 @@ default test surface, or a separately justified compile-cache receipt. Either
 continuation must account for the present two attempts and cannot reset their
 costs.
 
+The evidence commit still satisfied the then-active `pull_request` path filter
+and unintentionally triggered run
+[48987917734](https://github.com/mountain/adva/actions/runs/48987917734).
+It repeated the same Unknown result (197 passed, zero failed, route 1 exit 124)
+and is not treated as an additional correction or as support for the claim.
+Its formation/fetch times were 3,190,882,359/1,197,766,883 ns and peak child
+RSS was 1,069,300 KiB. The final workflow is manual-only, preventing later
+evidence commits from repeating the exhausted contract. This unintended run is
+reported as process debt rather than hidden or used to strengthen confidence.
+
 Authorship: research direction by Mingli Yuan; bounded contract, runner and
 record authored by Codex (OpenAI), submitted through Mingli Yuan's account as
 an authorized proxy. Account transport is not endorsement, review, or a
