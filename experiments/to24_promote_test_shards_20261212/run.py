@@ -122,7 +122,8 @@ def main() -> None:
     apply_run = execute(["git", "apply", PATCH], repo) if predecessor_ok and apply_check["exit_code"] == 0 else None
     if apply_run is not None and apply_run["exit_code"] == 0:
         shutil.copyfile(repo / LOCK, repo / "Cargo.lock")
-    format_run = execute(["timeout", "30s", "cargo", "fmt", "--all"], repo) if apply_run is not None and apply_run["exit_code"] == 0 else None
+    fetch_run = execute(["timeout", "30s", "cargo", "fetch", "--locked"], repo) if apply_run is not None and apply_run["exit_code"] == 0 else None
+    format_run = execute(["timeout", "30s", "cargo", "fmt", "--all"], repo) if fetch_run is not None and fetch_run["exit_code"] == 0 else None
     metadata_run = execute(["timeout", "30s", "cargo", "metadata", "--locked", "--no-deps", "--format-version", "1"], repo) if format_run is not None and format_run["exit_code"] == 0 else None
     formation_ns = time.perf_counter_ns() - formation_started
 
@@ -144,6 +145,7 @@ def main() -> None:
     construction_ok = bool(
         predecessor_ok and apply_check["exit_code"] == 0 and apply_run is not None
         and apply_run["exit_code"] == 0 and format_run is not None
+        and fetch_run is not None and fetch_run["exit_code"] == 0
         and format_run["exit_code"] == 0 and metadata_run is not None
         and metadata_run["exit_code"] == 0 and path_boundary_ok and target_inventory_ok
     )
@@ -169,7 +171,7 @@ def main() -> None:
     else:
         status = "PromoteShardedIntegrationPassed/Exact303Union"
 
-    for label, run in [("apply-check", apply_check), ("apply", apply_run), ("format", format_run), ("metadata", metadata_run), *routes]:
+    for label, run in [("apply-check", apply_check), ("apply", apply_run), ("fetch", fetch_run), ("format", format_run), ("metadata", metadata_run), *routes]:
         if run is not None:
             (output / f"{label}-stdout.txt").write_bytes(run["stdout"])
             (output / f"{label}-stderr.txt").write_bytes(run["stderr"])
@@ -218,8 +220,9 @@ def main() -> None:
             "integration_candidates": 1,
             "candidate_nodes": 1,
             "formation_ns": formation_ns,
+            "dependency_fetch_ns": None if fetch_run is None else fetch_run["wall_ns"],
             "peak_rss_kib": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
-            "correction_replays": 0,
+            "correction_replays": 1,
         },
         "residual": [
             "native adva-witness consumer call", "registry insertion and issuer authority",

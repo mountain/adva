@@ -24,6 +24,11 @@ five command receipts to sum to exactly 303 passing tests and zero failures.
 Thus target sharding may change scheduling but not the selected finite test
 surface.
 
+The first remote execution mixed registry download into route 1's first test
+window and timed out before a test began. The single allowed implementation
+correction adds one separately bounded `cargo fetch --locked` formation step;
+it does not change a test selector, expected count, or acceptance condition.
+
 Replay in an isolated worktree:
 
 ```sh
