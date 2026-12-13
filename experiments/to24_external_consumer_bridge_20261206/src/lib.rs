@@ -72,7 +72,11 @@ mod tests {
         })
     }
 
-    fn inspect(value: &Value, digest: &str, register: bool) -> Result<ExternalBridgeReceiptV0, ExternalBridgeErrorV0> {
+    fn inspect(
+        value: &Value,
+        digest: &str,
+        register: bool,
+    ) -> Result<ExternalBridgeReceiptV0, ExternalBridgeErrorV0> {
         inspect_external_genesis_v0(ExternalBridgeRequestV0 {
             payload_json: &serde_json::to_vec(value).unwrap(),
             externally_bound_payload_digest: digest,
@@ -102,19 +106,30 @@ mod tests {
     #[test]
     fn native_registration_request_is_refused_before_parse() {
         let malformed = json!({"schema": "wrong"});
-        assert_eq!(inspect(&malformed, "bad", true), Err(ExternalBridgeErrorV0::NativeRegistrationForbidden));
+        assert_eq!(
+            inspect(&malformed, "bad", true),
+            Err(ExternalBridgeErrorV0::NativeRegistrationForbidden)
+        );
     }
 
     #[test]
     fn malformed_digest_retains_candidate_refusal() {
-        assert_eq!(inspect(&payload(), "bad", false), Err(ExternalBridgeErrorV0::Candidate(IntakeErrorV0::SuccessorPayloadDigest)));
+        assert_eq!(
+            inspect(&payload(), "bad", false),
+            Err(ExternalBridgeErrorV0::Candidate(
+                IntakeErrorV0::SuccessorPayloadDigest
+            ))
+        );
     }
 
     #[test]
     fn wrong_schema_retains_candidate_refusal() {
         let mut value = payload();
         value["schema"] = json!("wrong");
-        assert_eq!(inspect(&value, DIGEST, false), Err(ExternalBridgeErrorV0::Candidate(IntakeErrorV0::Schema)));
+        assert_eq!(
+            inspect(&value, DIGEST, false),
+            Err(ExternalBridgeErrorV0::Candidate(IntakeErrorV0::Schema))
+        );
     }
 
     #[test]
@@ -139,4 +154,3 @@ mod tests {
         assert_eq!(first, second);
     }
 }
-

@@ -42,3 +42,41 @@ Authorship: research direction by Mingli Yuan; bounded contract, runner and
 record authored by Codex (OpenAI), submitted through Mingli Yuan's account as
 an authorized proxy. Account transport is not endorsement, review, or a
 correctness claim.
+
+## Observed bounded result
+
+[Run 49121207168](https://github.com/mountain/adva/actions/runs/49121207168)
+returned `PromotePackageShardedIntegrationPassed/Exact303Union`. The exact
+seven-package workspace and all twenty-two witness integration targets matched
+the frozen inventory. The three non-witness package selectors were disjoint and
+covered exactly the same six packages as the predecessor; the two integration
+target halves were also disjoint and complete.
+
+All seven test commands exited zero within their independent 30-second bounds:
+
+| Command group | Passed | Wall time (ns) |
+| --- | ---: | ---: |
+| four core packages | 98 | 13,919,196,499 |
+| external bridge package | 8 | 19,967,852,199 |
+| Python package | 0 | 6,280,022,602 |
+| witness lib/bin units | 31 | 6,265,603,328 |
+| first eleven witness integration targets | 73 | 3,940,634,978 |
+| remaining eleven witness integration targets | 93 | 8,180,134,305 |
+| witness docs | 0 | 1,088,285,350 |
+
+The receipts sum to exactly 303 passed and zero failed tests. Dependency fetch
+took 1,367,247,454 ns, total formation took 2,547,379,307 ns, serialization
+took 106,911 ns, and peak child-process RSS was 1,084,472 KiB. The run used one
+candidate, three substantive routes, seven test commands and zero correction
+replays. Its artifact is 30,114 bytes with ZIP SHA-256
+`619e57dba6bbfd7a41723fbc26b48bf836ba6d41af0cdfcd2b3cb267e77b78b2`;
+the 15,376-byte outcome has SHA-256
+`e968c80651a42874378013927e9edc9ec3dd56f3fb73990358850d832e2af559`.
+
+Because this new schedule executes the exact previously retained candidate and
+meets the unchanged 303/0 acceptance condition, the six retained integration
+files are applied to this isolated branch. This closes only the bounded
+workspace-integration residual. It does not add a native consumer call or
+issuer authority, and it leaves Research 0090 global coverage, Research 0092
+promotion, arithmetic universality, hypothesized arithmetic truth and M6
+filling open.

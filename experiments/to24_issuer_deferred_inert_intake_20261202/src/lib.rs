@@ -2,8 +2,7 @@ use serde::Deserialize;
 
 pub const GENESIS_PAYLOAD_SCHEMA_V0: &str =
     "adva.research.genesis-stamped-target-successor.payload.v0";
-pub const ISSUER_DEFERRED_STATUS_V0: &str =
-    "ParsedGenesis/IndependentIssuerRequired";
+pub const ISSUER_DEFERRED_STATUS_V0: &str = "ParsedGenesis/IndependentIssuerRequired";
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -168,12 +167,18 @@ mod tests {
     fn empty_parent_is_refused() {
         let mut value = payload();
         value["parent_target_digest"] = json!("");
-        assert_eq!(parse(&value, DIGEST), Err(IntakeErrorV0::ParentTargetDigest));
+        assert_eq!(
+            parse(&value, DIGEST),
+            Err(IntakeErrorV0::ParentTargetDigest)
+        );
     }
 
     #[test]
     fn malformed_external_digest_is_refused() {
-        assert_eq!(parse(&payload(), "not-a-digest"), Err(IntakeErrorV0::SuccessorPayloadDigest));
+        assert_eq!(
+            parse(&payload(), "not-a-digest"),
+            Err(IntakeErrorV0::SuccessorPayloadDigest)
+        );
     }
 
     #[test]
@@ -201,7 +206,10 @@ mod tests {
     fn empty_origin_is_refused() {
         let mut value = payload();
         value["authority_origin_envelope_digest"] = json!("");
-        assert_eq!(parse(&value, DIGEST), Err(IntakeErrorV0::AuthorityOriginEnvelope));
+        assert_eq!(
+            parse(&value, DIGEST),
+            Err(IntakeErrorV0::AuthorityOriginEnvelope)
+        );
     }
 
     #[test]
@@ -215,7 +223,10 @@ mod tests {
     fn missing_nonretroactivity_is_refused() {
         let mut value = payload();
         value["nonretroactivity_guard"] = json!(false);
-        assert_eq!(parse(&value, DIGEST), Err(IntakeErrorV0::NonretroactivityGuard));
+        assert_eq!(
+            parse(&value, DIGEST),
+            Err(IntakeErrorV0::NonretroactivityGuard)
+        );
     }
 
     #[test]
@@ -225,4 +236,3 @@ mod tests {
         assert_eq!(parse(&value, DIGEST), Err(IntakeErrorV0::CreationMode));
     }
 }
-
