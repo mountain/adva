@@ -14,6 +14,9 @@ from experiments.bounded_mix.fixtures import interpreters
 from experiments.bounded_mix.campaign_v2 import select, V2, receipt
 from experiments.bounded_mix.runtime_v2 import profile
 from experiments.bounded_self_compiler.language import TARGET, decode_target
+from experiments.evidence_profile_succession_20261214.check import (
+    verify_historical_profile,
+)
 
 EVIDENCE = ROOT / 'experiments/bounded_mix/evidence'
 
@@ -45,8 +48,23 @@ def bundles():
         manifest = json.loads(raw['source-manifest.json'])
         for path, entry in manifest.items():
             assert sha(raw[entry['snapshot']]) == entry['sha256']
-            if path.startswith(('programs/', 'crates/')) or path.endswith('Cargo.lock'):
+            if path.startswith(('programs/', 'crates/')):
                 assert (ROOT / path).read_bytes() == raw[entry['snapshot']]
+        cost = json.loads(raw['cost.json'])
+        version = 2 if name == 'v2-attempt-01' else 1
+        machine = (
+            raw['native-v2-source.rs']
+            if version == 2
+            else raw[manifest['crates/adva-witness/src/data_machine_v1.rs']['snapshot']]
+        )
+        current = verify_historical_profile(
+            version,
+            machine,
+            raw[manifest['Cargo.lock']['snapshot']],
+            cost['profile'],
+        )
+        if version == 2:
+            assert current == profile()
         result[name] = raw
     return result
 
@@ -169,7 +187,7 @@ def test_contract_lineage_profiles_and_finite_costs(bundles):
                 assert sha(raw) == call['sha256']
                 assert read(b, call['name'] + '.run.adva')['profile'] == cost['profile']
         if name == 'v2-attempt-01':
-            assert cost['profile'] == profile()
+            assert cost['profile'] != profile()
             assert read(b, 'contract-v1.json') == successor
             summary = read(b, 'summary.json')
             assert summary['first_second_code_equalities'] == 5
