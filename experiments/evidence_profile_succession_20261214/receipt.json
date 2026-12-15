@@ -1,7 +1,7 @@
 {
   "schema": "adva.research.evidence-profile-succession.v0",
   "date": "2026-12-14",
-  "status": "ExactProfileInputSuccessionSpecified",
+  "status": "OneImplementationCorrectionPrepared",
   "problem": {
     "question": "Can retained bounded data-machine evidence remain exactly replayable after an intentional workspace Cargo.lock integration without rewriting the retained evidence or treating its old profile as the live profile?",
     "objects": [
@@ -30,7 +30,7 @@
     "status": "DependencyFreePreflightPassed",
     "assertions": 39,
     "wall_seconds": 0.6609587770017242,
-    "python_bytecode_compile_seconds": 0.040,
+    "python_bytecode_compile_seconds": 0.04,
     "peak_memory": "NotMeasured",
     "search_candidates": 0,
     "correction_replays": 0,
@@ -64,5 +64,25 @@
     "arithmetic_universality_supported": false,
     "hypothesized_arithmetic_truth_supported": false,
     "m6_filler_constructed": false
+  },
+  "validation": {
+    "run_id": 49309298471,
+    "url": "https://github.com/mountain/adva/actions/runs/49309298471",
+    "result": "SingleResidual",
+    "python_3_12": {
+      "passed": 3466,
+      "failed": 1,
+      "skipped": 5,
+      "wall_seconds": 591.72
+    },
+    "passed_boundaries": [
+      "symbol-surface contract v12 chain",
+      "bounded self-compiler receiving",
+      "historical/live profile reconstruction and succession"
+    ],
+    "residual": "Three structural receipt checks compared the live native_profile field with the historical native_profile field after all non-profile structure had matched.",
+    "correction": "Compare all non-profile fields exactly and check historical/live profile identities and inequality separately.",
+    "correction_replays_used": 1
   }
 }
+

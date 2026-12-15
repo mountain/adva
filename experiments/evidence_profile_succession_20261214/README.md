@@ -77,3 +77,23 @@ Research direction by Mingli Yuan. Bounded repair, checker, and record authored
 by Codex (OpenAI), submitted through Mingli Yuan's GitHub account as an
 authorized proxy. Account transport is not endorsement, review, or a
 correctness claim.
+
+## One permitted implementation correction
+
+[CI 49309298471](https://github.com/mountain/adva/actions/runs/49309298471)
+validated the v12 surface chain (7 tests), all five self-compiler receiving
+checks, and three of four bounded-mix evidence tests on Python 3.11, 3.12 and
+3.13. On Python 3.12 the full suite reported 3,466 passed, 5 skipped and one
+failure in 591.72 seconds. The remaining assertion reconstructed a structural
+receipt with the live profile and compared it wholesale with the historical
+receipt; only the native_profile field differed (live 9f0600c5..., historical
+352cd9c1...).
+
+The single permitted implementation correction keeps the live receipt
+function unchanged. The evidence test now compares every non-profile field
+exactly, separately requires the stored receipt profile to equal the retained
+cost profile, requires the freshly formed receipt profile to equal the live
+profile, and requires the two profiles to differ. This reuses the succession
+boundary on the third-generation receipt and both generated compiler families;
+it neither edits retained evidence nor asserts cross-profile equivalence.
+
