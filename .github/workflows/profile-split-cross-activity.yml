@@ -1,0 +1,45 @@
+name: Profile-split cross-activity reuse
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/profile-split-cross-activity.yml"
+      - "experiments/profile_split_receiving_pair_cross_activity_20261218/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bounded-reuse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: Swatinem/rust-cache@v2
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install '.[test]'
+      - name: Build current Rust authority
+        run: timeout 600s cargo build --locked --release -p adva-witness --bin adva
+      - name: Reuse profile-split boundary on bounded-mix evidence
+        run: |
+          timeout 30s python experiments/profile_split_receiving_pair_cross_activity_20261218/run.py \
+            --binary target/release/adva \
+            --output "$RUNNER_TEMP/adva-profile-split-cross-activity-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          cp -R \
+            "$RUNNER_TEMP/adva-profile-split-cross-activity-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            profile-split-cross-activity-evidence
+          cat profile-split-cross-activity-evidence/result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: profile-split-cross-activity-evidence
+          path: profile-split-cross-activity-evidence
+          if-no-files-found: error
