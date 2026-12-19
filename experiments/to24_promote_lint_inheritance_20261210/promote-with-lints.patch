@@ -1,0 +1,34 @@
+diff --git a/Cargo.toml b/Cargo.toml
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -5,6 +5,8 @@ members = [
+     "crates/adva-python",
+     "crates/adva-witness",
+     "experiments/labs-search",
++    "experiments/to24_external_consumer_bridge_20261206",
++    "experiments/to24_issuer_deferred_inert_intake_20261202",
+ ]
+ resolver = "2"
+ 
+diff --git a/experiments/to24_external_consumer_bridge_20261206/Cargo.toml b/experiments/to24_external_consumer_bridge_20261206/Cargo.toml
+--- a/experiments/to24_external_consumer_bridge_20261206/Cargo.toml
++++ b/experiments/to24_external_consumer_bridge_20261206/Cargo.toml
+@@ -10,5 +10,6 @@ adva-witness = { path = "../../crates/adva-witness" }
+ adva-issuer-deferred-genesis-intake-candidate = { path = "../to24_issuer_deferred_inert_intake_20261202" }
+ serde_json = { version = "1", features = ["float_roundtrip"] }
+ 
+-[workspace]
++[lints]
++workspace = true
+ 
+diff --git a/experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml b/experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml
+--- a/experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml
++++ b/experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml
+@@ -9,5 +9,6 @@ publish = false
+ serde = { version = "1", features = ["derive"] }
+ serde_json = { version = "1", features = ["float_roundtrip"] }
+ 
+-[workspace]
++[lints]
++workspace = true
+ 

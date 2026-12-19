@@ -1,0 +1,67 @@
+{
+  "schema": "adva.research.profile-split-receiving-pair.validation.v0",
+  "date": "2026-12-17",
+  "status": "FiniteVerified",
+  "subject_commit": "153863989f0a05d5f1ab9c803cd2593f21a13415",
+  "workflow": {
+    "run_id": 49816220173,
+    "url": "https://github.com/mountain/adva/actions/runs/49816220173",
+    "conclusion": "success",
+    "jobs": {
+      "rust": "success",
+      "python_3_11": "success",
+      "python_3_12": "success",
+      "python_3_13": "success"
+    }
+  },
+  "python_3_12": {
+    "job_id": 153486097417,
+    "full_suite": {
+      "passed": 3467,
+      "skipped": 5,
+      "failed": 0,
+      "wall_seconds": 1062.65
+    },
+    "profile_split_replay": {
+      "command": "timeout 180s python experiments/bounded_self_compiler/native_receive.py --binary target/debug/adva --output /tmp/bounded-self-compiler-native-receive",
+      "status": "PassedProfileSplitReceivingPairs",
+      "pairs": 2,
+      "refused_checkpoints": 2,
+      "primary_instance": "self-c1",
+      "reuse_instance": "self-c2",
+      "observed_step_wall_seconds": 8.2075259
+    }
+  },
+  "cost": {
+    "substantive_routes": 1,
+    "search_candidates": 0,
+    "implementation_correction_replays": 0,
+    "native_calls": 2,
+    "formation_wall_seconds": "NotSeparatelyMeasured",
+    "reuse_wall_seconds": "NotSeparatelyMeasured",
+    "validation_wall_seconds": "CombinedWithConstructionAndSerializationInObservedStep",
+    "serialization_wall_seconds": "NotSeparatelyMeasured",
+    "serialized_pair_bytes": "NotRetainedByCI",
+    "peak_memory": "NotMeasured"
+  },
+  "reuse_judgment": {
+    "tested": true,
+    "fresh_instance": "self-c2",
+    "same_relation_boundary": true,
+    "same_historical_profile": true,
+    "same_live_profile": true,
+    "same_refusal_reason": "checkpoint context mismatch"
+  },
+  "claim_boundary": {
+    "status_is_mathematical_theorem": false,
+    "status_is_arithmetic_universality_evidence": false,
+    "status_is_hypothesized_arithmetic_truth_evidence": false,
+    "cross_profile_semantic_equivalence_claimed": false,
+    "historical_native_receiver_constructed": false,
+    "research_0090_global_coverage_discharged": false,
+    "research_0092_promoted": false,
+    "m6_filler_constructed": false,
+    "social_trust_claimed": false
+  },
+  "residual": "The term is finite-verified for exactly two retained checkpoints. Formation, reuse, serialization and peak-memory costs were not separately emitted by CI, and no native historical-profile receiver exists."
+}

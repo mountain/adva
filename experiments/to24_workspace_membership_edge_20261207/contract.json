@@ -1,0 +1,14 @@
+{
+  "schema": "adva.research.workspace-membership-edge.contract.v0",
+  "frozen_at": "2026-12-07",
+  "question": "Does adding only the tested external bridge to the root Cargo workspace preserve its eight-case external-only and native-registration-refusal behavior?",
+  "objects": ["root Cargo workspace", "tested external bridge crate", "unchanged bridge source", "one workspace metadata receipt", "one exact Cargo test receipt"],
+  "types": ["workspace member edge", "metadata membership witness", "external bridge receipt", "native-registration refusal", "residual edge inventory"],
+  "quantifiers": "One new workspace member, one required removal of the nested empty workspace marker, the unchanged eight tests, and a residual inventory of five still-missing native-consumer edges.",
+  "arithmetic_domain": "Nonnegative member/test counts, nanoseconds and KiB only. Additive zero and multiplicative unity remain distinct and uninterpreted.",
+  "candidate_grammar": "ExternalBridgeOnly plus workspace_member=true; no constructor for module export, import, native call, registry insertion or integration-test authority.",
+  "evaluation": ["cargo metadata identifies the bridge as a root-workspace member", "the unchanged bridge source hash is retained", "all eight tests pass through the root workspace package selector", "native registration remains refused before parsing", "the other five native-consumer edges remain absent"],
+  "budget": {"routes": 3, "max_candidates_or_nodes": 100000, "max_seconds_per_command": 30, "max_minutes_ci_job": 5, "max_tests": 8, "implementation_correction_replays": 1, "max_retained_artifact_bytes": 1048576},
+  "routes": ["manifest and residual-edge preflight", "bounded cargo metadata", "one exact root-workspace Cargo test"],
+  "non_goals": ["module export", "module import", "native call site", "registry insertion", "native integration test authority", "target-authority issuer", "Research 0090 coverage", "Research 0092 promotion", "arithmetic universality", "hypothesized arithmetic truth", "M6 filler"]
+}

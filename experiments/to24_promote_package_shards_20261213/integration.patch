@@ -1,0 +1,192 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index edfb14dc..9fa125b3 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2,6 +2,15 @@
+ # It is not intended for manual editing.
+ version = 4
+ 
++[[package]]
++name = "adva-external-genesis-bridge-candidate"
++version = "0.0.0"
++dependencies = [
++ "adva-issuer-deferred-genesis-intake-candidate",
++ "adva-witness",
++ "serde_json",
++]
++
+ [[package]]
+ name = "adva-ir"
+ version = "0.1.0"
+@@ -11,6 +20,14 @@ dependencies = [
+  "thiserror",
+ ]
+ 
++[[package]]
++name = "adva-issuer-deferred-genesis-intake-candidate"
++version = "0.0.0"
++dependencies = [
++ "serde",
++ "serde_json",
++]
++
+ [[package]]
+ name = "adva-labs-search"
+ version = "0.1.0"
+diff --git a/Cargo.toml b/Cargo.toml
+index 6fc0cac9..d6c08a95 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -5,6 +5,8 @@ members = [
+     "crates/adva-python",
+     "crates/adva-witness",
+     "experiments/labs-search",
++    "experiments/to24_external_consumer_bridge_20261206",
++    "experiments/to24_issuer_deferred_inert_intake_20261202",
+ ]
+ resolver = "2"
+ 
+diff --git a/experiments/to24_external_consumer_bridge_20261206/Cargo.toml b/experiments/to24_external_consumer_bridge_20261206/Cargo.toml
+index a2fa59d9..e807dfdb 100644
+--- a/experiments/to24_external_consumer_bridge_20261206/Cargo.toml
++++ b/experiments/to24_external_consumer_bridge_20261206/Cargo.toml
+@@ -10,5 +10,6 @@ adva-witness = { path = "../../crates/adva-witness" }
+ adva-issuer-deferred-genesis-intake-candidate = { path = "../to24_issuer_deferred_inert_intake_20261202" }
+ serde_json = { version = "1", features = ["float_roundtrip"] }
+ 
+-[workspace]
++[lints]
++workspace = true
+ 
+diff --git a/experiments/to24_external_consumer_bridge_20261206/src/lib.rs b/experiments/to24_external_consumer_bridge_20261206/src/lib.rs
+index 3846deef..45b2e405 100644
+--- a/experiments/to24_external_consumer_bridge_20261206/src/lib.rs
++++ b/experiments/to24_external_consumer_bridge_20261206/src/lib.rs
+@@ -72,7 +72,11 @@ mod tests {
+         })
+     }
+ 
+-    fn inspect(value: &Value, digest: &str, register: bool) -> Result<ExternalBridgeReceiptV0, ExternalBridgeErrorV0> {
++    fn inspect(
++        value: &Value,
++        digest: &str,
++        register: bool,
++    ) -> Result<ExternalBridgeReceiptV0, ExternalBridgeErrorV0> {
+         inspect_external_genesis_v0(ExternalBridgeRequestV0 {
+             payload_json: &serde_json::to_vec(value).unwrap(),
+             externally_bound_payload_digest: digest,
+@@ -102,19 +106,30 @@ mod tests {
+     #[test]
+     fn native_registration_request_is_refused_before_parse() {
+         let malformed = json!({"schema": "wrong"});
+-        assert_eq!(inspect(&malformed, "bad", true), Err(ExternalBridgeErrorV0::NativeRegistrationForbidden));
++        assert_eq!(
++            inspect(&malformed, "bad", true),
++            Err(ExternalBridgeErrorV0::NativeRegistrationForbidden)
++        );
+     }
+ 
+     #[test]
+     fn malformed_digest_retains_candidate_refusal() {
+-        assert_eq!(inspect(&payload(), "bad", false), Err(ExternalBridgeErrorV0::Candidate(IntakeErrorV0::SuccessorPayloadDigest)));
++        assert_eq!(
++            inspect(&payload(), "bad", false),
++            Err(ExternalBridgeErrorV0::Candidate(
++                IntakeErrorV0::SuccessorPayloadDigest
++            ))
++        );
+     }
+ 
+     #[test]
+     fn wrong_schema_retains_candidate_refusal() {
+         let mut value = payload();
+         value["schema"] = json!("wrong");
+-        assert_eq!(inspect(&value, DIGEST, false), Err(ExternalBridgeErrorV0::Candidate(IntakeErrorV0::Schema)));
++        assert_eq!(
++            inspect(&value, DIGEST, false),
++            Err(ExternalBridgeErrorV0::Candidate(IntakeErrorV0::Schema))
++        );
+     }
+ 
+     #[test]
+@@ -139,4 +154,3 @@ mod tests {
+         assert_eq!(first, second);
+     }
+ }
+-
+diff --git a/experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml b/experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml
+index a9e0b12d..24da61e3 100644
+--- a/experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml
++++ b/experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml
+@@ -9,5 +9,6 @@ publish = false
+ serde = { version = "1", features = ["derive"] }
+ serde_json = { version = "1", features = ["float_roundtrip"] }
+ 
+-[workspace]
++[lints]
++workspace = true
+ 
+diff --git a/experiments/to24_issuer_deferred_inert_intake_20261202/src/lib.rs b/experiments/to24_issuer_deferred_inert_intake_20261202/src/lib.rs
+index 816f0a5a..ab7f6a2f 100644
+--- a/experiments/to24_issuer_deferred_inert_intake_20261202/src/lib.rs
++++ b/experiments/to24_issuer_deferred_inert_intake_20261202/src/lib.rs
+@@ -2,8 +2,7 @@ use serde::Deserialize;
+ 
+ pub const GENESIS_PAYLOAD_SCHEMA_V0: &str =
+     "adva.research.genesis-stamped-target-successor.payload.v0";
+-pub const ISSUER_DEFERRED_STATUS_V0: &str =
+-    "ParsedGenesis/IndependentIssuerRequired";
++pub const ISSUER_DEFERRED_STATUS_V0: &str = "ParsedGenesis/IndependentIssuerRequired";
+ 
+ #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+ #[serde(deny_unknown_fields)]
+@@ -168,12 +167,18 @@ mod tests {
+     fn empty_parent_is_refused() {
+         let mut value = payload();
+         value["parent_target_digest"] = json!("");
+-        assert_eq!(parse(&value, DIGEST), Err(IntakeErrorV0::ParentTargetDigest));
++        assert_eq!(
++            parse(&value, DIGEST),
++            Err(IntakeErrorV0::ParentTargetDigest)
++        );
+     }
+ 
+     #[test]
+     fn malformed_external_digest_is_refused() {
+-        assert_eq!(parse(&payload(), "not-a-digest"), Err(IntakeErrorV0::SuccessorPayloadDigest));
++        assert_eq!(
++            parse(&payload(), "not-a-digest"),
++            Err(IntakeErrorV0::SuccessorPayloadDigest)
++        );
+     }
+ 
+     #[test]
+@@ -201,7 +206,10 @@ mod tests {
+     fn empty_origin_is_refused() {
+         let mut value = payload();
+         value["authority_origin_envelope_digest"] = json!("");
+-        assert_eq!(parse(&value, DIGEST), Err(IntakeErrorV0::AuthorityOriginEnvelope));
++        assert_eq!(
++            parse(&value, DIGEST),
++            Err(IntakeErrorV0::AuthorityOriginEnvelope)
++        );
+     }
+ 
+     #[test]
+@@ -215,7 +223,10 @@ mod tests {
+     fn missing_nonretroactivity_is_refused() {
+         let mut value = payload();
+         value["nonretroactivity_guard"] = json!(false);
+-        assert_eq!(parse(&value, DIGEST), Err(IntakeErrorV0::NonretroactivityGuard));
++        assert_eq!(
++            parse(&value, DIGEST),
++            Err(IntakeErrorV0::NonretroactivityGuard)
++        );
+     }
+ 
+     #[test]
+@@ -225,4 +236,3 @@ mod tests {
+         assert_eq!(parse(&value, DIGEST), Err(IntakeErrorV0::CreationMode));
+     }
+ }
+-

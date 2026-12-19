@@ -1,0 +1,49 @@
+{
+  "schema": "adva.publication-admission.v1",
+  "status": "admitted",
+  "resource_id": "to24-exact-command-discharge-2026-12-04",
+  "eligible_basis": "project-original",
+  "files": [
+    {"path": "experiments/to24_exact_command_discharge_20261204/README.md", "bytes": 5489, "sha256": "1708d53314dbc60df7e6bd9d7e393d9f940df3e499f9365ad1e13b7c23c8e51e"},
+    {"path": "experiments/to24_exact_command_discharge_20261204/contract.json", "bytes": 3018, "sha256": "2968190d89d2acd4e9aad4c5a1841a7266d87eac2ed8a05928fec9a7002f26fd"},
+    {"path": "experiments/to24_exact_command_discharge_20261204/input.json", "bytes": 2389, "sha256": "876f8b65c43aad22b533c41d84f272bcb3179aecefa16ab5260b5fcf21e6fe78"},
+    {"path": "experiments/to24_exact_command_discharge_20261204/verify.py", "bytes": 11824, "sha256": "3bcd4b7d49a4e9a72ccac386baaa7055a2bafdee5939e8793f7a9df48ba19521"},
+    {"path": "experiments/to24_exact_command_discharge_20261204/preflight-outcome.json", "bytes": 4379, "sha256": "7133b1933c111f28ffc07dab0154f22c0abb1af39291b51551a7a50b55a08892"},
+    {"path": "experiments/to24_exact_command_discharge_20261204/attestation.json", "bytes": 940, "sha256": "cff4079915f82e0bff1d5e961f6d43cc190e5fb38952f06365f9cc2daeb074aa"},
+    {"path": "experiments/to24_exact_command_discharge_20261204/runner-evidence.json", "bytes": 2119, "sha256": "cc11a2ba4d28068f6d141bd42462c2f7220bfb1038c52c56d71fc944ae3d2752"},
+    {"path": "experiments/to24_exact_command_discharge_20261204/outcome.json", "bytes": 5514, "sha256": "4fe1ad9418cc7277fb712dfd84b046e2bb74d66264f02947c561939993c3f396"},
+    {"path": ".github/workflows/issuer-deferred-exact-command.yml", "bytes": 3385, "sha256": "5866f3197bf34afa66405a353bd6f80949454bc7b7d5028d89d2c77e6c324324"}
+  ],
+  "provenance": {
+    "source_url": "https://github.com/mountain/adva",
+    "source_version": "Adva main 6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9, candidate 07a380877336a743747686381342e634caa5e4cd and draft PR 235",
+    "creator_or_rights_holder": "Research direction by Mingli Yuan. Original exact-command contract, workflow, checker, controls and prose by Codex (OpenAI), contributed under Unknown v0.3.",
+    "publication_basis_evidence_urls": [
+      "https://github.com/mountain/adva/blob/6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9/Unknown-LICENSE-v0.3.md",
+      "https://github.com/mountain/adva/blob/6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9/docs/AI_ATTRIBUTION.md",
+      "https://github.com/mountain/adva/blob/6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9/PUBLICATION_BOUNDARY.md",
+      "https://github.com/mountain/adva/actions/runs/47359324035",
+      "https://github.com/mountain/adva/actions/runs/47359838970",
+      "https://github.com/mountain/adva/pull/235"
+    ],
+    "rights_holder_authority_evidence": "The user expressly directed publication of substantive original research records in an isolated Adva branch. This admission covers only the new first-party record; external artifact bytes are referenced by digest and are not copied into the repository.",
+    "jurisdictions_and_limitations": "Unknown v0.3 applies to the original contribution to the extent provided by its dedication and fallback. No third-party text, output, dataset or dependency source is incorporated. Referenced GitHub Actions and Rust dependencies remain separately licensed and are not vendored.",
+    "incorporated_components": [
+      {"component": "Pinned Adva guidance, existing workflow patterns and 2026-12-03 challenge", "basis": "Existing Adva project material and project-local finite data", "review": "Only exact paths, hashes, run ids and independently written summaries are retained."},
+      {"component": "Exact-command workflow, contract, verifier, controls and report", "basis": "Project-original", "review": "New code, finite data and prose; exact runner outputs remain external artifacts referenced by digest."}
+    ],
+    "transformations": [
+      "Refined the command-bound challenge into a path-scoped execution relation.",
+      "Retained and classified an implementation-wrapper failure, then used the single allowed correction replay.",
+      "Formed an execution-only receipt from the successful replay and tested exact refusals plus one fresh fixture reuse."
+    ]
+  },
+  "review": {
+    "reviewer": "Codex (OpenAI)",
+    "reviewed_at": "2026-12-04",
+    "all_components_reviewed": true,
+    "output_publication_reviewed": true,
+    "unresolved_questions": [],
+    "decision_reason": "Admit the nine project-original files under Unknown v0.3. The record preserves both attempts, limits the passing receipt to exact-command execution and disables automatic replay."
+  }
+}

@@ -1,0 +1,90 @@
+name: to24 workspace boundary repair comparison
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: da66e984dfa99408cf4f5538cdb63ecc50545ded
+          fetch-depth: 0
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify pinned preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "da66e984dfa99408cf4f5538cdb63ecc50545ded"
+          git diff --exit-code
+          sha256sum experiments/to24_workspace_boundary_repair_20261208/run.py \
+            experiments/to24_workspace_boundary_repair_20261208/contract.json
+          test "$(sha256sum experiments/to24_workspace_boundary_repair_20261208/run.py | cut -d' ' -f1)" = "c4a8bb728efe2de0738b53c3c281a834389e12d191a9ab45ec530f07964231e6"
+          test "$(sha256sum experiments/to24_workspace_boundary_repair_20261208/contract.json | cut -d' ' -f1)" = "6cc8ea0ae240695564e42fcc921695360519c0f044111f0db56a239af75b0fad"
+
+      - name: Prepare isolated worktrees
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/promote-worktree" HEAD
+          git worktree add --detach "$RUNNER_TEMP/exclude-worktree" HEAD
+
+      - name: Run promote repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/workspace-repair-evidence"
+          python3 experiments/to24_workspace_boundary_repair_20261208/run.py \
+            --repo "$RUNNER_TEMP/promote-worktree" \
+            --mode promote \
+            --output "$RUNNER_TEMP/workspace-repair-evidence"
+
+      - name: Run exclude repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 experiments/to24_workspace_boundary_repair_20261208/run.py \
+            --repo "$RUNNER_TEMP/exclude-worktree" \
+            --mode exclude \
+            --output "$RUNNER_TEMP/workspace-repair-evidence"
+
+      - name: Compare typed outcomes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 experiments/to24_workspace_boundary_repair_20261208/run.py \
+            --compare \
+            --output "$RUNNER_TEMP/workspace-repair-evidence"
+          python3 - "$RUNNER_TEMP/workspace-repair-evidence/outcome.json" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          outcome = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          assert outcome["cost"]["variants"] == 2
+          assert outcome["cost"]["search_candidates"] == 2
+          assert set(outcome["variants"]) == {"promote", "exclude"}
+          for mode in ("promote", "exclude"):
+              variant = outcome["variants"][mode]
+              assert variant["mode"] == mode
+              assert variant["exact_command"] == "timeout 30s cargo metadata --no-deps --format-version 1"
+              assert variant["wall_ns"] < 35_000_000_000
+          print(json.dumps(outcome, indent=2, sort_keys=True))
+          PY
+          test "$(du -sb "$RUNNER_TEMP/workspace-repair-evidence" | cut -f1)" -lt 1048576
+
+      - name: Upload bounded evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: to24-workspace-boundary-repair-evidence
+          path: ${{ runner.temp }}/workspace-repair-evidence
+          retention-days: 7
+          if-no-files-found: error

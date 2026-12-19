@@ -1,0 +1,88 @@
+{
+  "schema": "adva.research.evidence-profile-succession.v0",
+  "date": "2026-12-14",
+  "status": "OneImplementationCorrectionPrepared",
+  "problem": {
+    "question": "Can retained bounded data-machine evidence remain exactly replayable after an intentional workspace Cargo.lock integration without rewriting the retained evidence or treating its old profile as the live profile?",
+    "objects": [
+      "bounded_self_compiler attempt-2",
+      "bounded_mix preflight-01",
+      "bounded_mix v1-attempt-01",
+      "bounded_mix v2-attempt-01",
+      "data-machine profiles v1 and v2"
+    ],
+    "types": "Historical profile receipts are byte-bound observations; live profiles are current executable-context identifiers. Succession relates them but never identifies them.",
+    "quantifiers": "For the four named retained bundles and exactly two data-machine versions only.",
+    "arithmetic_domain": "SHA-256 over bytes and BLAKE3 profile formation; no arithmetic-universality or hypothesized-arithmetic-truth judgment.",
+    "candidate_grammar": "historical profile reconstruction plus an exact one-file profile-input succession receipt",
+    "success": "Every old profile reconstructs from its retained machine and Cargo.lock bytes; current protected machine bytes are unchanged; the only profile input changed by the integration commit is Cargo.lock; current profiles are distinct from the old profiles.",
+    "refusal": "Refuse changed retained bytes, changed machine semantics, an unlisted profile-input path, a non-ancestor integration commit, later profile drift, or equality of old and current profiles.",
+    "residual": "This is engineering continuity for four finite evidence bundles. It grants no semantic equivalence across profiles, no campaign rerun, no vocabulary promotion, no 0090/0092 closure, no arithmetic universality, and no M6 filler."
+  },
+  "budget": {
+    "substantive_routes": 3,
+    "seconds_per_route": 30,
+    "candidates_per_route": 100000,
+    "correction_replays": 1,
+    "search_candidates": 0
+  },
+  "local_preflight": {
+    "status": "DependencyFreePreflightPassed",
+    "assertions": 39,
+    "wall_seconds": 0.6609587770017242,
+    "python_bytecode_compile_seconds": 0.04,
+    "peak_memory": "NotMeasured",
+    "search_candidates": 0,
+    "correction_replays": 0,
+    "residual": "BLAKE3 profile reconstruction and retained receiver replay require the project dependencies and remain for CI."
+  },
+  "boundary": {
+    "predecessor_commit": "0ea7899869f16a436f88c39fa3c5cb446fe1483f",
+    "integrated_commit": "345398391296a4fd830a86abcf86d6be56884d4f",
+    "profile_input_changes": [
+      "Cargo.lock"
+    ],
+    "historical_cargo_lock_sha256": "b1042015a8b0f395aaa5334663356f3d253c7c493f8e50181ea9f318330416b9",
+    "current_cargo_lock_sha256": "c2294c9af1f94f0fd35eb04c1f64edc842499946d77a1bd5b58f7004369fb815",
+    "protected_machine_sha256": {
+      "v1": "61871463998ad904d6b9630593e5a9b8a4cc5e138308cb9d2965ec1dc9a1058a",
+      "v2": "d7818662ac62dcbb65beba552d2c03e7a0c1decb4247a42d8fc88fce94a917bd"
+    },
+    "historical_profiles": {
+      "v1": "e9a700a7ca68f73587b18be1230f908e358a7d30f0a3f7d62397493b378b5797",
+      "v2": "352cd9c1cb22a91966912bbe52980848c0c045163b22ef13f1a964f8211c3eed"
+    }
+  },
+  "claim_boundary": {
+    "historical_evidence_rewritten": false,
+    "historical_and_live_profiles_identified": false,
+    "semantic_equivalence_across_profiles_claimed": false,
+    "campaign_rerun_claimed": false,
+    "new_word_formed": false,
+    "research_0090_global_coverage_discharged": false,
+    "research_0092_promoted": false,
+    "arithmetic_universality_supported": false,
+    "hypothesized_arithmetic_truth_supported": false,
+    "m6_filler_constructed": false
+  },
+  "validation": {
+    "run_id": 49309298471,
+    "url": "https://github.com/mountain/adva/actions/runs/49309298471",
+    "result": "SingleResidual",
+    "python_3_12": {
+      "passed": 3466,
+      "failed": 1,
+      "skipped": 5,
+      "wall_seconds": 591.72
+    },
+    "passed_boundaries": [
+      "symbol-surface contract v12 chain",
+      "bounded self-compiler receiving",
+      "historical/live profile reconstruction and succession"
+    ],
+    "residual": "Three structural receipt checks compared the live native_profile field with the historical native_profile field after all non-profile structure had matched.",
+    "correction": "Compare all non-profile fields exactly and check historical/live profile identities and inequality separately.",
+    "correction_replays_used": 1
+  }
+}
+

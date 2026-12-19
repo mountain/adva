@@ -1,0 +1,107 @@
+{
+  "cases": {
+    "exact": "ExactJoinKey/DriftCertificateNotIssued",
+    "fuel_drift": "Refused/CommonContextDrift",
+    "input_digest_drift": "Refused/CommonContextDrift",
+    "tampered_certificate": "Refused/InvalidDriftCertificate",
+    "unknown_key": "Refused/ContextKeySetMismatch"
+  },
+  "claim_boundary": {
+    "arithmetic_universality_supported": false,
+    "cross_profile_semantic_equivalence": false,
+    "hypothesized_arithmetic_truth_supported": false,
+    "m6_filler_constructed": false,
+    "mathematical_theorem": false,
+    "research_0090_coverage_discharged": false,
+    "research_0092_promoted": false
+  },
+  "comparison": {
+    "added_bytes": 952,
+    "finite_distinction": "The typed record identifies the changed coordinate and binds both contexts; a generic refusal does not.",
+    "formal_expressive_power_claimed": false,
+    "fresh_typed_certificate_bytes": 1100,
+    "generic_refusal_bytes": 20,
+    "solver_cost_reduction_claimed": false,
+    "typed_certificate_bytes": 972
+  },
+  "cost": {
+    "certificate_serialization_ns": 29043,
+    "finite_cases": 5,
+    "fresh_reuse_formation_ns": 22553,
+    "implementation_correction_replays": 1,
+    "input_validation_ns": 130011,
+    "outcome_bytes": 5070,
+    "peak_rss_kib_process_linux": 10752,
+    "primary_formation_ns": 60870,
+    "rust_calls": 0,
+    "search_candidates": 0,
+    "total_ns_before_final_encoding": 348662,
+    "verification_ns": 75160
+  },
+  "fresh_reuse_certificate": {
+    "changed_coordinates": [
+      {
+        "coordinate": "input_sha256",
+        "expected": "50603832a865b22bda4db8f870f54539033d1c0c51484907fbe1e26c60fd8821",
+        "observed": "00603832a865b22bda4db8f870f54539033d1c0c51484907fbe1e26c60fd8821"
+      }
+    ],
+    "claim_boundary": {
+      "historical_witness_changed": false,
+      "live_refusal_changed": false,
+      "new_execution_claimed": false,
+      "pair_transferred_to_proposed_context": false,
+      "semantic_inequivalence_proved": false
+    },
+    "expected_context_sha256": "447e6004776a2b1928c338c69f7a1769998666c701720e52f26092003b20af0a",
+    "pair_sha256": "90a6c129c7603cda54e32dde83b0ba870da14155abc2545dbb3289933dd1c9e4",
+    "proposed_context_sha256": "fe5c5fe5acd8db38b640c5f2d1967c2f416abd8f02036b52f6728255fbeef043",
+    "replay": "Recompute the four-coordinate diff and all four bound digests.",
+    "residual": "The proposed context needs its own historical/live evidence before a receiving pair can be formed.",
+    "schema": "adva.common-context-drift-certificate.v0",
+    "scope": "profile-split-receiving-pair.v0 join key only",
+    "status": "Refused/CommonContextDrift",
+    "unchanged_context_sha256": "e39d6806e41d01a7b6c70f87c2d7a17d34e6b190c0b9b3c0aba9d0ac3bbce0f1"
+  },
+  "primary_certificate": {
+    "changed_coordinates": [
+      {
+        "coordinate": "fuel",
+        "expected": 200000,
+        "observed": 199999
+      }
+    ],
+    "claim_boundary": {
+      "historical_witness_changed": false,
+      "live_refusal_changed": false,
+      "new_execution_claimed": false,
+      "pair_transferred_to_proposed_context": false,
+      "semantic_inequivalence_proved": false
+    },
+    "expected_context_sha256": "447e6004776a2b1928c338c69f7a1769998666c701720e52f26092003b20af0a",
+    "pair_sha256": "90a6c129c7603cda54e32dde83b0ba870da14155abc2545dbb3289933dd1c9e4",
+    "proposed_context_sha256": "34be4c453ac1845b8270d208e3974c562dbc7b7d6177b4ad098a978d400071ab",
+    "replay": "Recompute the four-coordinate diff and all four bound digests.",
+    "residual": "The proposed context needs its own historical/live evidence before a receiving pair can be formed.",
+    "schema": "adva.common-context-drift-certificate.v0",
+    "scope": "profile-split-receiving-pair.v0 join key only",
+    "status": "Refused/CommonContextDrift",
+    "unchanged_context_sha256": "6ee310f05ca83c72848ca010658a5b93ce7f0e049595af995a876dba005268c8"
+  },
+  "schema": "adva.research.common-context-drift-certificate-result.v0",
+  "status": "PassedBoundedCommonContextDriftCertificate",
+  "vocabulary": {
+    "applicability": "The pair schema and all four declared join-key coordinates are present; at least one value differs.",
+    "counterexample": "An exact context issues no drift certificate.",
+    "fresh_reuse": "input_sha256 changed in one nibble",
+    "input": "One profile-split receiving pair v0 and one complete proposed four-coordinate common context.",
+    "output": "Either exact-key/no-certificate, a digest-bound drift certificate, or a key-set refusal.",
+    "refusal": "Unknown/missing coordinates or a certificate whose bound diff is altered.",
+    "replay": "Run this file and recompute all canonical SHA-256 bindings.",
+    "residual": "A drift certificate blocks transfer; it neither proves semantic inequivalence nor constructs evidence for the proposed context.",
+    "role": "Retain exactly which join-key coordinates prevent a receiving pair from being transferred to a proposed context.",
+    "status": "Proposed",
+    "term": "common-context drift certificate",
+    "witness": "fuel 200000 -> 199999"
+  }
+}
