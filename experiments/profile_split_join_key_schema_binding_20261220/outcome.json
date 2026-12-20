@@ -1,0 +1,105 @@
+{
+  "cases": {
+    "exact": "ExactJoinKey/DriftCertificateNotIssued",
+    "fresh_input_digest_drift": "Refused/CommonContextDrift",
+    "fuel_drift": "Refused/CommonContextDrift",
+    "fuel_type_mismatch": "Refused/CoordinateTypeMismatch",
+    "missing_binding": "Refused/MissingJoinKeySchemaBinding",
+    "unsupported_version": "Refused/UnsupportedJoinKeySchemaVersion"
+  },
+  "claim_boundary": {
+    "arithmetic_universality_supported": false,
+    "hypothesized_arithmetic_truth_supported": false,
+    "m6_filler_constructed": false,
+    "mathematical_theorem": false,
+    "native_schema_adopted": false,
+    "pair_mutated": false,
+    "research_0090_coverage_discharged": false,
+    "research_0092_promoted": false
+  },
+  "comparison": {
+    "binding_added_bytes": 647,
+    "finite_distinction": "The coordinate names and types are now replayable data rather than an unversioned checker constant.",
+    "formal_expressive_power_claimed": false,
+    "hardcoded_key_list_bytes": 60,
+    "schema_bound_certificate_bytes": 956,
+    "serialized_binding_bytes": 707,
+    "solver_cost_reduction_claimed": false
+  },
+  "cost": {
+    "finite_cases": 6,
+    "fresh_reuse_formation_ns": 85712,
+    "implementation_correction_replays": 1,
+    "input_validation_ns": 179931,
+    "outcome_bytes": 5092,
+    "peak_rss_kib_process_linux": 10624,
+    "primary_formation_ns": 165814,
+    "rust_calls": 0,
+    "search_candidates": 0,
+    "serialization_ns": 26609,
+    "total_ns_before_final_encoding": 539219,
+    "verification_ns": 1525
+  },
+  "fresh_reuse_certificate": {
+    "binding_sha256": "02a8d8a851f56b9d798d165f74b48b3e6f1bc324a6e73ef7412bb6d2b781587f",
+    "changed_coordinates": [
+      {
+        "coordinate": "input_sha256",
+        "expected": "50603832a865b22bda4db8f870f54539033d1c0c51484907fbe1e26c60fd8821",
+        "observed": "00603832a865b22bda4db8f870f54539033d1c0c51484907fbe1e26c60fd8821"
+      }
+    ],
+    "claim_boundary": {
+      "binding_authority": "ExternalCompanionOnly",
+      "pair_mutated": false,
+      "semantic_inequivalence_proved": false
+    },
+    "expected_context_sha256": "447e6004776a2b1928c338c69f7a1769998666c701720e52f26092003b20af0a",
+    "pair_sha256": "90a6c129c7603cda54e32dde83b0ba870da14155abc2545dbb3289933dd1c9e4",
+    "proposed_context_sha256": "fe5c5fe5acd8db38b640c5f2d1967c2f416abd8f02036b52f6728255fbeef043",
+    "replay": "Validate binding, derive coordinates from its declared ordered schema, then recompute the diff and digests.",
+    "residual": "The proposed context still needs its own historical and live evidence.",
+    "schema": "adva.common-context-drift-certificate.v1-schema-bound",
+    "status": "Refused/CommonContextDrift",
+    "unchanged_context_sha256": "e39d6806e41d01a7b6c70f87c2d7a17d34e6b190c0b9b3c0aba9d0ac3bbce0f1"
+  },
+  "primary_certificate": {
+    "binding_sha256": "02a8d8a851f56b9d798d165f74b48b3e6f1bc324a6e73ef7412bb6d2b781587f",
+    "changed_coordinates": [
+      {
+        "coordinate": "fuel",
+        "expected": 200000,
+        "observed": 199999
+      }
+    ],
+    "claim_boundary": {
+      "binding_authority": "ExternalCompanionOnly",
+      "pair_mutated": false,
+      "semantic_inequivalence_proved": false
+    },
+    "expected_context_sha256": "447e6004776a2b1928c338c69f7a1769998666c701720e52f26092003b20af0a",
+    "pair_sha256": "90a6c129c7603cda54e32dde83b0ba870da14155abc2545dbb3289933dd1c9e4",
+    "proposed_context_sha256": "34be4c453ac1845b8270d208e3974c562dbc7b7d6177b4ad098a978d400071ab",
+    "replay": "Validate binding, derive coordinates from its declared ordered schema, then recompute the diff and digests.",
+    "residual": "The proposed context still needs its own historical and live evidence.",
+    "schema": "adva.common-context-drift-certificate.v1-schema-bound",
+    "status": "Refused/CommonContextDrift",
+    "unchanged_context_sha256": "6ee310f05ca83c72848ca010658a5b93ce7f0e049595af995a876dba005268c8"
+  },
+  "schema": "adva.research.join-key-schema-binding-result.v0",
+  "status": "PassedBoundedJoinKeySchemaBinding",
+  "vocabulary": {
+    "applicability": "Supported binding version, matching pair digest/schema, exact coordinate coverage, and declared coordinate types.",
+    "counterexample": "missing binding cannot infer a join key",
+    "fresh_reuse": "one-nibble input_sha256 drift under the same binding",
+    "input": "Pair bytes, external binding, and one proposed context.",
+    "output": "Exact/no-certificate, schema-bound drift certificate, or a specific refusal.",
+    "refusal": "missing binding, unsupported version, pair/schema mismatch, incomplete key, or coordinate type mismatch",
+    "replay": "Run this file; coordinates are read only from schema.json.",
+    "residual": "External companion only; no pair-native adoption, registry, second pair-schema reuse, semantic theorem, or authority.",
+    "role": "Move a comparison key from checker-local constants into a versioned digest-bound external companion without rewriting the witnessed pair.",
+    "status": "Proposed",
+    "term": "join-key schema binding",
+    "witness": "fuel 200000 -> 199999"
+  }
+}
