@@ -1,0 +1,151 @@
+{
+  "authority": "ExternalCompanionOnly",
+  "binding_sha256": "46aaf2d1270b780b9f4e2d810fddfd30343bdb8d99cc43718dc0fb5b1cdd3c2c",
+  "historical_relation": "HistoricallyJoined/NativeAcceptedAtPinnedRun",
+  "join_coordinates": [
+    {
+      "left_path": [
+        "repository"
+      ],
+      "name": "repository",
+      "right_path": [
+        "repository"
+      ],
+      "type": "string"
+    },
+    {
+      "left_path": [
+        "path"
+      ],
+      "name": "fixture_path",
+      "right_path": [
+        "fixture",
+        "path"
+      ],
+      "type": "string"
+    },
+    {
+      "left_path": [
+        "git_blob_sha1"
+      ],
+      "name": "fixture_git_blob_sha1",
+      "right_path": [
+        "fixture",
+        "git_blob_sha1"
+      ],
+      "type": "string"
+    },
+    {
+      "left_path": [
+        "bytes"
+      ],
+      "name": "fixture_bytes",
+      "right_path": [
+        "fixture",
+        "bytes"
+      ],
+      "type": "natural"
+    },
+    {
+      "left_path": [
+        "sha256"
+      ],
+      "name": "fixture_sha256",
+      "right_path": [
+        "fixture",
+        "sha256"
+      ],
+      "type": "string"
+    },
+    {
+      "left_path": [
+        "byte_budget"
+      ],
+      "name": "byte_budget",
+      "right_path": [
+        "consumer",
+        "byte_budget"
+      ],
+      "type": "natural"
+    }
+  ],
+  "promotion_guards": {
+    "accepted_now": false,
+    "m6_filler": false,
+    "native_admission": false,
+    "research_0090_coverage": false,
+    "research_0092_promotion": false
+  },
+  "schema": "adva.research.role-bound-composite-source-binding.v0",
+  "side_judgments": [
+    {
+      "name": "retrieval_result",
+      "path": [
+        "retrieval_result"
+      ],
+      "role": "reference-retrieval",
+      "type": "string"
+    },
+    {
+      "name": "workflow_conclusion",
+      "path": [
+        "workflow",
+        "conclusion"
+      ],
+      "role": "pinned-native-workflow",
+      "type": "string"
+    },
+    {
+      "name": "case",
+      "path": [
+        "case"
+      ],
+      "role": "pinned-native-workflow",
+      "type": "string"
+    },
+    {
+      "name": "consumer_outcome",
+      "path": [
+        "consumer_outcome"
+      ],
+      "role": "pinned-native-workflow",
+      "type": "string"
+    },
+    {
+      "name": "native_outcome",
+      "path": [
+        "native_outcome"
+      ],
+      "role": "pinned-native-workflow",
+      "type": "string"
+    }
+  ],
+  "single_object_identity": false,
+  "source_order": [
+    "reference-retrieval",
+    "pinned-native-workflow"
+  ],
+  "sources": [
+    {
+      "expected_schema": "adva.research.reference-handoff-receipt.v0",
+      "git_blob_sha1": "779558820e6df5fc053b34b57bee38278b7533f3",
+      "local_path": "source-reference-receipt.json",
+      "raw_sha256": "13f7b34acd9d9f231f992dd41508a91175a9d8e4f481fc325ecfb27e50614c79",
+      "repository": "mountain/adva",
+      "role": "reference-retrieval",
+      "source_commit": "b4fcc2617a9cb37c639a88a28952c0be967fd9d4",
+      "source_path": "experiments/native_input_binding_serialized_leaf_request/historical-acceptance-join-20261119/reference-receipt.json"
+    },
+    {
+      "expected_schema": "adva.research.pinned-native-workflow-evidence.v0",
+      "git_blob_sha1": "c096e62a0e945c978c471edfad1645bf19b1e523",
+      "local_path": "source-native-evidence.json",
+      "raw_sha256": "03ea0fee7464b4917aa4f66e15599d6d2574548c6fa07e0f9c30f817db48e72f",
+      "repository": "mountain/adva",
+      "role": "pinned-native-workflow",
+      "source_commit": "b4fcc2617a9cb37c639a88a28952c0be967fd9d4",
+      "source_path": "experiments/native_input_binding_serialized_leaf_request/historical-acceptance-join-20261119/native-evidence.json"
+    }
+  ],
+  "status": "Proposed/ExternalCompositeOnly"
+}
