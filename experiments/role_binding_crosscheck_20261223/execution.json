@@ -1,0 +1,41 @@
+{
+  "schema": "adva.research.role-binding-crosscheck.execution.v0",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "ImplementationFailure/InputCopyDigestMismatch",
+      "exit_code": 1,
+      "semantic_checks_executed": 0,
+      "outer_wall_seconds_reported": 0.000054252,
+      "expected_sha256": {
+        "source-reference-receipt.json": "13f7b34acd9d9f231f992dd41508a91175a9d8e4f481fc325ecfb27e50614c79",
+        "source-native-evidence.json": "03ea0fee7464b4917aa4f66e15599d6d2574548c6fa07e0f9c30f817db48e72f",
+        "binding.json": "5e026a91c96360ac751b21b48f21f55a3384b8e48155b290f62f4a6daeea74db",
+        "parent-outcome.json": "429409aa159dc93071d45b596416ff39b04600bc9a4a3770ce14c01bc14232af"
+      },
+      "observed_sha256": {
+        "source-reference-receipt.json": "445d135bf52ca5e5288141215dc2d382b651805c9c4491c9860e6ac339f873f5",
+        "source-native-evidence.json": "c88675f61cc7b0f1e7de695ec14d63558d6d4812bb3423292b9664802e27da35",
+        "binding.json": "e76b734b207e30b87c60b7ad208e1d6809f1bfc3a06fd8252fdddc0cbc2e5ac2",
+        "parent-outcome.json": "f9be824f75bc9cf8e8982796a0f0cdc510e2dd9f63ff398b319603b8b37d8205"
+      },
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/1ee294a179e8/experiments/role_binding_crosscheck_20261223/run.py\", line 211, in <module>\n    main()\n  File \"/workspace/scratch/1ee294a179e8/experiments/role_binding_crosscheck_20261223/run.py\", line 64, in main\n    assert observed_pins == expected_pins\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "attempt": 2,
+      "status": "PassedBoundedRoleBindingCrosscheck",
+      "exit_code": 0,
+      "outer_wall_seconds_reported": 0.083766225,
+      "stdout": "{\"agreement\": \"IndependentReplayAgreement/NoNativeAuthority\", \"child_peak_rss_kib\": 39108, \"comparison_controls\": 1, \"node_receipt_bytes\": 3396, \"outcome_bytes\": 5957, \"outcome_sha256\": \"a1f80852f4bd52ecc28d3aa5c4a548f1d60a68233648c95a3e0ec3866d5f297d\", \"semantic_cases\": 7, \"status\": \"PassedBoundedRoleBindingCrosscheck\", \"supervisor_peak_rss_kib\": 11520}\n",
+      "post_run_record_correction": "The retained outcome was then amended without replay to count the one correction replay and describe it. Therefore the stdout outcome_bytes and outcome_sha256 identify the pre-amendment result object; execution semantics and node-receipt bytes were not changed."
+    }
+  ],
+  "single_correction": {
+    "cause": "The preparation step appended one extra trailing newline to each pinned JSON copy.",
+    "action": "Delete exactly one final newline from each of the four copies.",
+    "checker_changed": false,
+    "contract_classifications_changed": false,
+    "binding_changed": false,
+    "replays_after_correction": 1
+  }
+}
