@@ -1,0 +1,27 @@
+{
+  "declarations": {
+    "R1": {"scope": "role-reversal", "observation": ["native", "reference"]},
+    "R2": {"scope": "role-reversal", "observation": ["reference", "reference"]},
+    "P1": {"scope": "extraction-path-drift", "observation": [["sha256"], "sha257"]}
+  },
+  "receipts": {
+    "r1": ["R1", "role-reversal", ["native", "reference"], "WrongRoleOrder"],
+    "r2": ["R2", "role-reversal", ["reference", "reference"], "WrongRoleOrder"],
+    "wrong-occurrence": ["R2", "role-reversal", ["native", "reference"], "WrongRoleOrder"],
+    "wrong-scope": ["R1", "extraction-path-drift", ["native", "reference"], "WrongRoleOrder"],
+    "wrong-verdict": ["R1", "role-reversal", ["native", "reference"], "RoleOrderMatches"],
+    "p1": ["P1", "extraction-path-drift", [["sha256"], "sha257"], "MissingPathKey"]
+  },
+  "cases": [
+    {"id": "matching", "opens": ["R1"], "submissions": ["r1"], "results": ["Resolved"], "pending": [], "resolved": ["R1"]},
+    {"id": "parallel-same-scope", "opens": ["R1", "R2"], "submissions": ["r1"], "results": ["Resolved"], "pending": ["R2"], "resolved": ["R1"]},
+    {"id": "retargeted-observation", "opens": ["R1", "R2"], "submissions": ["wrong-occurrence"], "results": ["ObservationMismatch"], "pending": ["R1", "R2"], "resolved": []},
+    {"id": "scope-mismatch", "opens": ["R1", "P1"], "submissions": ["wrong-scope"], "results": ["ScopeMismatch"], "pending": ["R1", "P1"], "resolved": []},
+    {"id": "verdict-mismatch", "opens": ["R1"], "submissions": ["wrong-verdict"], "results": ["VerdictMismatch"], "pending": ["R1"], "resolved": []},
+    {"id": "no-open-target", "opens": ["R1"], "submissions": ["r2"], "results": ["TargetNotPending"], "pending": ["R1"], "resolved": []},
+    {"id": "repeat", "opens": ["R1"], "submissions": ["r1", "r1"], "results": ["Resolved", "TargetNotPending"], "pending": [], "resolved": ["R1"]},
+    {"id": "second-resolution", "opens": ["R1", "R2"], "submissions": ["r1", "r2"], "results": ["Resolved", "Resolved"], "pending": [], "resolved": ["R1", "R2"]},
+    {"id": "fresh-path-scope", "opens": ["R1", "P1"], "submissions": ["p1"], "results": ["Resolved"], "pending": ["R1"], "resolved": ["P1"]},
+    {"id": "both-scopes", "opens": ["P1", "R1"], "submissions": ["r1"], "results": ["Resolved"], "pending": ["P1"], "resolved": ["R1"]}
+  ]
+}
