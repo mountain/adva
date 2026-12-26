@@ -1,0 +1,17 @@
+{
+  "schema": "adva.research.join-key-schema-binding-receipt.v0",
+  "date": "2026-12-20",
+  "status": "Proposed/PreExecutionContract",
+  "problem": {
+    "question": "Can yesterday's hard-coded four-coordinate join key be moved into a versioned, self-describing external companion while leaving the retained pair bytes unchanged?",
+    "objects": ["one retained profile-split receiving pair v0", "one external join-key schema binding", "six deterministic cases"],
+    "types": "The binding describes comparison coordinates only. It neither changes pair-native semantics nor grants authority.",
+    "quantifiers": "Exactly six cases: exact, fuel drift, fresh input-digest drift, missing binding, unsupported version, and fuel type mismatch.",
+    "arithmetic_domain": "u32 equality for fuel and byte-string/SHA-256 equality for digests; no additive-zero or multiplicative-unit interpretation.",
+    "candidate_grammar": "join-key schema binding",
+    "success": "The checker derives every coordinate from schema.json, matches the prior exact/drift judgments, reuses the binding on input drift, and refuses all three boundary controls.",
+    "residual": "External companion only; no registry, native adoption, second pair schema, semantic theorem, or arithmetic result."
+  },
+  "budget": {"substantive_routes": 1, "wall_seconds": 30, "candidate_limit": 100000, "finite_cases": 6, "search_candidates": 0, "rust_calls": 0, "implementation_correction_replays_allowed": 1},
+  "predecessor": {"commit": "f262a245cdb5f501d93d8b7e7a5bc77adb53d98c", "pair_sha256": "90a6c129c7603cda54e32dde83b0ba870da14155abc2545dbb3289933dd1c9e4"}
+}

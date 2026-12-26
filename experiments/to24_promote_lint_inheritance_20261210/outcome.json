@@ -1,0 +1,108 @@
+{
+  "bridge_test": {
+    "exact_command": "timeout 30s cargo test -p adva-external-genesis-bridge-candidate --lib -- --nocapture",
+    "exit_code": 0,
+    "failed_total": 0,
+    "missing_lints_warning": false,
+    "passed_total": 8,
+    "result_lines": [
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 8
+      }
+    ],
+    "stderr_bytes": 3193,
+    "stderr_sha256": "52c1c2ed1326b0a284066f59211be3c439108bb68763747ceba05e71b15970af",
+    "stdout_bytes": 610,
+    "stdout_sha256": "87c1289cc94953b7a470b99fa1b834d8ea6d2ba914adc68722a9957b37592afe",
+    "wall_ns": 19555515427
+  },
+  "candidate_test": {
+    "exact_command": "timeout 30s cargo test -p adva-issuer-deferred-genesis-intake-candidate --lib -- --nocapture",
+    "exit_code": 0,
+    "failed_total": 0,
+    "missing_lints_warning": false,
+    "passed_total": 14,
+    "result_lines": [
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 14
+      }
+    ],
+    "stderr_bytes": 679,
+    "stderr_sha256": "c15455583467a71af5f7113341415f655b8c58887cd0b5e76129daf05ad2c839",
+    "stdout_bytes": 779,
+    "stdout_sha256": "e4f8ece56db23f366e6e0a486d751d06b0dc80b20258e1e87ae66d641c27c54a",
+    "wall_ns": 3091743910
+  },
+  "comparison": {
+    "claim": "finite Cargo membership, lint inheritance, and targeted test evidence only",
+    "current_targeted_tests": 22,
+    "prior_exclude_root_visible_tests": 8,
+    "prior_mutant_root_exit": {
+      "exclude": 0,
+      "promote": 101
+    },
+    "prior_promote_root_visible_tests": 22
+  },
+  "cost": {
+    "candidate_nodes": 1,
+    "correction_replays": 0,
+    "formation_ns": 389439,
+    "peak_rss_kib": 1084540,
+    "repair_variants": 1,
+    "routes": 3,
+    "serialization_ns": 64949
+  },
+  "generated_lock_sha256": "c2294c9af1f94f0fd35eb04c1f64edc842499946d77a1bd5b58f7004369fb815",
+  "lint_inheritance": {
+    "bridge": true,
+    "candidate": true
+  },
+  "manifest_sha256": {
+    "bridge": {
+      "after": "8b51e886aaa255b4ce56b21b05cfc5f663e397893579ba66f2db5e8b86db1175",
+      "before": "dfff922b36d8f37eccbd46fdf2d78fcbdeaa699f2e59b511d12314cdd550c1b9"
+    },
+    "candidate": {
+      "after": "4391b282e84d362535402f8b68e31b452737f9df8c52a90c1ce931b0c0de8e4a",
+      "before": "31514d543ec93f3c56e85cc40a4baa723027806e014b5ce6539ba35ca3c91f42"
+    },
+    "root": {
+      "after": "6f15a70768e786a9b14569b010e99d369b1662f08c6a1d84c3b4b9b592106302",
+      "before": "1c3753b86bb0e7be491ae33ad7a5a895f443da9a0c33850a6794ec9d648fd10c"
+    }
+  },
+  "membership": {
+    "bridge_member": true,
+    "candidate_member": true,
+    "package_count": 7,
+    "parse_error": null,
+    "workspace_root_ok": true
+  },
+  "metadata": {
+    "exact_command": "timeout 30s cargo metadata --no-deps --format-version 1",
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 25683,
+    "stdout_sha256": "989059543156e0634142524e26cf1ad73724dc6e12f4d7f03ebbd0548bb8dc59",
+    "wall_ns": 126066879
+  },
+  "repair": "promote-with-lint-inheritance",
+  "residual": [
+    "full workspace test and formatting repair",
+    "adva-witness native consumer call",
+    "registry insertion and issuer authority",
+    "Research 0090 coverage",
+    "Research 0092 promotion",
+    "arithmetic universality",
+    "hypothesized arithmetic truth",
+    "M6 filler"
+  ],
+  "schema": "adva.research.promote-lint-inheritance.outcome.v0",
+  "source_commit": "PINNED_BY_WORKFLOW",
+  "status": "PromoteLintInheritancePassed/BothMembersRootVisible"
+}

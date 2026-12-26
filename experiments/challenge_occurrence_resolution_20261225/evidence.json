@@ -1,0 +1,382 @@
+{
+  "authority": "ResearchLocalOnly",
+  "cases": [
+    {
+      "attempts": [
+        {
+          "input": [
+            "R1",
+            "role-reversal",
+            [
+              "native",
+              "reference"
+            ],
+            "WrongRoleOrder"
+          ],
+          "reason": "Resolved",
+          "receipt": "r1"
+        }
+      ],
+      "decisions": {
+        "extraction-path-drift": "ConditionalReuse",
+        "role-reversal": "ConditionalReuse"
+      },
+      "id": "matching",
+      "opened": [
+        "R1"
+      ],
+      "pending": [],
+      "resolved": [
+        "R1"
+      ],
+      "scope_verdict_only_pending": []
+    },
+    {
+      "attempts": [
+        {
+          "input": [
+            "R1",
+            "role-reversal",
+            [
+              "native",
+              "reference"
+            ],
+            "WrongRoleOrder"
+          ],
+          "reason": "Resolved",
+          "receipt": "r1"
+        }
+      ],
+      "decisions": {
+        "extraction-path-drift": "ConditionalReuse",
+        "role-reversal": "Challenged"
+      },
+      "id": "parallel-same-scope",
+      "opened": [
+        "R1",
+        "R2"
+      ],
+      "pending": [
+        "R2"
+      ],
+      "resolved": [
+        "R1"
+      ],
+      "scope_verdict_only_pending": []
+    },
+    {
+      "attempts": [
+        {
+          "input": [
+            "R2",
+            "role-reversal",
+            [
+              "native",
+              "reference"
+            ],
+            "WrongRoleOrder"
+          ],
+          "reason": "ObservationMismatch",
+          "receipt": "wrong-occurrence"
+        }
+      ],
+      "decisions": {
+        "extraction-path-drift": "ConditionalReuse",
+        "role-reversal": "Challenged"
+      },
+      "id": "retargeted-observation",
+      "opened": [
+        "R1",
+        "R2"
+      ],
+      "pending": [
+        "R1",
+        "R2"
+      ],
+      "resolved": [],
+      "scope_verdict_only_pending": []
+    },
+    {
+      "attempts": [
+        {
+          "input": [
+            "R1",
+            "extraction-path-drift",
+            [
+              "native",
+              "reference"
+            ],
+            "WrongRoleOrder"
+          ],
+          "reason": "ScopeMismatch",
+          "receipt": "wrong-scope"
+        }
+      ],
+      "decisions": {
+        "extraction-path-drift": "Challenged",
+        "role-reversal": "Challenged"
+      },
+      "id": "scope-mismatch",
+      "opened": [
+        "R1",
+        "P1"
+      ],
+      "pending": [
+        "R1",
+        "P1"
+      ],
+      "resolved": [],
+      "scope_verdict_only_pending": [
+        "R1",
+        "P1"
+      ]
+    },
+    {
+      "attempts": [
+        {
+          "input": [
+            "R1",
+            "role-reversal",
+            [
+              "native",
+              "reference"
+            ],
+            "RoleOrderMatches"
+          ],
+          "reason": "VerdictMismatch",
+          "receipt": "wrong-verdict"
+        }
+      ],
+      "decisions": {
+        "extraction-path-drift": "ConditionalReuse",
+        "role-reversal": "Challenged"
+      },
+      "id": "verdict-mismatch",
+      "opened": [
+        "R1"
+      ],
+      "pending": [
+        "R1"
+      ],
+      "resolved": [],
+      "scope_verdict_only_pending": [
+        "R1"
+      ]
+    },
+    {
+      "attempts": [
+        {
+          "input": [
+            "R2",
+            "role-reversal",
+            [
+              "reference",
+              "reference"
+            ],
+            "WrongRoleOrder"
+          ],
+          "reason": "TargetNotPending",
+          "receipt": "r2"
+        }
+      ],
+      "decisions": {
+        "extraction-path-drift": "ConditionalReuse",
+        "role-reversal": "Challenged"
+      },
+      "id": "no-open-target",
+      "opened": [
+        "R1"
+      ],
+      "pending": [
+        "R1"
+      ],
+      "resolved": [],
+      "scope_verdict_only_pending": []
+    },
+    {
+      "attempts": [
+        {
+          "input": [
+            "R1",
+            "role-reversal",
+            [
+              "native",
+              "reference"
+            ],
+            "WrongRoleOrder"
+          ],
+          "reason": "Resolved",
+          "receipt": "r1"
+        },
+        {
+          "input": [
+            "R1",
+            "role-reversal",
+            [
+              "native",
+              "reference"
+            ],
+            "WrongRoleOrder"
+          ],
+          "reason": "TargetNotPending",
+          "receipt": "r1"
+        }
+      ],
+      "decisions": {
+        "extraction-path-drift": "ConditionalReuse",
+        "role-reversal": "ConditionalReuse"
+      },
+      "id": "repeat",
+      "opened": [
+        "R1"
+      ],
+      "pending": [],
+      "resolved": [
+        "R1"
+      ],
+      "scope_verdict_only_pending": []
+    },
+    {
+      "attempts": [
+        {
+          "input": [
+            "R1",
+            "role-reversal",
+            [
+              "native",
+              "reference"
+            ],
+            "WrongRoleOrder"
+          ],
+          "reason": "Resolved",
+          "receipt": "r1"
+        },
+        {
+          "input": [
+            "R2",
+            "role-reversal",
+            [
+              "reference",
+              "reference"
+            ],
+            "WrongRoleOrder"
+          ],
+          "reason": "Resolved",
+          "receipt": "r2"
+        }
+      ],
+      "decisions": {
+        "extraction-path-drift": "ConditionalReuse",
+        "role-reversal": "ConditionalReuse"
+      },
+      "id": "second-resolution",
+      "opened": [
+        "R1",
+        "R2"
+      ],
+      "pending": [],
+      "resolved": [
+        "R1",
+        "R2"
+      ],
+      "scope_verdict_only_pending": []
+    },
+    {
+      "attempts": [
+        {
+          "input": [
+            "P1",
+            "extraction-path-drift",
+            [
+              [
+                "sha256"
+              ],
+              "sha257"
+            ],
+            "MissingPathKey"
+          ],
+          "reason": "Resolved",
+          "receipt": "p1"
+        }
+      ],
+      "decisions": {
+        "extraction-path-drift": "ConditionalReuse",
+        "role-reversal": "Challenged"
+      },
+      "id": "fresh-path-scope",
+      "opened": [
+        "R1",
+        "P1"
+      ],
+      "pending": [
+        "R1"
+      ],
+      "resolved": [
+        "P1"
+      ],
+      "scope_verdict_only_pending": [
+        "R1"
+      ]
+    },
+    {
+      "attempts": [
+        {
+          "input": [
+            "R1",
+            "role-reversal",
+            [
+              "native",
+              "reference"
+            ],
+            "WrongRoleOrder"
+          ],
+          "reason": "Resolved",
+          "receipt": "r1"
+        }
+      ],
+      "decisions": {
+        "extraction-path-drift": "Challenged",
+        "role-reversal": "ConditionalReuse"
+      },
+      "id": "both-scopes",
+      "opened": [
+        "P1",
+        "R1"
+      ],
+      "pending": [
+        "P1"
+      ],
+      "resolved": [
+        "R1"
+      ],
+      "scope_verdict_only_pending": [
+        "P1"
+      ]
+    }
+  ],
+  "false_clearances": [
+    {
+      "id": "parallel-same-scope",
+      "occurrences": [
+        "R2"
+      ]
+    },
+    {
+      "id": "retargeted-observation",
+      "occurrences": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "no-open-target",
+      "occurrences": [
+        "R1"
+      ]
+    }
+  ],
+  "fixtures_sha256": "3fe076c23ee77f4cadb35a54fa41996a82a41088969a071e28e73e48f742a083",
+  "launch_authorized": false,
+  "parent_sha256": "7579188960cd1a888ba648637b86dddf5c9302312304528942494c487f02cb40",
+  "status": "PassedFiniteChallengeOccurrenceResolution"
+}

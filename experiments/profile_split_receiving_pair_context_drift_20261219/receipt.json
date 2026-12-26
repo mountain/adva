@@ -1,0 +1,50 @@
+{
+  "schema": "adva.research.common-context-drift-certificate.v0",
+  "date": "2026-12-19",
+  "status": "Proposed/FiniteVerified",
+  "problem": {
+    "question": "Can one pure checker retain the exact common-context coordinate that prevents a validated profile-split receiving pair from being transferred, without rerunning Rust or inferring semantic inequivalence?",
+    "objects": [
+      "one retained profile-split receiving pair v0",
+      "its four-coordinate common-context join key",
+      "five deterministic positive/refusal cases"
+    ],
+    "types": "A historical execution judgment and live refusal remain immutable. The new object is only a certificate about equality or drift of their declared join key.",
+    "quantifiers": "Exactly five cases: exact key, one fuel drift, one input-digest drift, one unknown-key proposal and one tampered certificate.",
+    "arithmetic_domain": "Natural-number equality for fuel and byte-string equality/SHA-256 for digests; no additive-zero or multiplicative-unit interpretation.",
+    "candidate_grammar": "common-context drift certificate",
+    "success": "The two single-coordinate drifts form independently verified certificates; exact context emits none; unknown-key and tampered-certificate controls are refused.",
+    "refusal": "No certificate for exact context; refuse missing/extra keys and any certificate whose pair/context/diff bindings fail replay.",
+    "residual": "The proposed context still requires its own historical/live evidence; semantic inequivalence is not proved."
+  },
+  "evaluation": {
+    "baseline": "generic Refused status",
+    "typed_comparison": "measure added serialized bytes and formation/verification cost for the coordinate-bound certificate",
+    "fresh_reuse": "change input_sha256 after the primary fuel-drift instance"
+  },
+  "budget": {
+    "substantive_routes": 1,
+    "wall_seconds": 30,
+    "candidate_limit": 100000,
+    "finite_cases": 5,
+    "search_candidates": 0,
+    "rust_calls": 0,
+    "implementation_correction_replays": 1
+  },
+  "input_provenance": {
+    "pair_sha256": "90a6c129c7603cda54e32dde83b0ba870da14155abc2545dbb3289933dd1c9e4",
+    "artifact_zip_sha256": "53b760636d6cafa5200460e2f4d78515d15ea807fdc64f3933353e5dec6bb78c",
+    "workflow_run": "https://github.com/mountain/adva/actions/runs/50315792037",
+    "artifact": "https://github.com/mountain/adva/actions/runs/50315792037/artifacts/17235209229",
+    "validated_commit": "c9b515fc5507500b7763cf2dbe6812bb1f8e59bf"
+  },
+  "claim_boundary": {
+    "historical_or_live_judgment_changed": false,
+    "semantic_inequivalence_proved": false,
+    "arithmetic_universality_supported": false,
+    "hypothesized_arithmetic_truth_supported": false,
+    "research_0090_global_coverage_discharged": false,
+    "research_0092_promoted": false,
+    "m6_filler_constructed": false
+  }
+}

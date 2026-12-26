@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "expected": "ParsedGenesis/IndependentIssuerRequired",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "real-payload",
+      "result": "ParsedGenesis/IndependentIssuerRequired"
+    },
+    {
+      "expected": "ParsedGenesis/IndependentIssuerRequired",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "fresh-payload-reuse",
+      "result": "ParsedGenesis/IndependentIssuerRequired"
+    },
+    {
+      "expected": "Refused/Decode",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "unknown-field",
+      "result": "Refused/Decode"
+    },
+    {
+      "expected": "Refused/Decode",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "missing-field",
+      "result": "Refused/Decode"
+    },
+    {
+      "expected": "Refused/Schema",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "wrong-schema",
+      "result": "Refused/Schema"
+    },
+    {
+      "expected": "Refused/ParentTargetDigest",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "empty-parent",
+      "result": "Refused/ParentTargetDigest"
+    },
+    {
+      "expected": "Refused/SuccessorPayloadDigest",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "malformed-external-digest",
+      "result": "Refused/SuccessorPayloadDigest"
+    },
+    {
+      "expected": "Refused/SuccessorOrdinal",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "zero-ordinal",
+      "result": "Refused/SuccessorOrdinal"
+    },
+    {
+      "expected": "Refused/OwnerId",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "empty-owner",
+      "result": "Refused/OwnerId"
+    },
+    {
+      "expected": "Refused/OwnerVersion",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "owner-version-drift",
+      "result": "Refused/OwnerVersion"
+    },
+    {
+      "expected": "Refused/AuthorityOriginEnvelope",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "empty-origin",
+      "result": "Refused/AuthorityOriginEnvelope"
+    },
+    {
+      "expected": "Refused/ConstitutiveRule",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "rule-drift",
+      "result": "Refused/ConstitutiveRule"
+    },
+    {
+      "expected": "Refused/NonretroactivityGuard",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "missing-nonretroactivity",
+      "result": "Refused/NonretroactivityGuard"
+    },
+    {
+      "expected": "Refused/CreationMode",
+      "json_decodable_projection_equal_to_primary": true,
+      "matched": true,
+      "name": "creation-mode-drift",
+      "result": "Refused/CreationMode"
+    }
+  ],
+  "claim": "The isolated Rust candidate source and independent reference model separate successful payload decoding from authority: the only positive parse result is ParsedGenesis/IndependentIssuerRequired, and the candidate defines no issuer, receipt or registration transition.",
+  "claim_boundary": "The Rust candidate was not compiled or executed because the local toolchain is absent. Source-shape checking and Python reference cases do not establish native Adva integration or Rust behavioral correctness.",
+  "comparison": {
+    "bare_json_decodable_projection_bytes": 29,
+    "base_projection_collisions_beyond_primary": 13,
+    "claim_boundary": "No general expressivity, minimality, performance, Rust correctness or native-integration theorem is claimed.",
+    "finite_distinction": "JSON decodability alone cannot distinguish schema, digest, ordinal, owner, origin, creation-rule or authority residual failures",
+    "formation_byte_delta": 584,
+    "typed_issuer_deferred_record_bytes": 613
+  },
+  "cost": {
+    "candidate_source_audit_ns": 63386,
+    "cases": 14,
+    "constructed_nodes": 61,
+    "first_pass_serialization_and_write_ns": 303758,
+    "fresh_reuse_ns": 3976,
+    "implementation_correction_replays": 0,
+    "predecessor_verification_ns": 371410,
+    "reference_case_validation_ns": 52849,
+    "routes": 3,
+    "ru_maxrss_kib_before_serialization": 11264,
+    "serialized_bytes": 9456,
+    "source_pin_validation_ns": 4396,
+    "toolchain_probe_or_execution_ns": 166191,
+    "whole_run_before_serialization_ns": 772035
+  },
+  "dependency_state": {
+    "draft_pr": 235,
+    "main_commit": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+    "predecessor_head": "02243e75305ad90d4a25ee83e8597cd8c3573ef2",
+    "source_pins": {
+      "AGENTS.md": "f7aecb031b7c581738bf992b4cfa9a9e69b0d19d",
+      "crates/adva-witness/Cargo.toml": "d015ed0326448ae3f37cce14ad336483d000e9fa",
+      "crates/adva-witness/src/inquiry.rs": "df6fd8a1191f49417b79ea9e564ad77ceae2a278",
+      "docs/RESEARCH_ENGINEERING_AGENDA.md": "b2fc820b82a7e29e2fc7ab1e3efae9798120826e",
+      "docs/claims.toml": "d60c1a775a696b70f509a0018cf76085aa3e5b64",
+      "docs/research/0090-prefix-frontier-closure-calibration-plan.md": "f646cdcf10bf7d0449d91c11a65eeba43bc751e2",
+      "docs/research/0092-generative-distributivity-venture-calibration-plan.md": "8329d057752e49c8794d54659f048848a64e8241",
+      "docs/research/0123-arithmetic-universality-and-hypothesized-truth.md": "895458ede946b9158ee90c1795c8cb8fe9d0394c",
+      "experiments/to24_authority_separated_genesis_intake_adapter_20261201/README.md": "84008a7222d38cac1ca6955d2882b8be30bf6eb6",
+      "experiments/to24_authority_separated_genesis_intake_adapter_20261201/outcome.json": "03fdbb52f777c43a7743f87d207c35417169ec82"
+    }
+  },
+  "execution": {
+    "cargo": null,
+    "command": "cargo test --manifest-path experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml",
+    "executed": false,
+    "rustc": null
+  },
+  "fresh_reuse": {
+    "owner": {
+      "id": "fixture.fresh-a3-authority",
+      "version": 0
+    },
+    "parent_target_digest": "fixture:fresh-parent:v0",
+    "result": "ParsedGenesis/IndependentIssuerRequired",
+    "successor_ordinal": 2
+  },
+  "proposed_word": {
+    "applicability": "complete version-zero creation-time payloads at an isolated Rust parser boundary; digest recomputation remains upstream",
+    "counterexample": "unknown/missing fields, wrong schema, malformed external digest, zero ordinal, owner/origin/rule/guard/mode drift are refused; adding registration as an unknown field is also refused",
+    "expansion": "verify predecessor and pins; inspect the isolated candidate; audit required fields and forbidden promotions; replay the reference suite; when rustc/cargo exist run the exact Cargo command and retain compiler output",
+    "input": "genesis JSON bytes plus an externally bound 64-hex payload digest",
+    "output_relation": "ParsedGenesis/IndependentIssuerRequired or one typed parse refusal; never an authority or registration result",
+    "replay": "python3 run.py; then cargo test --manifest-path Cargo.toml when a Rust 1.85 toolchain is present",
+    "residual": "Rust compilation and execution are unperformed; the candidate is not integrated into adva-witness; no native issuer, receipt, registration, Research 0090 coverage, Research 0092 promotion, arithmetic universality or hypothesized arithmetic truth follows",
+    "role": "name a native-boundary phase that may decode a complete genesis proposal while being structurally unable to issue authority, receipts or target registration",
+    "state": "Proposed",
+    "witness": "one Rust candidate source, a source non-promotion audit, fourteen matched independent reference cases and one fresh reuse",
+    "word": "issuer-deferred inert intake"
+  },
+  "reference_record": {
+    "authority_origin_envelope_digest": "predecessor:typed-target-authority-origin-envelope:v0",
+    "issuer_present": false,
+    "owner": {
+      "id": "adva.a3.higher-constructor-authority",
+      "version": 0
+    },
+    "parent_target_digest": "114c136690b27063a8e7b3da111e699b8fe437cac488122079110d9bd54a275c",
+    "receipt_issued": false,
+    "registration_performed": false,
+    "schema": "adva.research.issuer-deferred-inert-intake.record.v0",
+    "status": "ParsedGenesis/IndependentIssuerRequired",
+    "successor_ordinal": 1,
+    "successor_payload_digest": "0dfab6394036aedce6f9c36712aa0f0df459ee5d1222d552f2a55a1957038815"
+  },
+  "schema": "adva.research.issuer-deferred-inert-intake.outcome.v0",
+  "source_audit": {
+    "candidate_path": "src/lib.rs",
+    "candidate_sha256": "74f96fc70c5b53492e7602c08b99cfbbdfd3dbe82ed4ad9352fa7f6e313a208a",
+    "cargo_manifest_sha256": "31514d543ec93f3c56e85cc40a4baa723027806e014b5ce6539ba35ca3c91f42",
+    "forbidden_promotions_absent": true,
+    "required_fragments": [
+      "#[serde(deny_unknown_fields)]",
+      "pub struct GenesisPayloadV0",
+      "pub struct IssuerDeferredGenesisIntakeV0",
+      "pub fn parse_issuer_deferred_genesis_v0",
+      "ParsedGenesis/IndependentIssuerRequired",
+      "parent_target_digest",
+      "successor_ordinal",
+      "authority_origin_envelope_digest",
+      "constitutive_rule",
+      "nonretroactivity_guard",
+      "creation_mode"
+    ],
+    "result": "CandidateSourceShapeChecked/NoPromotionSurface"
+  },
+  "status": "UnknownExecution/RustToolchainUnavailable"
+}

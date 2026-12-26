@@ -1,0 +1,46 @@
+{
+  "schema": "adva.research.profile-split-cross-activity-reuse.v0",
+  "date": "2026-12-18",
+  "status": "Proposed/ValidationPending",
+  "problem": {
+    "question": "Can the profile-split receiving-pair relation be reused on one independent bounded-mix DataMachineRunV1 checkpoint without weakening native reception?",
+    "objects": [
+      "bounded_mix/v1-attempt-01 prefix checkpoint",
+      "its retained program, input, fuel, archive, source manifest and historical binary digest",
+      "current Rust data-run-v1 authority"
+    ],
+    "types": "Historical execution witness and live native refusal are distinct judgments joined only by an exact common non-profile context; archive provenance is evidence, not acceptance.",
+    "quantifiers": "Exactly one retained bounded-mix v1 prefix checkpoint; no bounded-self-compiler checkpoint is part of this route.",
+    "arithmetic_domain": "SHA-256 over retained bytes/canonical JSON and existing BLAKE3 profile identifiers; addition and multiplication are not evaluated.",
+    "candidate_grammar": "profile-split receiving pair (reuse, not a new word)",
+    "success": "Exact program/input/fuel agreement; reconstructed historical and current profiles differ; current Rust exits 2 with checkpoint context mismatch and no output; one provenance-bound pair serializes.",
+    "refusal": "Refuse equal profiles, any common-context drift, incomplete archive/source/binary provenance, another exit/reason, a live report, or promotion to acceptance/equivalence/new execution.",
+    "replay": "Build target/release/adva and run the README command; inspect result.json and bounded-mix.profile-split-receiving-pair.json.",
+    "residual": "No native receiver for historical-profile checkpoints is constructed."
+  },
+  "evaluation": {
+    "primary": "one passing cross-activity reuse record or one exact replayable refusal/Unknown residual",
+    "comparison": "record the separate-artifact baseline and the joined record under the same one-call route; claim neither formal expressive-power increase nor solver-cost reduction",
+    "fresh_reuse": "bounded_mix is independent of the bounded_self_compiler activity used to form and first reuse the word"
+  },
+  "budget": {
+    "substantive_routes": 1,
+    "native_calls": 1,
+    "seconds_per_native_call": 30,
+    "candidate_limit": 100000,
+    "search_candidates": 0,
+    "implementation_correction_replays": 0
+  },
+  "claim_boundary": {
+    "new_word_status": "Proposed reuse",
+    "historical_evidence_rewritten": false,
+    "rust_semantics_changed": false,
+    "cross_profile_semantic_equivalence_claimed": false,
+    "historical_native_receiver_constructed": false,
+    "research_0090_global_coverage_discharged": false,
+    "research_0092_promoted": false,
+    "arithmetic_universality_supported": false,
+    "hypothesized_arithmetic_truth_supported": false,
+    "m6_filler_constructed": false
+  }
+}

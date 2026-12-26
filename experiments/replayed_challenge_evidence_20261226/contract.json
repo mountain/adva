@@ -1,0 +1,26 @@
+{
+  "schema": "adva.research.replayed-challenge-evidence.contract.v0",
+  "date": "2026-12-26",
+  "question": "Does one current checker observation answer an exact pending challenge without answering its same-scope sibling?",
+  "parent_commit": "4936e2b43ebdfe86c15c37868f58ef1fddaf6d97",
+  "checker_commit": "170e269fb8130203a6f212660e0c96966a041ab2",
+  "fixture_pins": {
+    "verifier.mjs": "a2a6132bc02370282eb6536618019876de10c3c01c4f958a4256e06f35839127",
+    "binding.json": "5e026a91c96360ac751b21b48f21f55a3384b8e48155b290f62f4a6daeea74db",
+    "source-reference-receipt.json": "13f7b34acd9d9f231f992dd41508a91175a9d8e4f481fc325ecfb27e50614c79",
+    "source-native-evidence.json": "03ea0fee7464b4917aa4f66e15599d6d2574548c6fa07e0f9c30f817db48e72f"
+  },
+  "scope": "role-reversal",
+  "obligation": {"status": "Refused/RoleOrderMismatch"},
+  "checker_boundary": "Run the exact pinned definition prefix before the once-only const started = now(); marker; do not execute the historical multi-case driver. Invoke evaluate once on a binding rehashed by mutateBinding, with reversed source_order only.",
+  "objects_and_types": "Two synthetic pending challenge occurrences on one binding, one real Node evaluation of the declaration for R1, and one replay output. The ordered field list is the mutation coordinate, not the case label or verdict. Local labels are not authenticated identity.",
+  "arithmetic_domain": "Finite strings, ordered arrays, equality, and counts only; no additive or multiplicative normalization, inversion, or arithmetic history.",
+  "candidate_grammar": "Reverse each declared binding field once, in the declared order, then recompute the binding digest. Role scope and expected verdict are shared. Only one produced receipt is tried on the two occurrences.",
+  "occurrences": [
+    {"id": "R1", "reverse_fields": ["source_order"]},
+    {"id": "R2", "reverse_fields": ["source_order", "sources"]}
+  ],
+  "quantifier": "One checker invocation on R1; exactly two receiver applications using its observation, with R2 deliberately not re-run.",
+  "evaluation": "Preflight pins; observe the full verdict object and actual mutated role arrays; exact predicate must resolve R1 and keep R2 challenged upon retargeting. Compare the coarse scope-and-verdict rule on the identical observation and attempts.",
+  "budget": {"routes": 1, "checker_calls": 1, "applications": 2, "search_candidates": 0, "wall_seconds": 30, "child_timeout_seconds": 10, "correction_replays": 1}
+}

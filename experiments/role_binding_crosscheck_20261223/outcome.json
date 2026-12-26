@@ -1,0 +1,125 @@
+{
+  "agreement": {
+    "cases": [
+      "exact",
+      "extraction-path-drift",
+      "fresh-context-drift",
+      "premature-single-object-identity",
+      "role-reversal",
+      "source-byte-drift"
+    ],
+    "status": "IndependentReplayAgreement/NoNativeAuthority"
+  },
+  "claim_boundary": {
+    "additive_zero_multiplicative_unit_conflated": false,
+    "arithmetic_universality_supported": false,
+    "common_mode_defects_excluded": false,
+    "current_acceptance": false,
+    "hypothesized_arithmetic_truth_supported": false,
+    "independent_human_review": false,
+    "m6_filler_constructed": false,
+    "mathematical_theorem": false,
+    "native_admission": false,
+    "research_0090_coverage_discharged": false,
+    "research_0092_promoted": false,
+    "source_status": "UnmergedPR235FiniteEvidence"
+  },
+  "comparison": {
+    "added_bytes": 398,
+    "crosscheck_projection_bytes": 539,
+    "finite_distinction": "The binding/status-only projection is unchanged by an archived per-case mutation; comparison with the independent Node replay detects the role-reversal divergence.",
+    "formal_expressive_power_claimed": false,
+    "single_implementation_projection_bytes": 141,
+    "solver_cost_reduction_claimed": false
+  },
+  "cost": {
+    "child_wall_ns": 140446037,
+    "comparison_controls": 1,
+    "comparison_ns": 97827,
+    "implementation_correction_replays": 1,
+    "input_validation_ns": 378266,
+    "node_child_processes": 1,
+    "node_internal": {
+      "archived_six_evaluation_ns": 1902054,
+      "fresh_reuse_ns": 332186,
+      "input_read_parse_ns": 390984,
+      "peak_rss_kib_process_linux": 39108,
+      "primary_evaluation_ns": 1621255,
+      "search_candidates_or_nodes": 0,
+      "semantic_cases": 7,
+      "serialization_ns": 20520,
+      "total_ns_before_stdout_serialization": 4457575
+    },
+    "node_receipt_bytes": 3396,
+    "outcome_bytes": 6411,
+    "peak_rss_kib_supervisor_linux": 11520,
+    "routes": 1,
+    "rust_calls": 0,
+    "search_candidates_or_nodes": 0,
+    "semantic_cases": 7,
+    "serialization_ns": 213268,
+    "total_ns_before_final_encoding": 141209299,
+    "unmeasured": [
+      "repository discovery",
+      "network retrieval",
+      "authoring",
+      "persistence",
+      "physical energy",
+      "human utility"
+    ]
+  },
+  "counterexample": {
+    "crosscheck": {
+      "cases": [
+        "role-reversal"
+      ],
+      "status": "UnknownCrosscheck/ClassificationDivergence"
+    },
+    "mutation": "Replace only the archived role-reversal refusal with the positive exact status.",
+    "single_implementation_projection_unchanged": true
+  },
+  "correction": {
+    "attempt_1": "ImplementationFailure/InputCopyDigestMismatch before the Node checker ran.",
+    "cause": "The repository-copy preparation appended one extra trailing newline to each of the four pinned JSON inputs.",
+    "semantic_checks_executed_in_attempt_1": 0,
+    "single_correction": "Remove exactly the four appended trailing newlines and replay once; checker source, contract classifications and binding were unchanged."
+  },
+  "fresh_reuse": {
+    "independent_source_claimed": false,
+    "kind": "new byte-budget proposed join context over the same pinned sources and binding",
+    "result": {
+      "coordinate": "byte_budget",
+      "status": "Refused/CompositeJoinContextDrift"
+    }
+  },
+  "input_sha256": {
+    "binding": "5e026a91c96360ac751b21b48f21f55a3384b8e48155b290f62f4a6daeea74db",
+    "native": "03ea0fee7464b4917aa4f66e15599d6d2574548c6fa07e0f9c30f817db48e72f",
+    "node_verifier": "a2a6132bc02370282eb6536618019876de10c3c01c4f958a4256e06f35839127",
+    "parent_outcome": "429409aa159dc93071d45b596416ff39b04600bc9a4a3770ce14c01bc14232af",
+    "reference": "13f7b34acd9d9f231f992dd41508a91175a9d8e4f481fc325ecfb27e50614c79"
+  },
+  "node_replay": {
+    "binding_sha256": "46aaf2d1270b780b9f4e2d810fddfd30343bdb8d99cc43718dc0fb5b1cdd3c2c",
+    "imports_python_evaluator": false,
+    "semantic_cases": 7,
+    "status": "IndependentNodeReplayPassed"
+  },
+  "schema": "adva.research.role-binding-crosscheck.result.v0",
+  "status": "PassedBoundedRoleBindingCrosscheck",
+  "vocabulary": {
+    "applicability": "Every input and verifier source matches its digest, the verifier imports no predecessor evaluator, case names form the declared correspondence, and classifications include status plus coordinate, role and side.",
+    "counterexample": "Changing only the archived role-reversal classification leaves the binding/status-only projection unchanged but produces UnknownCrosscheck/ClassificationDivergence.",
+    "expansion": "Hash every input and verifier; execute the second checker once; compare status, coordinate, role and side for the declared cases; retain fresh reuse separately; emit agreement only when all fields match.",
+    "fresh_reuse": "The Node checker is reused on a new byte_budget context drift and refuses it at byte_budget.",
+    "input": "Exact raw sources, role-bound binding, archived result, independently pinned verifier source and a finite case correspondence.",
+    "output": "IndependentReplayAgreement/NoNativeAuthority, UnknownCrosscheck/ClassificationDivergence with case names, or InvalidCrosscheckEvidence for malformed or unpinned representations.",
+    "refusal": "Unpinned bytes, invalid JSON/schema/binding digest, undeclared or duplicate case names, malformed classification, or missing second result is InvalidCrosscheckEvidence; well-formed classification disagreement remains Unknown rather than Refused.",
+    "replay": "timeout 30s python3 experiments/role_binding_crosscheck_20261223/run.py",
+    "residual": "Both implementations share the written contract, fixtures, SHA-256 library, host and expected finite cases. This is not independent human review, common-mode defect exclusion, native admission, current acceptance, authentication, Research 0090 coverage, Research 0092 promotion, arithmetic-universality evidence, hypothesized-arithmetic-truth evidence or an M6 filler.",
+    "role": "Retain agreement or exact divergence between an archived composite-binding result and a separately implemented replay without granting either implementation native or mathematical authority.",
+    "status": "Proposed",
+    "term": "role-binding crosscheck receipt",
+    "witness": "Six archived Python classifications agree with a distinct zero-dependency Node implementation over the exact source and binding bytes."
+  }
+}

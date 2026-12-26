@@ -1,0 +1,15 @@
+{
+  "schema": "adva.research.scoped-challenge-continuation.contract.v0",
+  "date": "2026-12-24",
+  "question": "Can later agreement preserve rather than silently discharge a same-scope challenge to reuse of an archived crosscheck?",
+  "parent_sha256": "e92e7964766da8fe9092adb3b12dcd486ff4a19e5932d1c6163f7334209a1727",
+  "scopes": ["role-reversal", "extraction-path-drift"],
+  "alphabet": ["Agree", "ChallengeRole", "ChallengePath"],
+  "depth": 3,
+  "grammar": "One pinned archival agreement, then an ordered word of zero to three modeled events. Agree repeats the archived agreement; ChallengeRole and ChallengePath raise unresolved challenges strictly about the named classification.",
+  "quantifier": "Every word in the declared alphabet of lengths 0 through 3, times both exact scopes: 80 decisions. The second scope reuses the unchanged rule.",
+  "types": "Exact case-name scopes; finite ordered logs; a pair of decisions (ConditionalReuse, Challenged), and ordered challenge positions as residuals. No resolution or execution event exists.",
+  "arithmetic_domain": "Natural numbers for positions, counts and timing only; additive zero and multiplicative unit remain distinct and are not interpreted.",
+  "evaluation": "Compare a last-event-only baseline (which looks at scope on a challenge) with a full-prefix fold. An independent position-list oracle checks all 80 decisions and retained challenge positions. Pin the archived witness and retain one erasure pair per scope.",
+  "budget": {"routes": 1, "seconds": 30, "candidates": 80, "correction_replays": 1, "rust_calls": 0}
+}

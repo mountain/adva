@@ -1,0 +1,52 @@
+{
+  "schema": "adva.research.role-bound-composite-source-binding.contract.v0",
+  "date": "2026-12-22",
+  "question": "Can the two exact source files used by PR 234's historical acceptance join be bound as a role-ordered composite source without claiming that they are, or always were, one serialized object?",
+  "objects": [
+    "one reference-handoff receipt source file",
+    "one pinned-native-workflow evidence source file",
+    "one external role-ordered composite binding",
+    "one proposed join context"
+  ],
+  "types": {
+    "source": "exact raw JSON bytes pinned by repository, commit, path, git blob, schema, role, and SHA-256",
+    "join_coordinate": "named typed equality between one declared left path and one declared right path",
+    "side_judgment": "retained typed path and value, bound but not equated",
+    "result": "CompositeSourceBound/NoSingleObjectIdentity or Refused with one exact reason"
+  },
+  "quantifier": "Exactly six fixed cases over the two pinned source files; no repository-wide or source-class quantifier.",
+  "arithmetic_domain": "Finite natural byte counts, ordered lists, exact strings and SHA-256 equality only. Additive zero and multiplicative unit remain separate and unused.",
+  "candidate_grammar": [
+    "orderless source-digest projection",
+    "role-bound composite-source binding"
+  ],
+  "evaluation": [
+    "the exact two-source binding succeeds without a single-object identity claim",
+    "a fresh proposed join context with one changed coordinate is refused",
+    "role reversal is refused even though the orderless projection is unchanged",
+    "changed source bytes, changed extraction path, and premature single-object identity are refused specifically",
+    "both source judgments are retained and never rewritten"
+  ],
+  "source_pins": {
+    "pr": 234,
+    "head": "b4fcc2617a9cb37c639a88a28952c0be967fd9d4",
+    "reference": {
+      "path": "experiments/native_input_binding_serialized_leaf_request/historical-acceptance-join-20261119/reference-receipt.json",
+      "git_blob_sha1": "779558820e6df5fc053b34b57bee38278b7533f3",
+      "raw_sha256": "13f7b34acd9d9f231f992dd41508a91175a9d8e4f481fc325ecfb27e50614c79"
+    },
+    "native": {
+      "path": "experiments/native_input_binding_serialized_leaf_request/historical-acceptance-join-20261119/native-evidence.json",
+      "git_blob_sha1": "c096e62a0e945c978c471edfad1645bf19b1e523",
+      "raw_sha256": "03ea0fee7464b4917aa4f66e15599d6d2574548c6fa07e0f9c30f817db48e72f"
+    }
+  },
+  "budget": {
+    "routes": 1,
+    "fixed_cases": 6,
+    "candidate_limit": 100000,
+    "wall_seconds": 30,
+    "rust_calls": 0,
+    "implementation_correction_replays_allowed": 1
+  }
+}
