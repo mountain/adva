@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-27",
+  "question": "Do the two role mutations give equal live verdicts, and which proposed role projection is sufficient to distinguish them for this handoff?",
+  "parent_commit": "4fc2ea8088a7ea41b4c898c546a0976b0231ead3",
+  "parent_evidence_sha256": "a65b6f69263ede4f97ecf53cac805a7805b1ba52ac2bca54ca81593719af663c",
+  "fixture_pins": {
+    "verifier.mjs": "a2a6132bc02370282eb6536618019876de10c3c01c4f958a4256e06f35839127",
+    "binding.json": "5e026a91c96360ac751b21b48f21f55a3384b8e48155b290f62f4a6daeea74db",
+    "source-reference-receipt.json": "13f7b34acd9d9f231f992dd41508a91175a9d8e4f481fc325ecfb27e50614c79",
+    "source-native-evidence.json": "03ea0fee7464b4917aa4f66e15599d6d2574548c6fa07e0f9c30f817db48e72f"
+  },
+  "occurrences": [
+    {
+      "id": "R1",
+      "reverse_fields": [
+        "source_order"
+      ]
+    },
+    {
+      "id": "R2",
+      "reverse_fields": [
+        "source_order",
+        "sources"
+      ]
+    }
+  ],
+  "scope": "role-reversal",
+  "expected_verdict": {
+    "status": "Refused/RoleOrderMismatch"
+  },
+  "profile": "Use archived R1. Evaluate only R2 with the pinned checker definition prefix and the same one-case driver. Reuse the same pending receiver on the two by two observation/target matrix.",
+  "objects_and_types": "Two ordered mutation plans, exact JSON bindings and refusal objects, sampled role projections, local pending occurrence IDs. No authenticated identities.",
+  "arithmetic_domain": "Ordered arrays, finite strings, natural counts and exact equality only. No additive or multiplicative normalization.",
+  "grammar": "Constant scope and verdict plus any subset of the two ordered role coordinates: declared source_order and roles in the observed sources array.",
+  "quantifiers": "One new checker call; four receiver applications; all four subsets of two optional fields, tested on the single paired contrast.",
+  "criterion": "Compare actual full verdicts; verify the exact ordered edits in each binding; preserve both observations; enumerate all minimal separating field sets and validate the two diagonal and two off-diagonal outcomes.",
+  "budget": {
+    "routes": 1,
+    "checker_calls": 1,
+    "applications": 4,
+    "projection_candidates": 4,
+    "wall_seconds": 30,
+    "child_timeout_seconds": 10,
+    "corrections": 1
+  }
+}
