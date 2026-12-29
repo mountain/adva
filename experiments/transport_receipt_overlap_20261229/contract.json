@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-29",
+  "question": "Can the actual archived 0118 transport receipts identify and support an exact coefficient check at their shared boundary?",
+  "archive": "programs/bootstrap-0/closure-transport-1.adva",
+  "archive_commit": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+  "archive_sha256": "fbfebf7e37e6d6fc689ef601757d2455005afb8a7776a1fff794a309d444d5fc",
+  "subject": "Historical exact commutative integer polynomial closure. Boundary coordinate is scope, occurrence, certificate digest and a named ordered monomial. At B both references select the same stored certificate; at C two paths select equal stored certificates.",
+  "grammar": "Normalize only variable/add/multiply ASTs and read sparse normal forms with unit positive coefficient encoding [1,[1]]. Other encodings are outside this calibration.",
+  "arithmetic_domain": "Exact commutative integer polynomial coefficients. Additive zero is distinct from a multiplicative unit; neither residual is checked by this coefficient-only audit.",
+  "cases": [
+    {"id":"B","monomial":["a","x"],"left":["stage_one","target","stage_one"],"right":["stage_two","source","stage_one"]},
+    {"id":"C","monomial":["a","b","x"],"left":["stage_two","target","staged"],"right":["direct","target","direct"]}
+  ],
+  "criterion": "For each case check receipt coordinate equality, then independently normalize archived before and after ASTs and compare the requested coefficient to the archived normal form on both sides. Bare receipts must not be claimed to carry polynomials. Relabel one receipt occurrence and require a coordinate refusal. Retain reopening separately from agreement.",
+  "quantifier": "Two fixed pairs, one copied-receipt relabel control, no search or native replay. A single route; 30 seconds maximum; 3 cases; at most one correction replay.",
+  "residual": "The archive bytes are pinned and trusted as source material; internal native hashes, seals, authorization and general overlap coverage are not reverified."
+}
