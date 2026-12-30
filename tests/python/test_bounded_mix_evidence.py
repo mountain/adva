@@ -14,6 +14,9 @@ from experiments.bounded_mix.fixtures import interpreters
 from experiments.bounded_mix.campaign_v2 import select, V2, receipt
 from experiments.bounded_mix.runtime_v2 import profile
 from experiments.bounded_self_compiler.language import TARGET, decode_target
+from experiments.evidence_profile_succession_20261214.check import (
+    verify_historical_profile,
+)
 
 EVIDENCE = ROOT / 'experiments/bounded_mix/evidence'
 
@@ -45,8 +48,23 @@ def bundles():
         manifest = json.loads(raw['source-manifest.json'])
         for path, entry in manifest.items():
             assert sha(raw[entry['snapshot']]) == entry['sha256']
-            if path.startswith(('programs/', 'crates/')) or path.endswith('Cargo.lock'):
+            if path.startswith(('programs/', 'crates/')):
                 assert (ROOT / path).read_bytes() == raw[entry['snapshot']]
+        cost = json.loads(raw['cost.json'])
+        version = 2 if name == 'v2-attempt-01' else 1
+        machine = (
+            raw['native-v2-source.rs']
+            if version == 2
+            else raw[manifest['crates/adva-witness/src/data_machine_v1.rs']['snapshot']]
+        )
+        current = verify_historical_profile(
+            version,
+            machine,
+            raw[manifest['Cargo.lock']['snapshot']],
+            cost['profile'],
+        )
+        if version == 2:
+            assert current == profile()
         result[name] = raw
     return result
 
@@ -57,6 +75,15 @@ def read(bundle, name):
 
 def terminal(bundle, name):
     return read(bundle, name + '.run.adva')['state']['phase']
+
+
+def assert_historical_receipt(bundle, name, current):
+    historical = read(bundle, name)
+    historical_profile = read(bundle, 'cost.json')['profile']
+    assert historical['native_profile'] == historical_profile
+    assert current['native_profile'] == profile()
+    assert current['native_profile'] != historical_profile
+    assert {**current, 'native_profile': historical_profile} == historical
 
 
 def test_native_compilation_preflight_and_v1_obstruction_are_both_retained(bundles):
@@ -96,7 +123,9 @@ def test_actual_third_output_is_admitted_executed_and_natively_replayed(bundles)
     assert generated['status'] == 'Returned'
     assert select(decode_target(generated['state']['phase']['value']), V2) == cogen
     assert len(cogen['code']) == 3959 and len(cogen['registers']) == 57
-    assert receipt(mix, wire(select(mix, TARGET)), cogen) == read(b, 'third-generation.receipt.json')
+    assert_historical_receipt(
+        b, 'third-generation.receipt.json', receipt(mix, wire(select(mix, TARGET)), cogen)
+    )
     admitted = read(b, 'third-admission.run.adva')
     assert admitted['program'] == cogen and admitted['status'] == 'FuelExhausted'
     replay = read(b, 'third-reception.run.adva')
@@ -108,7 +137,11 @@ def test_actual_third_output_is_admitted_executed_and_natively_replayed(bundles)
         compiler = read(b, name + '-generated-compiler.target.adva')
         assert run['program'] == cogen and run['status'] == 'Returned'
         assert select(decode_target(run['state']['phase']['value']), V2) == compiler == direct
-        assert receipt(mix, wire(interpreter), compiler) == read(b, name + '-generated-compiler.receipt.json')
+        assert_historical_receipt(
+            b,
+            name + '-generated-compiler.receipt.json',
+            receipt(mix, wire(interpreter), compiler),
+        )
         replay = read(b, name + '-compiler-reception.run.adva')
         assert replay['verified_steps'] == run['state']['spent']
         assert replay['state'] == run['state']
@@ -117,7 +150,11 @@ def test_actual_third_output_is_admitted_executed_and_natively_replayed(bundles)
             compiled = read(b, f'{name}-{i}-compiled-residual.run.adva')
             assert compiled['program'] == compiler
             assert select(decode_target(compiled['state']['phase']['value']), V2) == residual
-            assert receipt(select(interpreter, V2), static, residual) == read(b, f'{name}-{i}-compiled-residual.receipt.json')
+            assert_historical_receipt(
+                b,
+                f'{name}-{i}-compiled-residual.receipt.json',
+                receipt(select(interpreter, V2), static, residual),
+            )
             for dynamic in (7, 2**63 - 1):
                 assert terminal(b, f'{name}-{i}-direct-{dynamic}') == terminal(b, f'{name}-{i}-residual-{dynamic}')
 
@@ -169,9 +206,10 @@ def test_contract_lineage_profiles_and_finite_costs(bundles):
                 assert sha(raw) == call['sha256']
                 assert read(b, call['name'] + '.run.adva')['profile'] == cost['profile']
         if name == 'v2-attempt-01':
-            assert cost['profile'] == profile()
+            assert cost['profile'] != profile()
             assert read(b, 'contract-v1.json') == successor
             summary = read(b, 'summary.json')
             assert summary['first_second_code_equalities'] == 5
             assert summary['second_third_code_equalities'] == 2
             assert len(summary['terminal_pairs']) == 10
+

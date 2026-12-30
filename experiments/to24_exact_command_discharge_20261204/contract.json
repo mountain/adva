@@ -1,0 +1,62 @@
+{
+  "schema": "adva.research.exact-command-discharge.contract.v0",
+  "frozen_at": "2026-12-04",
+  "question": "Can one path-scoped, one-shot CI job execute the exact retained Cargo command against the immutable candidate commit and return enough evidence to discharge only that command-level execution obligation?",
+  "current_level": "tool execution and falsifiable trust continuation",
+  "objects": [
+    "the command-bound challenge retained on 2026-12-03",
+    "the immutable candidate commit 07a380877336a743747686381342e634caa5e4cd",
+    "one dedicated GitHub Actions job",
+    "one retained execution artifact",
+    "one verifier with field mutations and a fresh fixture reuse"
+  ],
+  "types": [
+    "exact command challenge",
+    "runner evidence bundle",
+    "command discharge receipt",
+    "typed refusal",
+    "residual"
+  ],
+  "quantifiers": "One actual exact-command execution, all declared attestation controls, and one fresh synthetic challenge reuse; no claim outside exact-command execution.",
+  "arithmetic_domain": "Nonnegative counts, nanoseconds, KiB, semantic version tuples, exact strings, booleans and SHA-256 syntax; no additive-zero or multiplicative-unit identification.",
+  "candidate_grammar": "challenge plus runner evidence maps to ExactCommandDischarged/Passed, UnknownExecution, or one exact refusal; the output cannot issue authority, receipts in another protocol, registration, equality or a filler.",
+  "evaluation": [
+    "verify source, manifest, commit and prior challenge coordinates",
+    "execute the literal Cargo command once under a 30 second timeout",
+    "retain versions, checkout state, exit, test count, output hashes, wall time and ru_maxrss",
+    "validate the actual attestation, field mutations and one fresh fixture reuse",
+    "refuse any scope promotion beyond exact-command execution"
+  ],
+  "budget": {
+    "routes": 3,
+    "max_candidates_or_nodes": 100000,
+    "max_seconds_exact_command": 30,
+    "max_minutes_ci_job": 5,
+    "max_ru_maxrss_kib": 524288,
+    "max_attestation_cases": 16,
+    "implementation_correction_replays": 1,
+    "max_retained_artifact_bytes": 1048576
+  },
+  "routes": [
+    "source and workflow preflight",
+    "one remote exact-command execution",
+    "attestation verification, mutations and fresh reuse"
+  ],
+  "protected_obligations": [
+    "candidate commit, source and manifest bytes remain immutable",
+    "the exact command remains literal and bounded",
+    "stdout and stderr remain separate",
+    "the receipt scope remains ExactCommandExecutionOnly",
+    "ordinary CI success cannot substitute for the dedicated job",
+    "no parser success grants issuer, receipt or registration authority"
+  ],
+  "non_goals": [
+    "integration into adva-witness",
+    "target-authority issuance",
+    "receipt issuance in the target protocol",
+    "target registration",
+    "M6 filler",
+    "Research 0090 coverage or Research 0092 vocabulary promotion",
+    "arithmetic-universality or hypothesized-arithmetic-truth evidence"
+  ]
+}

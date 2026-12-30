@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-28",
+  "question": "Does local coverage plus equal local positive counts determine a single joint object, or must overlapping signed observations agree?",
+  "objects_and_types": "Two ordered prefix windows in the full fixed-depth binary leaf universe. Coordinates within each window carry absent (no observation), positive, or negative. Positives and negatives are stipulated exact local facts, not timeout judgments.",
+  "arithmetic_domain": "Finite Boolean assignments and natural cardinalities. No additive-zero or multiplicative-unit normalization, inverse, or noncommutative arithmetic interpretation.",
+  "grammar": "For each window independently assign each coordinate one of ?, +, -. Joint completion is a Boolean assignment satisfying both tables.",
+  "primary": {"depth": 2, "left": ["00", "01", "10"], "right": ["01", "10", "11"]},
+  "fresh": {"depth": 3, "left": ["000", "001", "010", "011", "100"], "right": ["011", "100", "101", "110", "111"], "cases": [["++---", "--+++"], ["++---", "+-++-"], ["++---", "--++?"]]},
+  "quantifier": "All 3^6 primary pairs; every global Boolean completion for each. On the fresh window pair run only the three declared pairs and every global completion for each.",
+  "evaluation": "Check overlap and coverage without enumerating completions. Compare status and exact count to an independent completion oracle. Keep a fully covered pair with equal local positive counts but conflicting overlap, a fully covered compatible witness, and a compatible gap control. Compare a coverage-only close on identical inputs.",
+  "budget": {"routes": 1, "inputs": 732, "candidate_limit": 14000, "wall_seconds": 30, "corrections": 1}
+}

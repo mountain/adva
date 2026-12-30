@@ -1,0 +1,46 @@
+{
+  "schema": "adva.research.external-consumer-bridge.outcome.v0",
+  "status": "PassedBoundedExternalConsumerBridge",
+  "decision": "ExternalBridgeObserved/NativeRegistrationForbidden",
+  "scope": "one isolated dual-dependency Rust crate at one pinned commit",
+  "observations": [
+    "the external crate compiled against the tested issuer-deferred candidate and adva-witness",
+    "the real candidate parser returned ParsedGenesis/IndependentIssuerRequired",
+    "the receipt retained adva.witness.research version 0 and ExternalBridgeOnly",
+    "a fresh payload reused the same boundary",
+    "a native-registration request was refused before candidate parsing",
+    "malformed digest and schema retained the candidate parser's distinct refusals"
+  ],
+  "proposed_word": {
+    "name": "external-consumer bridge receipt",
+    "status": "Proposed",
+    "role": "witness actual cross-crate callability while denying native registration authority",
+    "input_boundary": "payload bytes, externally bound payload digest, explicit native-registration flag, candidate parser dependency, adva-witness dependency",
+    "output_boundary": "an ExternalBridgeOnly receipt, a candidate parse refusal, or NativeRegistrationForbidden",
+    "applicability": "isolated external consumers whose dependencies compile at the pinned source commit",
+    "witness": "workflow run 47661104839, job 146118612648, artifact 15992373673, eight passing tests",
+    "refusal_conditions": ["native registration requested", "candidate schema invalid", "candidate digest invalid"],
+    "expansion": "run the exact bounded Cargo command and inspect the receipt fields and refusal variants",
+    "residual": ["no root workspace membership", "no native module export/import/call edge", "no target-authority issuer", "no registry insertion", "no Research 0090 coverage", "no Research 0092 promotion", "no arithmetic-universality evidence", "no hypothesized-arithmetic-truth evidence", "no M6 filler"]
+  },
+  "reuse": {"instance": "fresh parent, ordinal and owner", "result": "Passed/ExternalBridgeOnly"},
+  "finite_comparison": {
+    "bare_candidate_status_bytes": 62,
+    "typed_receipt_bytes": 250,
+    "formation_delta_bytes": 188,
+    "interpretation": "the typed form makes witness surface, scope and registration denial explicit; no global expressivity or solving-cost theorem is claimed",
+    "separate_formation_time_ns": null,
+    "separate_verification_time_ns": null,
+    "missing_measurement_reason": "the Rust test binary did not instrument receipt-only formation or validation separately from the exact Cargo command"
+  },
+  "cost": {
+    "routes_used": 3,
+    "tests": 8,
+    "search_candidates": 0,
+    "exact_command_wall_ns": 23156388402,
+    "peak_rss_kib": 1064420,
+    "artifact_bytes": 2373,
+    "implementation_correction_replays": 0
+  },
+  "claim_boundary": "finite executable tool evidence only; technically callable is not native capability"
+}

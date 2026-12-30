@@ -1,0 +1,55 @@
+{
+  "schema": "adva.research.excluded-dependency-bridge-test.contract.v0",
+  "frozen_at": "2026-12-09",
+  "question": "Does the metadata-valid exclude repair preserve the bridge's eight existing consumer tests while the direct candidate dependency remains outside root workspace membership?",
+  "source": {
+    "main": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+    "branch_predecessor": "2615c5b27fc8f6f1a7464f4b8962b81d6b5f48df",
+    "predecessor_outcome": "BothRepairsMetadataValid/DifferentDependencyMembership"
+  },
+  "objects": {
+    "bridge": "experiments/to24_external_consumer_bridge_20261206",
+    "dependency": "experiments/to24_issuer_deferred_inert_intake_20261202",
+    "repair": "bridge root member; dependency explicitly excluded; both nested workspace markers removed only in a temporary worktree"
+  },
+  "quantifiers": {
+    "repair_variants": 1,
+    "metadata_runs": 1,
+    "test_runs": 1,
+    "expected_existing_tests": 8
+  },
+  "arithmetic_domain": "finite integer counts, nanosecond durations, byte lengths and SHA-256 digests; no additive-zero or multiplicative-unit reduction",
+  "candidate_grammar": [
+    "insert bridge into root members",
+    "insert dependency into root exclude",
+    "remove terminal nested workspace marker from bridge",
+    "remove terminal nested workspace marker from dependency"
+  ],
+  "acceptance": [
+    "metadata exit is zero and parses against the temporary root",
+    "bridge is a root workspace member",
+    "dependency is not a root workspace member",
+    "exact manifest test command exits zero",
+    "eight existing tests pass and none fail"
+  ],
+  "budget": {
+    "routes": 3,
+    "repair_variants": 1,
+    "candidate_nodes": 1,
+    "metadata_timeout_seconds": 30,
+    "test_timeout_seconds": 30,
+    "workflow_timeout_minutes": 5,
+    "maximum_correction_replays": 1,
+    "artifact_bytes": 1048576
+  },
+  "non_goals": [
+    "retained Cargo manifest changes",
+    "adva-witness module export or native call",
+    "registry insertion or issuer authority",
+    "Research 0090 coverage",
+    "Research 0092 vocabulary promotion",
+    "arithmetic universality",
+    "hypothesized arithmetic truth",
+    "M6 filler"
+  ]
+}

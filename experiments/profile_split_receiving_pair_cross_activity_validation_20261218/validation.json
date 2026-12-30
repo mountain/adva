@@ -1,0 +1,75 @@
+{
+  "schema": "adva.research.profile-split-cross-activity-validation.v0",
+  "date": "2026-12-18",
+  "status": "FiniteCrossActivityReuseVerified",
+  "validated_commit": "c9b515fc5507500b7763cf2dbe6812bb1f8e59bf",
+  "evidence": {
+    "workflow_run": "https://github.com/mountain/adva/actions/runs/50315792037",
+    "workflow_job_id": 155205429403,
+    "workflow_conclusion": "success",
+    "artifact": "https://github.com/mountain/adva/actions/runs/50315792037/artifacts/17235209229",
+    "artifact_sha256": "53b760636d6cafa5200460e2f4d78515d15ea807fdc64f3933353e5dec6bb78c",
+    "artifact_bytes": 9870,
+    "artifact_expires_at": "2027-03-18T14:29:30Z",
+    "stdout": {
+      "status": "PassedCrossActivityReuse",
+      "name": "bounded-mix-v1-prefix",
+      "native_calls": 1,
+      "search_candidates": 0
+    }
+  },
+  "result": {
+    "pair_status": "HistoricalWitnessRetained/LiveContextRefused/CrossActivityReuse",
+    "historical_activity": "bounded_mix/v1-attempt-01",
+    "historical_profile": "e9a700a7ca68f73587b18be1230f908e358a7d30f0a3f7d62397493b378b5797",
+    "live_profile": "8194771db806b30264a6eb91fd89f4e6ecf33f7e47684405d1444228461d7b7a",
+    "historical_spent": 17,
+    "live_exit_code": 2,
+    "live_reason": "checkpoint context mismatch",
+    "live_output_created": false,
+    "checkpoint_sha256": "f25113bc3ab92e8ac66c1ba8d63f6a91da3f8a3352192ad678c0b66eac4b65fd",
+    "historical_archive_sha256": "7b5d3fc48e4f24acf6bef342580eb799f00560706c57740fb3b7ef4e6b9a8111",
+    "historical_retention_sha256": "48bf6cd52878dcf781daa9a225a4096c1c4bf489e2c98cb0bdaeead198b53ab9",
+    "historical_source_manifest_sha256": "b9ddcebc412d2705f46d92f1f4c229ce61564a17693e1feab1b22d1f66ce46b1",
+    "historical_binary_sha256": "dc46563867f97219595cf0b12009a14e2e7ce4a83419be9b81d52d3d7e337ef6",
+    "live_binary_sha256": "49be10892a2853d954b9fdcf00f4cf3d530ea9fef34dbb830fe5dbdcee5683bc"
+  },
+  "cost": {
+    "construction_and_validation_seconds_before_native": 0.22638920999997936,
+    "construction_vs_validation_split": "not separately measured",
+    "native_refusal_seconds": 0.001672455000004902,
+    "serialization_seconds": 0.00021786799999290452,
+    "pair_formation_and_other_post_native_io_seconds_derived": 0.006375738000031106,
+    "total_seconds_before_result_serialization": 0.23465527100000827,
+    "pair_bytes": 1814,
+    "native_calls": 1,
+    "search_candidates": 0,
+    "implementation_correction_replays": 0,
+    "peak_rss_kib_process_linux": 23852,
+    "peak_rss_kib_children_linux": 23128,
+    "peak_rss_note": "RUSAGE_SELF and RUSAGE_CHILDREN maxima are separate Linux KiB measurements and must not be added as one simultaneous peak.",
+    "workflow_infrastructure_wall_seconds": "not separately measured"
+  },
+  "vocabulary": {
+    "term": "profile-split receiving pair",
+    "status_before": "Proposed; finite-verified on two checkpoints from one bounded-self-compiler activity",
+    "status_after": "Proposed; finite-verified once across activities on one bounded-mix checkpoint",
+    "new_word_formed": false,
+    "formal_expressive_power_claimed": false,
+    "solver_cost_reduction_claimed": false,
+    "added_value": "The same typed join retained an independent historical witness and live refusal with archive/source/binary provenance and unchanged refusal conditions.",
+    "refusal_conditions_changed": false,
+    "expansion": "Replay the validated commit's run.py command in its README and inspect the uploaded result.json and pair record.",
+    "residual": "No historical-profile native receiver, cross-profile equivalence proof, or general theorem is constructed."
+  },
+  "claim_boundary": {
+    "mathematical_theorem": false,
+    "arithmetic_universality_supported": false,
+    "hypothesized_arithmetic_truth_supported": false,
+    "research_0090_global_coverage_discharged": false,
+    "research_0092_promoted": false,
+    "m6_filler_constructed": false,
+    "social_or_issuer_trust_granted": false,
+    "addition_or_multiplication_types_changed": false
+  }
+}

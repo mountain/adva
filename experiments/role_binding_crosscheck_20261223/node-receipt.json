@@ -1,0 +1,112 @@
+{
+  "binding_sha256": "46aaf2d1270b780b9f4e2d810fddfd30343bdb8d99cc43718dc0fb5b1cdd3c2c",
+  "boundary": {
+    "imports_python_evaluator": false,
+    "mathematical_theorem": false,
+    "native_authority": false
+  },
+  "cases": [
+    {
+      "name": "exact",
+      "result": {
+        "binding_sha256": "46aaf2d1270b780b9f4e2d810fddfd30343bdb8d99cc43718dc0fb5b1cdd3c2c",
+        "joined_context": {
+          "byte_budget": 65536,
+          "fixture_bytes": 4464,
+          "fixture_git_blob_sha1": "c36ccf64108cce740f36a2c2d56765dacbe9318f",
+          "fixture_path": "experiments/native_input_binding_serialized_leaf_request/canonical-request-20261031.json",
+          "fixture_sha256": "d4d619a621ac7fd2943daa9c6eb0757acc79023314ecf9ed7dcf2f9cb0c84d4d",
+          "repository": "mountain/adva"
+        },
+        "side_judgments": [
+          {
+            "name": "retrieval_result",
+            "role": "reference-retrieval",
+            "value": "Retrieved/ByteExact"
+          },
+          {
+            "name": "workflow_conclusion",
+            "role": "pinned-native-workflow",
+            "value": "success"
+          },
+          {
+            "name": "case",
+            "role": "pinned-native-workflow",
+            "value": "matching"
+          },
+          {
+            "name": "consumer_outcome",
+            "role": "pinned-native-workflow",
+            "value": "AcceptedCurrentFixture"
+          },
+          {
+            "name": "native_outcome",
+            "role": "pinned-native-workflow",
+            "value": "SuccessorVerified"
+          }
+        ],
+        "single_object_identity": false,
+        "status": "CompositeSourceBound/NoSingleObjectIdentity"
+      }
+    },
+    {
+      "name": "fresh-context-drift",
+      "result": {
+        "coordinate": "fixture_sha256",
+        "status": "Refused/CompositeJoinContextDrift"
+      }
+    },
+    {
+      "name": "role-reversal",
+      "result": {
+        "status": "Refused/RoleOrderMismatch"
+      }
+    },
+    {
+      "name": "source-byte-drift",
+      "result": {
+        "role": "pinned-native-workflow",
+        "status": "Refused/SourceDigestMismatch"
+      }
+    },
+    {
+      "name": "extraction-path-drift",
+      "result": {
+        "coordinate": "fixture_sha256",
+        "side": "right",
+        "status": "Refused/ExtractionPathMissing"
+      }
+    },
+    {
+      "name": "premature-single-object-identity",
+      "result": {
+        "status": "Refused/PrematureSingleObjectIdentity"
+      }
+    },
+    {
+      "name": "fresh-byte-budget-context-drift",
+      "result": {
+        "coordinate": "byte_budget",
+        "status": "Refused/CompositeJoinContextDrift"
+      }
+    }
+  ],
+  "cost": {
+    "archived_six_evaluation_ns": 1902054,
+    "fresh_reuse_ns": 332186,
+    "input_read_parse_ns": 390984,
+    "peak_rss_kib_process_linux": 39108,
+    "primary_evaluation_ns": 1621255,
+    "search_candidates_or_nodes": 0,
+    "semantic_cases": 7,
+    "serialization_ns": 20520,
+    "total_ns_before_stdout_serialization": 4457575
+  },
+  "input_sha256": {
+    "binding": "5e026a91c96360ac751b21b48f21f55a3384b8e48155b290f62f4a6daeea74db",
+    "native": "03ea0fee7464b4917aa4f66e15599d6d2574548c6fa07e0f9c30f817db48e72f",
+    "reference": "13f7b34acd9d9f231f992dd41508a91175a9d8e4f481fc325ecfb27e50614c79"
+  },
+  "schema": "adva.research.role-binding-node-replay.v0",
+  "status": "IndependentNodeReplayPassed"
+}

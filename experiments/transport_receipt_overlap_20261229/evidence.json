@@ -1,0 +1,103 @@
+{
+  "archive_sha256": "fbfebf7e37e6d6fc689ef601757d2455005afb8a7776a1fff794a309d444d5fc",
+  "challenge_proves_falsity": "unchecked",
+  "contract_sha256": "e0167498dcda85deb39109ddb575cb59af64cf1743a14335968e2a5ca9a5cf63",
+  "control": {
+    "only_change": "stage_two.source_occurrence",
+    "result": "CoordinateMismatch",
+    "submitted": [
+      "experiment:0118:scope-b",
+      "experiment:0118:occurrence-a",
+      "blake3:096b3810cef1e4a9de88126d180542035632381d45582f7da8daab4c1c8d467f"
+    ]
+  },
+  "fresh": {
+    "bare_receipt_contains_polynomial": false,
+    "case": "C",
+    "monomial": [
+      "a",
+      "b",
+      "x"
+    ],
+    "scope_state_in_archive": "reopened",
+    "sides": [
+      {
+        "certificate_path": "output.result.staged",
+        "coefficient_before_after_normal_form": [
+          1,
+          1,
+          1
+        ],
+        "coordinate": [
+          "experiment:0118:scope-c",
+          "experiment:0118:occurrence-c",
+          "blake3:aede178dae5ea22234910192fb1ea23bce4839c59904bfc98ada1ff17aab44ba"
+        ],
+        "map_coordinate": "experiment:0118:map-b-c",
+        "receipt_path": "output.history.stage_two",
+        "receipt_side": "target"
+      },
+      {
+        "certificate_path": "output.result.direct",
+        "coefficient_before_after_normal_form": [
+          1,
+          1,
+          1
+        ],
+        "coordinate": [
+          "experiment:0118:scope-c",
+          "experiment:0118:occurrence-c",
+          "blake3:aede178dae5ea22234910192fb1ea23bce4839c59904bfc98ada1ff17aab44ba"
+        ],
+        "map_coordinate": "experiment:0118:map-a-c",
+        "receipt_path": "output.history.direct",
+        "receipt_side": "target"
+      }
+    ]
+  },
+  "native_replayed": false,
+  "primary": {
+    "bare_receipt_contains_polynomial": false,
+    "case": "B",
+    "monomial": [
+      "a",
+      "x"
+    ],
+    "scope_state_in_archive": "reopened",
+    "sides": [
+      {
+        "certificate_path": "output.result.stage_one",
+        "coefficient_before_after_normal_form": [
+          1,
+          1,
+          1
+        ],
+        "coordinate": [
+          "experiment:0118:scope-b",
+          "experiment:0118:occurrence-b",
+          "blake3:096b3810cef1e4a9de88126d180542035632381d45582f7da8daab4c1c8d467f"
+        ],
+        "map_coordinate": "experiment:0118:map-a-b",
+        "receipt_path": "output.history.stage_one",
+        "receipt_side": "target"
+      },
+      {
+        "certificate_path": "output.result.stage_one",
+        "coefficient_before_after_normal_form": [
+          1,
+          1,
+          1
+        ],
+        "coordinate": [
+          "experiment:0118:scope-b",
+          "experiment:0118:occurrence-b",
+          "blake3:096b3810cef1e4a9de88126d180542035632381d45582f7da8daab4c1c8d467f"
+        ],
+        "map_coordinate": "experiment:0118:map-b-c",
+        "receipt_path": "output.history.stage_two",
+        "receipt_side": "source"
+      }
+    ]
+  },
+  "status": "CoefficientRecoverableFromPinnedArchiveNotBareReceipt"
+}

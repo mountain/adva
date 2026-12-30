@@ -1,0 +1,94 @@
+{
+  "schema": "adva.research.native-genesis-intake-frontier.input.v0",
+  "repository": "mountain/adva",
+  "main_commit": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+  "draft_pr": 235,
+  "predecessor": {
+    "head_commit": "6e23e19c183dc866632986845f274d7e52f3fe01",
+    "input_sha256": "e0c64f69491294266db4ab303158e3dd9320334c8512e381001ceb067ba18099",
+    "run_sha256": "af706920e3fe221bd6a1adfef32da717bf4cabd6006314e1be9c87163b412435",
+    "outcome_sha256": "0403153d6b515a9653ec82abacee566a48ebccfdebd35667707f29bbafdad844",
+    "parent_target_digest": "114c136690b27063a8e7b3da111e699b8fe437cac488122079110d9bd54a275c",
+    "successor_target_digest": "0dfab6394036aedce6f9c36712aa0f0df459ee5d1222d552f2a55a1957038815",
+    "genesis_receipt_digest": "b2cd1470b86b26e708c95e36777829579ad154adcdec61e1a057fa6c5286178f",
+    "word": "genesis-stamped target successor"
+  },
+  "source_pins": {
+    "AGENTS.md": "f7aecb031b7c581738bf992b4cfa9a9e69b0d19d",
+    "docs/RESEARCH_ENGINEERING_AGENDA.md": "b2fc820b82a7e29e2fc7ab1e3efae9798120826e",
+    "docs/claims.toml": "d60c1a775a696b70f509a0018cf76085aa3e5b64",
+    "docs/research/0090-prefix-frontier-closure-calibration-plan.md": "f646cdcf10bf7d0449d91c11a65eeba43bc751e2",
+    "docs/research/0092-generative-distributivity-venture-calibration-plan.md": "8329d057752e49c8794d54659f048848a64e8241",
+    "docs/research/0123-arithmetic-universality-and-hypothesized-truth.md": "895458ede946b9158ee90c1795c8cb8fe9d0394c",
+    "experiments/to24_genesis_stamped_target_successor_20261129/README.md": "8a76a85ff12ed39075c8be443b33d124d5e918ec",
+    "experiments/to24_genesis_stamped_target_successor_20261129/outcome.json": "2e2fae5cf2a5c218a135a488dbaf732eeadd04b3"
+  },
+  "required_capabilities": [
+    "native_rust_boundary",
+    "parent_digest_binding",
+    "successor_ordinal_binding",
+    "deterministic_successor_digest",
+    "complete_genesis_payload_intake",
+    "authority_origin_validation",
+    "independent_target_authority_issuer",
+    "genesis_receipt_binding_parent_successor_payload_origin",
+    "immutable_parent_retention",
+    "target_version_registration"
+  ],
+  "candidates": [
+    {
+      "id": "inquiry-frontier-transition-v0",
+      "path": "crates/adva-witness/src/inquiry.rs",
+      "blob": "df6fd8a1191f49417b79ea9e564ad77ceae2a278",
+      "supported": ["native_rust_boundary", "parent_digest_binding", "successor_ordinal_binding", "deterministic_successor_digest", "immutable_parent_retention"],
+      "evidence": ["FrontierLineageV0.parent_frontier_digest", "FrontierLineageV0.sequence", "HypothesisTransitionV0", "next_frontier.digest()"],
+      "scope": "domain-specific inquiry frontier and hypothesis vocabulary transition"
+    },
+    {
+      "id": "problem-value-transition-v0",
+      "path": "crates/adva-witness/src/problem_value.rs",
+      "blob": "9c02060e479b04fbb5ef90bf287880556be9e93c",
+      "supported": ["native_rust_boundary", "parent_digest_binding", "successor_ordinal_binding", "deterministic_successor_digest", "immutable_parent_retention"],
+      "evidence": ["ProblemValueFrontierV0.parent_frontier_digest", "ProblemValueFrontierV0.sequence", "ValueSeekingTransitionV0", "next_frontier.digest()"],
+      "scope": "domain-specific finite problem/value frontier and admitted-candidate transition"
+    },
+    {
+      "id": "hypothesis-formation-transition-v0",
+      "path": "crates/adva-witness/src/hypothesis_formation.rs",
+      "blob": "310034d9ff3cff4604a4f254044e416ea0024328",
+      "supported": ["native_rust_boundary", "parent_digest_binding", "successor_ordinal_binding", "deterministic_successor_digest", "immutable_parent_retention"],
+      "evidence": ["HypothesisFormationFrontierV0.parent_digest", "HypothesisFormationFrontierV0.sequence", "HypothesisFormationTransitionV0", "next_frontier.digest()"],
+      "scope": "domain-specific six-crossing hypothesis-formation frontier"
+    },
+    {
+      "id": "closure-transport-transition-v0",
+      "path": "crates/adva-witness/src/closure_transport.rs",
+      "blob": "8b411ca1ec98a5c10b2c230df8549954544eaef6",
+      "supported": ["native_rust_boundary", "deterministic_successor_digest", "immutable_parent_retention"],
+      "evidence": ["TransportReceiptV0.source_certificate_digest", "TransportReceiptV0.result_certificate_digest", "TransportReceiptV0.result_content_digest"],
+      "scope": "polynomial-closure certificate transport; its receipt does not bind target-authority origin"
+    },
+    {
+      "id": "data-machine-v2-profile",
+      "path": "crates/adva-witness/src/data_machine_v2.rs",
+      "blob": "a3897989a270694be3f45c207b1efc9b4b0ea5cf",
+      "supported": ["native_rust_boundary", "deterministic_successor_digest", "immutable_parent_retention"],
+      "evidence": ["data_machine_profile_v2", "adva.data-machine.transition.v2", "state_digest"],
+      "scope": "separately versioned bounded data-machine capacity profile; no parent target or origin input"
+    },
+    {
+      "id": "adva-document-persistence-v0",
+      "path": "crates/adva-witness/src/persistence.rs",
+      "blob": "2c11dc8b8ff8ff017412eef8769040565097640a",
+      "supported": ["native_rust_boundary", "deterministic_successor_digest", "immutable_parent_retention"],
+      "evidence": ["AdvaDocumentV0.version", "validated_digest", "SaveReceiptV0.document_digest", "atomic save"],
+      "scope": "versioned neutral research-document persistence, not target-version creation"
+    }
+  ],
+  "search_routes": [
+    "native successor, parent, target-digest and transition symbols",
+    "target-version, receipt, authority, admission and registry symbols",
+    "Rust source directory inventory followed by exact candidate-source inspection"
+  ],
+  "noncomposition_rule": "DomainSpecificNativePrecedentsDoNotComposeIntoTargetAuthority"
+}

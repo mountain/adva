@@ -1,0 +1,161 @@
+{
+  "binding_sha256": "46aaf2d1270b780b9f4e2d810fddfd30343bdb8d99cc43718dc0fb5b1cdd3c2c",
+  "claim_boundary": {
+    "additive_zero_multiplicative_unit_conflated": false,
+    "arithmetic_universality_supported": false,
+    "current_acceptance": false,
+    "hypothesized_arithmetic_truth_supported": false,
+    "independent_second_pair_source": false,
+    "m6_filler_constructed": false,
+    "mathematical_theorem": false,
+    "native_admission": false,
+    "research_0090_coverage_discharged": false,
+    "research_0092_promoted": false,
+    "single_historical_object_recovered": false,
+    "source_status": "UnmergedPR234FiniteEvidence"
+  },
+  "comparison": {
+    "added_bytes": 2545,
+    "finite_distinction": "The orderless digest projection cannot distinguish a role reversal; the role-bound binding refuses it in this frozen suite.",
+    "formal_expressive_power_claimed": false,
+    "orderless_projection_bytes": 154,
+    "orderless_projection_equal_after_role_reversal": true,
+    "solver_cost_reduction_claimed": false,
+    "typed_binding_bytes": 2699,
+    "typed_result_after_role_reversal": "Refused/RoleOrderMismatch"
+  },
+  "cost": {
+    "binding_bytes": 3736,
+    "binding_formation_ns": 495153,
+    "fixed_cases": 6,
+    "fresh_reuse_ns": 219659,
+    "implementation_correction_replays": 0,
+    "input_validation_ns": 486566,
+    "outcome_bytes": 7106,
+    "peak_rss_kib_process_linux": 11008,
+    "primary_evaluation_ns": 370669,
+    "routes": 1,
+    "rust_calls": 0,
+    "search_candidates_or_nodes": 0,
+    "serialization_ns": 24075,
+    "six_case_validation_ns": 351334,
+    "total_ns_before_final_encoding": 3461996,
+    "unmeasured": [
+      "repository discovery",
+      "network retrieval",
+      "authoring",
+      "persistence",
+      "physical energy",
+      "human utility"
+    ]
+  },
+  "fresh_reuse": {
+    "changed_coordinate": "fixture_sha256",
+    "independent_second_source_claimed": false,
+    "kind": "fresh proposed join context over the same pinned composite source",
+    "result": {
+      "coordinate": "fixture_sha256",
+      "status": "Refused/CompositeJoinContextDrift"
+    }
+  },
+  "instances": [
+    {
+      "name": "exact",
+      "result": {
+        "binding_sha256": "46aaf2d1270b780b9f4e2d810fddfd30343bdb8d99cc43718dc0fb5b1cdd3c2c",
+        "joined_context": {
+          "byte_budget": 65536,
+          "fixture_bytes": 4464,
+          "fixture_git_blob_sha1": "c36ccf64108cce740f36a2c2d56765dacbe9318f",
+          "fixture_path": "experiments/native_input_binding_serialized_leaf_request/canonical-request-20261031.json",
+          "fixture_sha256": "d4d619a621ac7fd2943daa9c6eb0757acc79023314ecf9ed7dcf2f9cb0c84d4d",
+          "repository": "mountain/adva"
+        },
+        "side_judgments": [
+          {
+            "name": "retrieval_result",
+            "role": "reference-retrieval",
+            "value": "Retrieved/ByteExact"
+          },
+          {
+            "name": "workflow_conclusion",
+            "role": "pinned-native-workflow",
+            "value": "success"
+          },
+          {
+            "name": "case",
+            "role": "pinned-native-workflow",
+            "value": "matching"
+          },
+          {
+            "name": "consumer_outcome",
+            "role": "pinned-native-workflow",
+            "value": "AcceptedCurrentFixture"
+          },
+          {
+            "name": "native_outcome",
+            "role": "pinned-native-workflow",
+            "value": "SuccessorVerified"
+          }
+        ],
+        "single_object_identity": false,
+        "status": "CompositeSourceBound/NoSingleObjectIdentity"
+      }
+    },
+    {
+      "name": "fresh-context-drift",
+      "result": {
+        "coordinate": "fixture_sha256",
+        "status": "Refused/CompositeJoinContextDrift"
+      }
+    },
+    {
+      "name": "role-reversal",
+      "result": {
+        "status": "Refused/RoleOrderMismatch"
+      }
+    },
+    {
+      "name": "source-byte-drift",
+      "result": {
+        "role": "pinned-native-workflow",
+        "status": "Refused/SourceDigestMismatch"
+      }
+    },
+    {
+      "name": "extraction-path-drift",
+      "result": {
+        "coordinate": "fixture_sha256",
+        "side": "right",
+        "status": "Refused/ExtractionPathMissing"
+      }
+    },
+    {
+      "name": "premature-single-object-identity",
+      "result": {
+        "status": "Refused/PrematureSingleObjectIdentity"
+      }
+    }
+  ],
+  "schema": "adva.research.role-bound-composite-source-binding.result.v0",
+  "source_raw_sha256": {
+    "pinned-native-workflow": "03ea0fee7464b4917aa4f66e15599d6d2574548c6fa07e0f9c30f817db48e72f",
+    "reference-retrieval": "13f7b34acd9d9f231f992dd41508a91175a9d8e4f481fc325ecfb27e50614c79"
+  },
+  "status": "PassedBoundedRoleBoundCompositeSourceBinding",
+  "vocabulary": {
+    "applicability": "Every source byte string matches its pin and schema; roles and order match the declared grammar; all extraction paths resolve with declared types; joined values agree; side judgments exist; single_object_identity is false.",
+    "counterexample": "Reversing source roles leaves the sorted digest projection unchanged but is Refused/RoleOrderMismatch.",
+    "expansion": "Verify raw source pins and schemas; verify the binding digest; resolve each typed left/right path and compare values; retain each side judgment without equating it; compare an optional proposed context; emit no current-acceptance or identity promotion.",
+    "fresh_reuse": "A fresh proposed context changes only fixture_sha256 and is refused as CompositeJoinContextDrift without changing either source.",
+    "input": "An ordered source-role list; exact repository/commit/path/blob/raw-digest/schema pins; typed two-sided extraction paths; retained side-judgment paths; and an optional proposed join context.",
+    "output": "CompositeSourceBound/NoSingleObjectIdentity with joined context and side judgments, or one coordinate-specific Refused result.",
+    "refusal": "Role/order drift, raw-source digest or schema drift, missing or ill-typed extraction, unequal join coordinate, missing side judgment, binding-digest drift, context drift, or single_object_identity=true.",
+    "replay": "timeout 30s python3 experiments/role_bound_composite_source_binding_20261222/run.py",
+    "residual": "The binding is an external companion to two unmerged PR 234 files. It is not an independent second pair source, a native admission, an authenticated producer identity, current acceptance, a temporal freshness theorem, Research 0090 coverage, Research 0092 promotion, arithmetic-universality evidence, hypothesized-arithmetic-truth evidence, or an M6 filler.",
+    "role": "Bind several independently serialized evidence sources into one replayable relation while preserving source roles, raw identities, extraction paths, side judgments, and the fact that no single historical object is being recovered.",
+    "status": "Proposed",
+    "term": "role-bound composite-source binding",
+    "witness": "The exact PR 234 reference-receipt and native-evidence files bound at six shared coordinates while five judgments remain side-specific."
+  }
+}

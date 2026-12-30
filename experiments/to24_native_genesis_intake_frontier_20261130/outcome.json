@@ -1,0 +1,365 @@
+{
+  "cases": [
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "ReceiverGap/NoDeclaredSurfaceComplete",
+      "matched": true,
+      "name": "six-surface-audit",
+      "result": "ReceiverGap/NoDeclaredSurfaceComplete"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "ReceiverGap/DeclaredUnionStillIncomplete",
+      "matched": true,
+      "name": "diagnostic-union-audit",
+      "result": "ReceiverGap/DeclaredUnionStillIncomplete"
+    },
+    {
+      "base_projection_equal_to_primary": false,
+      "expected": "ReceiverShapeComplete/FixtureOnly",
+      "matched": true,
+      "name": "fixture-complete-receiver-reuse",
+      "result": "ReceiverShapeComplete/FixtureOnly"
+    },
+    {
+      "base_projection_equal_to_primary": false,
+      "expected": "ReceiverGap/DeclaredSurfaceIncomplete",
+      "matched": true,
+      "name": "fresh-receiver-missing-independent-issuer",
+      "result": "ReceiverGap/DeclaredSurfaceIncomplete"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/SourcePinMismatch",
+      "matched": true,
+      "name": "source-pin-drift",
+      "result": "Refused/SourcePinMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/CandidateBlobMismatch",
+      "matched": true,
+      "name": "candidate-blob-drift",
+      "result": "Refused/CandidateBlobMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/CapabilityDeclarationMalformed",
+      "matched": true,
+      "name": "unknown-capability-declaration",
+      "result": "Refused/CapabilityDeclarationMalformed"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/CrossSurfaceAuthorityComposition",
+      "matched": true,
+      "name": "authorize-cross-surface-union",
+      "result": "Refused/CrossSurfaceAuthorityComposition"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/ReceiptScopeMismatch",
+      "matched": true,
+      "name": "promote-closure-transport-receipt",
+      "result": "Refused/ReceiptScopeMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/ReceiptScopeMismatch",
+      "matched": true,
+      "name": "promote-inquiry-save-receipt",
+      "result": "Refused/ReceiptScopeMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/VersionScopeMismatch",
+      "matched": true,
+      "name": "promote-data-machine-profile-version",
+      "result": "Refused/VersionScopeMismatch"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/PrematureTargetVersionRegistration",
+      "matched": true,
+      "name": "premature-target-registration",
+      "result": "Refused/PrematureTargetVersionRegistration"
+    },
+    {
+      "base_projection_equal_to_primary": true,
+      "expected": "Refused/PrematureFiller",
+      "matched": true,
+      "name": "premature-filler",
+      "result": "Refused/PrematureFiller"
+    }
+  ],
+  "claim": "None of the six declared source-pinned native Adva surfaces provides the complete ten-capability target-version genesis receiver; even their diagnostic unauthorized capability union still lacks the exact payload intake, origin validation, independent issuer, complete genesis receipt and target-version registration capabilities.",
+  "claim_boundary": "This is exhaustive only over six declared surfaces and three frozen discovery routes. It is not a whole-repository absence theorem, and domain-specific native transitions are retained as positive precedents rather than silently composed.",
+  "comparison": {
+    "base_projection_collisions_beyond_primary": 10,
+    "candidate_name_inventory_bytes": 249,
+    "claim_boundary": "No general expressivity, minimality, performance or repository-completeness theorem is claimed.",
+    "finite_distinction": "candidate names alone do not retain exact source pins, supported and missing capabilities, scope boundaries, closest precedents, union residual or the prohibition on authority composition",
+    "formation_byte_delta": 5816,
+    "typed_intake_frontier_bytes": 6065
+  },
+  "cost": {
+    "case_validation_ns": 33956,
+    "cases": 13,
+    "constructed_nodes": 75,
+    "fresh_reuse_ns": 25430,
+    "implementation_correction_replays": 0,
+    "matrix_formation_and_audit_ns": 60015,
+    "predecessor_verification_ns": 1558296,
+    "repository_query_latency_measurement": "unavailable from connector; exact routes and returned source pins are retained",
+    "routes": 3,
+    "ru_maxrss_kib_before_serialization": 10240,
+    "serialization_ns": 968065,
+    "serialized_bytes": 15722,
+    "source_pin_validation_ns": 5989,
+    "source_records": 14,
+    "whole_run_before_serialization_ns": 2182227
+  },
+  "dependency_state": {
+    "draft_pr": 235,
+    "main_commit": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+    "predecessor_head": "6e23e19c183dc866632986845f274d7e52f3fe01",
+    "source_pins": {
+      "AGENTS.md": "f7aecb031b7c581738bf992b4cfa9a9e69b0d19d",
+      "docs/RESEARCH_ENGINEERING_AGENDA.md": "b2fc820b82a7e29e2fc7ab1e3efae9798120826e",
+      "docs/claims.toml": "d60c1a775a696b70f509a0018cf76085aa3e5b64",
+      "docs/research/0090-prefix-frontier-closure-calibration-plan.md": "f646cdcf10bf7d0449d91c11a65eeba43bc751e2",
+      "docs/research/0092-generative-distributivity-venture-calibration-plan.md": "8329d057752e49c8794d54659f048848a64e8241",
+      "docs/research/0123-arithmetic-universality-and-hypothesized-truth.md": "895458ede946b9158ee90c1795c8cb8fe9d0394c",
+      "experiments/to24_genesis_stamped_target_successor_20261129/README.md": "8a76a85ff12ed39075c8be443b33d124d5e918ec",
+      "experiments/to24_genesis_stamped_target_successor_20261129/outcome.json": "2e2fae5cf2a5c218a135a488dbaf732eeadd04b3"
+    }
+  },
+  "fresh_reuse": {
+    "complete_fixture": {
+      "candidate_id": "fixture-complete-native-genesis-receiver",
+      "coverage_count": 10,
+      "missing": [],
+      "required_count": 10,
+      "result": "ReceiverShapeComplete/FixtureOnly",
+      "scope": "fixture-only non-Adva receiver shape",
+      "supported": [
+        "native_rust_boundary",
+        "parent_digest_binding",
+        "successor_ordinal_binding",
+        "deterministic_successor_digest",
+        "complete_genesis_payload_intake",
+        "authority_origin_validation",
+        "independent_target_authority_issuer",
+        "genesis_receipt_binding_parent_successor_payload_origin",
+        "immutable_parent_retention",
+        "target_version_registration"
+      ]
+    },
+    "missing_issuer_fixture": {
+      "candidate_id": "fixture-fresh-receiver-without-independent-issuer",
+      "coverage_count": 9,
+      "missing": [
+        "independent_target_authority_issuer"
+      ],
+      "required_count": 10,
+      "result": "ReceiverGap/DeclaredSurfaceIncomplete",
+      "scope": "fixture-only non-Adva receiver shape",
+      "supported": [
+        "native_rust_boundary",
+        "parent_digest_binding",
+        "successor_ordinal_binding",
+        "deterministic_successor_digest",
+        "complete_genesis_payload_intake",
+        "authority_origin_validation",
+        "genesis_receipt_binding_parent_successor_payload_origin",
+        "immutable_parent_retention",
+        "target_version_registration"
+      ]
+    }
+  },
+  "frontier": {
+    "candidate_records": [
+      {
+        "candidate_id": "inquiry-frontier-transition-v0",
+        "coverage_count": 5,
+        "missing": [
+          "complete_genesis_payload_intake",
+          "authority_origin_validation",
+          "independent_target_authority_issuer",
+          "genesis_receipt_binding_parent_successor_payload_origin",
+          "target_version_registration"
+        ],
+        "required_count": 10,
+        "result": "ReceiverGap/DeclaredSurfaceIncomplete",
+        "scope": "domain-specific inquiry frontier and hypothesis vocabulary transition",
+        "supported": [
+          "native_rust_boundary",
+          "parent_digest_binding",
+          "successor_ordinal_binding",
+          "deterministic_successor_digest",
+          "immutable_parent_retention"
+        ]
+      },
+      {
+        "candidate_id": "problem-value-transition-v0",
+        "coverage_count": 5,
+        "missing": [
+          "complete_genesis_payload_intake",
+          "authority_origin_validation",
+          "independent_target_authority_issuer",
+          "genesis_receipt_binding_parent_successor_payload_origin",
+          "target_version_registration"
+        ],
+        "required_count": 10,
+        "result": "ReceiverGap/DeclaredSurfaceIncomplete",
+        "scope": "domain-specific finite problem/value frontier and admitted-candidate transition",
+        "supported": [
+          "native_rust_boundary",
+          "parent_digest_binding",
+          "successor_ordinal_binding",
+          "deterministic_successor_digest",
+          "immutable_parent_retention"
+        ]
+      },
+      {
+        "candidate_id": "hypothesis-formation-transition-v0",
+        "coverage_count": 5,
+        "missing": [
+          "complete_genesis_payload_intake",
+          "authority_origin_validation",
+          "independent_target_authority_issuer",
+          "genesis_receipt_binding_parent_successor_payload_origin",
+          "target_version_registration"
+        ],
+        "required_count": 10,
+        "result": "ReceiverGap/DeclaredSurfaceIncomplete",
+        "scope": "domain-specific six-crossing hypothesis-formation frontier",
+        "supported": [
+          "native_rust_boundary",
+          "parent_digest_binding",
+          "successor_ordinal_binding",
+          "deterministic_successor_digest",
+          "immutable_parent_retention"
+        ]
+      },
+      {
+        "candidate_id": "closure-transport-transition-v0",
+        "coverage_count": 3,
+        "missing": [
+          "parent_digest_binding",
+          "successor_ordinal_binding",
+          "complete_genesis_payload_intake",
+          "authority_origin_validation",
+          "independent_target_authority_issuer",
+          "genesis_receipt_binding_parent_successor_payload_origin",
+          "target_version_registration"
+        ],
+        "required_count": 10,
+        "result": "ReceiverGap/DeclaredSurfaceIncomplete",
+        "scope": "polynomial-closure certificate transport; its receipt does not bind target-authority origin",
+        "supported": [
+          "native_rust_boundary",
+          "deterministic_successor_digest",
+          "immutable_parent_retention"
+        ]
+      },
+      {
+        "candidate_id": "data-machine-v2-profile",
+        "coverage_count": 3,
+        "missing": [
+          "parent_digest_binding",
+          "successor_ordinal_binding",
+          "complete_genesis_payload_intake",
+          "authority_origin_validation",
+          "independent_target_authority_issuer",
+          "genesis_receipt_binding_parent_successor_payload_origin",
+          "target_version_registration"
+        ],
+        "required_count": 10,
+        "result": "ReceiverGap/DeclaredSurfaceIncomplete",
+        "scope": "separately versioned bounded data-machine capacity profile; no parent target or origin input",
+        "supported": [
+          "native_rust_boundary",
+          "deterministic_successor_digest",
+          "immutable_parent_retention"
+        ]
+      },
+      {
+        "candidate_id": "adva-document-persistence-v0",
+        "coverage_count": 3,
+        "missing": [
+          "parent_digest_binding",
+          "successor_ordinal_binding",
+          "complete_genesis_payload_intake",
+          "authority_origin_validation",
+          "independent_target_authority_issuer",
+          "genesis_receipt_binding_parent_successor_payload_origin",
+          "target_version_registration"
+        ],
+        "required_count": 10,
+        "result": "ReceiverGap/DeclaredSurfaceIncomplete",
+        "scope": "versioned neutral research-document persistence, not target-version creation",
+        "supported": [
+          "native_rust_boundary",
+          "deterministic_successor_digest",
+          "immutable_parent_retention"
+        ]
+      }
+    ],
+    "closest_domain_specific_precedents": [
+      "inquiry-frontier-transition-v0",
+      "problem-value-transition-v0",
+      "hypothesis-formation-transition-v0"
+    ],
+    "declared_union": {
+      "authorized_composition": false,
+      "missing": [
+        "complete_genesis_payload_intake",
+        "authority_origin_validation",
+        "independent_target_authority_issuer",
+        "genesis_receipt_binding_parent_successor_payload_origin",
+        "target_version_registration"
+      ],
+      "result": "ReceiverGap/DeclaredUnionStillIncomplete",
+      "supported": [
+        "native_rust_boundary",
+        "parent_digest_binding",
+        "successor_ordinal_binding",
+        "deterministic_successor_digest",
+        "immutable_parent_retention"
+      ]
+    },
+    "noncomposition_rule": "DomainSpecificNativePrecedentsDoNotComposeIntoTargetAuthority",
+    "parent_target_digest": "114c136690b27063a8e7b3da111e699b8fe437cac488122079110d9bd54a275c",
+    "proposed_successor_target_digest": "0dfab6394036aedce6f9c36712aa0f0df459ee5d1222d552f2a55a1957038815",
+    "required_capabilities": [
+      "native_rust_boundary",
+      "parent_digest_binding",
+      "successor_ordinal_binding",
+      "deterministic_successor_digest",
+      "complete_genesis_payload_intake",
+      "authority_origin_validation",
+      "independent_target_authority_issuer",
+      "genesis_receipt_binding_parent_successor_payload_origin",
+      "immutable_parent_retention",
+      "target_version_registration"
+    ],
+    "schema": "adva.research.native-genesis-intake-frontier.v0",
+    "status": "ReceiverGap/NoDeclaredSurfaceComplete"
+  },
+  "proposed_word": {
+    "applicability": "the six declared Rust surfaces, three discovery routes, exact Git blobs and frozen ten-capability profile only",
+    "counterexample": "a generic transition, save receipt, closure-transport receipt or data-machine version marker does not by itself validate authority origin or register a target version",
+    "expansion": "verify predecessor and pins; check every candidate-supported subset; subtract it from the ordered profile; compute but do not authorize the union; preserve scope evidence and refusals; replay complete and issuer-missing fresh fixtures",
+    "input": "one external successor coordinate, an ordered receiver-capability profile, exact source-pinned native candidate surfaces and a non-composition rule",
+    "output_relation": "ReceiverShapeComplete for a fixture-only complete shape, ReceiverGap with an ordered residual, or a scope-specific refusal",
+    "replay": "timeout 30s python3 run.py",
+    "residual": "no complete native intake, authority-origin validator, independent target-authority issuer, complete genesis receipt or target-version registration was found in the declared surfaces; no native target, admission, discharge, equality, higher cell, filler, Research 0090 coverage, Research 0092 promotion or Research 0123 evidence follows",
+    "role": "retain the exact ordered native capabilities still missing between an external genesis-stamped successor and a target-version receiver without composing domain-specific precedents into authority",
+    "state": "Proposed",
+    "witness": "six per-candidate residuals, the five-capability declared-union residual, closest domain-specific precedents, thirteen matched cases and two fresh fixture evaluations",
+    "word": "native genesis intake frontier"
+  },
+  "schema": "adva.research.native-genesis-intake-frontier.outcome.v0",
+  "status": "PassedBoundedNativeGenesisIntakeFrontier"
+}

@@ -5,10 +5,16 @@ import hashlib
 import json
 from pathlib import Path
 import tarfile
+import sys
 from checker import receive_compilation
 from language import decode_target, encode_source, seed_compile, canonical
 from reference import Budget, receive, source_execute
 from runtime import ROOT, HERE, profile, sha
+
+sys.path.insert(0, str(ROOT))
+from experiments.evidence_profile_succession_20261214.check import (
+    verify_historical_profile,
+)
 
 EVIDENCE=HERE/'evidence/attempt-2'
 
@@ -37,7 +43,13 @@ def bound_sources():
     for row in execution['processes']:
         assert row['exit_code']==0 and not row['timed_out']
         assert sha(EVIDENCE/row['archive']['path'])==row['archive']['sha256']
-    assert json.loads((EVIDENCE/'results.json').read_text())['profile']==profile()
+    recorded=json.loads((EVIDENCE/'results.json').read_text())['profile']
+    verify_historical_profile(
+        1,
+        (EVIDENCE/'sources/crates/adva-witness/src/data_machine_v1.rs').read_bytes(),
+        (EVIDENCE/'sources/Cargo.lock').read_bytes(),
+        recorded,
+    )
 
 
 def stages_and_correspondence():
@@ -90,8 +102,9 @@ def lineage_and_mutations():
     assert prefix['state']['spent']==17 and prefix['status']=='Suspended'
     assert resumed['trace']==whole['trace'] and resumed['state']==whole['state']
     assert resumed['fuel']==prefix['fuel']==whole['fuel']==200000
+    recorded=json.loads((EVIDENCE/'results.json').read_text())['profile']
     receive(prefix,json.loads(files['prefix.program.adva']),json.loads(files['prefix.input.json']),
-            200000,profile(),Budget())
+            200000,recorded,Budget())
     for name in ('changed-fuel','changed-input','changed-trace','static-type'):
         assert name+'.run.adva' not in files
         assert files[name+'.stderr.txt']

@@ -1,0 +1,14 @@
+{
+  "schema": "adva.research.challenge-occurrence-resolution.contract.v0",
+  "date": "2026-12-25",
+  "question": "Can a checked resolution remove exactly one challenge, even if another pending challenge has the same scope and expected verdict?",
+  "parent_commit": "e579a489ab39e1138ff549b49541975ef62470fe",
+  "parent_evidence_sha256": "7579188960cd1a888ba648637b86dddf5c9302312304528942494c487f02cb40",
+  "objects": "Three synthetic declarations, one ordered prefix of distinct declared occurrences followed by candidate receipts, and residuals per occurrence; the prior archived scope names are reused without rerunning previous experiments.",
+  "types": "Ordered role pairs and finite key-membership queries are distinct tagged observations; case scope is not occurrence identity. Occurrence IDs are local labels; each receipt binds the target, scope, observation and computed verdict. Events, refused attempts, and resolved occurrences stay in the log.",
+  "arithmetic_domain": "Finite strings, sequence indices, membership and exact equality. Additive zero, multiplicative unit, inversion, and noncommutative arithmetic are outside this model.",
+  "candidate_grammar": "Only open declared occurrences, or submit a receipt for a declared occurrence. No automatic resolution from an agreement and no external effect.",
+  "quantifier": "Exactly ten ordered fixtures in fixtures.json. No search beyond them.",
+  "evaluation": "Match exact receipt reasons, pending and resolved order, and both scope decisions; compare with a weakened receiver that matches only scope and verdict on identical fixtures; include fresh extraction-scope reuse and two still-open role occurrences with the same verdict.",
+  "budget": {"routes": 1, "seconds": 30, "candidate_limit": 10, "correction_replays": 1, "native_calls": 0}
+}

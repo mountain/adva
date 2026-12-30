@@ -1,0 +1,76 @@
+{
+  "actual": {
+    "consumer": "adva-external-genesis-bridge-candidate",
+    "consumer_member_requested": true,
+    "consumer_nested_workspace_root": false,
+    "culprit": "adva-issuer-deferred-genesis-intake-candidate",
+    "dependency": "adva-issuer-deferred-genesis-intake-candidate",
+    "dependency_nested_workspace_root": true,
+    "does_not_establish": [
+      "cargo_metadata_success",
+      "workspace_membership_success",
+      "root_workspace_tests",
+      "module_export",
+      "native_call",
+      "registry_insertion"
+    ],
+    "required_next_coordinates": [
+      "dependency_workspace_boundary"
+    ],
+    "status": "WorkspaceMembershipClosureObstruction/DependencyWorkspaceRoot"
+  },
+  "comparison": {
+    "claim": "finite diagnostic distinction only",
+    "exit_code_only_bytes": 32,
+    "explicit_obstruction_bytes": 225,
+    "formation_delta_bytes": 193
+  },
+  "cost": {
+    "classified_cases": 3,
+    "correction_replays": 0,
+    "formation_and_validation_ns": 869949,
+    "peak_rss_kib": 10752,
+    "search_candidates": 0,
+    "serialization_ns": 232029
+  },
+  "fresh_reuse": {
+    "consumer": "fresh-consumer",
+    "consumer_member_requested": true,
+    "consumer_nested_workspace_root": false,
+    "culprit": "fresh-dependency",
+    "dependency": "fresh-dependency",
+    "dependency_nested_workspace_root": true,
+    "does_not_establish": [
+      "cargo_metadata_success",
+      "workspace_membership_success",
+      "root_workspace_tests",
+      "module_export",
+      "native_call",
+      "registry_insertion"
+    ],
+    "required_next_coordinates": [
+      "dependency_workspace_boundary"
+    ],
+    "status": "WorkspaceMembershipClosureObstruction/DependencyWorkspaceRoot"
+  },
+  "non_obstruction_control": {
+    "consumer": "fresh-consumer",
+    "consumer_member_requested": true,
+    "consumer_nested_workspace_root": false,
+    "culprit": null,
+    "dependency": "flat-dependency",
+    "dependency_nested_workspace_root": false,
+    "does_not_establish": [
+      "cargo_metadata_success",
+      "workspace_membership_success",
+      "root_workspace_tests",
+      "module_export",
+      "native_call",
+      "registry_insertion"
+    ],
+    "required_next_coordinates": [],
+    "status": "StructurallyAtomic/NoNestedWorkspaceRootObserved"
+  },
+  "schema": "adva.research.workspace-membership-closure-obstruction.v0",
+  "status": "PassedBoundedClosureObstructionAudit"
+}

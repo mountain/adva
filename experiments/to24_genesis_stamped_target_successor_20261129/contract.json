@@ -1,0 +1,43 @@
+{
+  "schema": "adva.research.genesis-stamped-target-successor.contract.v0",
+  "question": "Can a bounded external contract distinguish keeping the current A3 target immutable from creating a new target version whose creation bytes carry an authority-origin stamp, while refusing same-digest retrofit, receipt transplant and borrowed authority?",
+  "objects": [
+    "one exact current A3 parent digest",
+    "one proposed authority-origin envelope",
+    "one immutable-parent branch record",
+    "one proposed successor payload and genesis receipt",
+    "one fresh synthetic-parent reuse",
+    "eighteen declared cases"
+  ],
+  "types": {
+    "base_projection": "a parent target digest and proposed owner id without a branch or genesis witness",
+    "immutable_branch": "an explicit decision to retain the parent bytes and keep the owner envelope external",
+    "successor_payload": "canonical external bytes containing parent digest, ordinal, owner identity, authority-origin envelope digest, constitutive rule and non-retroactivity guard",
+    "genesis_receipt": "a deterministic external record binding the parent, successor digest and complete successor payload digest",
+    "result": "FrozenParent | ProposedSuccessor | Refused"
+  },
+  "quantifier": "both real decision branches, one fresh reuse and eighteen frozen cases",
+  "arithmetic_domain": "canonical finite JSON, SHA-256 byte digests, exact ordered field sets, natural-number successor ordinals and Boolean guards",
+  "candidate_grammar": [
+    "untyped parent-owner projection",
+    "genesis-stamped target successor"
+  ],
+  "evaluation": [
+    "verify predecessor implementation, input and outcome digests",
+    "verify source and dependency pins",
+    "retain the current target digest unchanged on the immutable branch",
+    "derive a distinct external successor digest from complete canonical creation bytes",
+    "bind parent, successor, owner-origin and payload digests in one genesis receipt",
+    "reuse the constructor on a fresh synthetic parent",
+    "refuse same-digest authority retrofit, missing or changed parent, origin mismatch, receipt transplant, implicit mutation, borrowed authority and premature native or filler claims",
+    "construct no native Adva target successor, admitted constructor, equality, higher cell or filler"
+  ],
+  "budget": {
+    "routes": 3,
+    "max_wall_seconds": 30,
+    "max_candidates_or_nodes": 100000,
+    "planned_constructed_nodes": 60,
+    "max_cases": 18,
+    "implementation_correction_replays": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-30",
+  "question": "Can an external receiver abstain on two matching 0118 receipt addresses without raw evidence and resume the exact coefficient question when that evidence arrives?",
+  "archive_path": "programs/bootstrap-0/closure-transport-1.adva",
+  "archive_commit": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+  "archive_sha256": "fbfebf7e37e6d6fc689ef601757d2455005afb8a7776a1fff794a309d444d5fc",
+  "audit_path": "experiments/transport_receipt_overlap_20261229/run.py",
+  "audit_sha256": "f3ce830d1d0ecd7ccdce5438edf5c338636c165856b843343b30b4737164ae14",
+  "objects_and_types": "Two detached exact receipt records with path/side selectors, one coefficient query, optional exact archive bytes. Return a missing-evidence residual, a refusal, or a scoped coefficient observation; none grants closure.",
+  "grammar": "Match scope, occurrence and certificate reference. Without archive return the exact needed bytes and body paths, not a coefficient. With archive require pin and exact receipt correspondence, then reuse the prior external audit.",
+  "arithmetic_domain": "The inherited exact commutative integer fragment; coefficient reads only. No zero or unit residual decisions, inversion or noncommutative interpretation.",
+  "cases": [
+    {"id":"B","monomial":["a","x"],"left":["stage_one","target","stage_one"],"right":["stage_two","source","stage_one"]},
+    {"id":"C","monomial":["a","b","x"],"left":["stage_two","target","staged"],"right":["direct","target","direct"]}
+  ],
+  "quantifier": "Exactly six calls: B absent, B altered archive, B authentic, C absent, C authentic, and C altered receipt against authentic archive. B/C absent-to-authentic use the identical packet. No search or native replay.",
+  "criterion": "Absent calls expose no coefficient and retain the full query and artifact pin. Byte drift and receipt drift are distinct refusals; exact attachments check coefficient one and preserve the archived reopened state.",
+  "budget": {"routes":1,"calls":6,"wall_seconds":30,"corrections":1}
+}

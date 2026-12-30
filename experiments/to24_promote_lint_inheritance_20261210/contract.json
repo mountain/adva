@@ -1,0 +1,64 @@
+{
+  "schema": "adva.research.promote-lint-inheritance.contract.v0",
+  "frozen_at": "2026-12-10",
+  "question": "Does the selected promote workspace repair remain valid when both promoted packages explicitly inherit the root workspace lints, while preserving the existing 8 bridge and 14 candidate tests?",
+  "source": {
+    "main": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+    "branch_predecessor": "418f229fae7c1b8c96ce6cc5d0dc2fc46e899585",
+    "selected_route_evidence_sha256": "02f51ec83ac5b968cb68a7a8af451562129558502142aa2854aae59dd692fdcd",
+    "selected_patch_sha256": "e1714987021caa02e356cdc1a739ec2e860546d24a157309d91f408317156f04"
+  },
+  "objects": {
+    "root_manifest": "Cargo.toml",
+    "bridge_manifest": "experiments/to24_external_consumer_bridge_20261206/Cargo.toml",
+    "candidate_manifest": "experiments/to24_issuer_deferred_inert_intake_20261202/Cargo.toml",
+    "repair": "promote both packages to root members, remove both nested workspace markers, and add explicit workspace lint inheritance to both package manifests"
+  },
+  "types": {
+    "membership": "Cargo workspace package membership",
+    "lint_boundary": "manifest-level inheritance of workspace.lints",
+    "test_witness": "named Rust lib-test outcomes"
+  },
+  "quantifiers": {
+    "repair_variants": 1,
+    "metadata_runs": 1,
+    "bridge_test_runs": 1,
+    "candidate_test_runs": 1,
+    "expected_bridge_tests": 8,
+    "expected_candidate_tests": 14
+  },
+  "arithmetic_domain": "finite integer counts, nanosecond durations, byte lengths and SHA-256 digests; additive zero and multiplicative unit remain distinct and no quotient is formed",
+  "candidate_grammar": [
+    "insert bridge and candidate into root members",
+    "remove each terminal nested workspace marker",
+    "append [lints] workspace = true to each promoted package"
+  ],
+  "acceptance": [
+    "metadata exits zero and reports exactly seven root members",
+    "bridge and candidate are both root members",
+    "both package manifests explicitly inherit workspace lints",
+    "bridge lib test exits zero with 8 passed and 0 failed",
+    "candidate lib test exits zero with 14 passed and 0 failed",
+    "neither test emits the missing-lints-inheritance warning"
+  ],
+  "budget": {
+    "routes": 3,
+    "repair_variants": 1,
+    "candidate_nodes": 1,
+    "per_route_timeout_seconds": 30,
+    "maximum_candidates_or_nodes": 100000,
+    "workflow_timeout_minutes": 5,
+    "maximum_correction_replays": 1,
+    "artifact_bytes": 1048576
+  },
+  "non_goals": [
+    "full workspace test replay",
+    "new vocabulary promotion",
+    "native issuer or registry authority",
+    "Research 0090 coverage",
+    "Research 0092 promotion",
+    "arithmetic universality",
+    "hypothesized arithmetic truth",
+    "M6 filler"
+  ]
+}

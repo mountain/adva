@@ -1,0 +1,73 @@
+{
+  "comparison": {
+    "bare_projection_bytes": 44,
+    "claim": "finite workspace-membership and test distinction only",
+    "typed_projection_bytes": 678
+  },
+  "cost": {
+    "candidate_nodes": 1,
+    "correction_replays": 0,
+    "formation_ns": 422997,
+    "peak_rss_kib": 1081448,
+    "repair_variants": 1,
+    "serialization_ns": 32902
+  },
+  "manifest_sha256": {
+    "bridge_after": "38c42183fa8d2bb0bf1f31e1b830e6d13dc0ca1e9340a38683e8fe80b19335f8",
+    "bridge_before": "dfff922b36d8f37eccbd46fdf2d78fcbdeaa699f2e59b511d12314cdd550c1b9",
+    "dependency_after": "8ccc0b2c63a2b09ba07608e37063310a391e5dda85970d356580fec92415b667",
+    "dependency_before": "31514d543ec93f3c56e85cc40a4baa723027806e014b5ce6539ba35ca3c91f42",
+    "root_after": "b5c3e2502824e6749f9c9dacedb6ebae200eabcff680817b2ab6fa5013cf6ca0",
+    "root_before": "1c3753b86bb0e7be491ae33ad7a5a895f443da9a0c33850a6794ec9d648fd10c"
+  },
+  "membership": {
+    "bridge_member": true,
+    "dependency_member": false,
+    "package_count": 6,
+    "parse_error": null,
+    "workspace_root_ok": true
+  },
+  "metadata": {
+    "exact_command": "timeout 30s cargo metadata --no-deps --format-version 1",
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 24102,
+    "stdout_sha256": "c0a824e9c10df2c075f6aa75a049f606f26b5798bfe7f568384267b1046cef69",
+    "wall_ns": 118926405
+  },
+  "repair": "exclude",
+  "residual": [
+    "retained manifest repair",
+    "adva-witness Cargo dependency",
+    "module export",
+    "consumer import",
+    "native call",
+    "native integration test",
+    "registry insertion",
+    "issuer",
+    "Research 0090 coverage",
+    "Research 0092 promotion",
+    "arithmetic universality",
+    "hypothesized arithmetic truth",
+    "M6 filler"
+  ],
+  "schema": "adva.research.excluded-dependency-bridge-test.outcome.v0",
+  "source_commit": "PINNED_BY_WORKFLOW",
+  "status": "ExcludeBridgeTestsPassed/DependencyOutsideRootMembership",
+  "test": {
+    "exact_command": "timeout 30s cargo test --manifest-path experiments/to24_external_consumer_bridge_20261206/Cargo.toml -- --nocapture",
+    "exit_code": 0,
+    "failed_total": 0,
+    "passed_total": 8,
+    "result_lines": [
+      {"failed": 0, "ignored": 0, "passed": 8},
+      {"failed": 0, "ignored": 0, "passed": 0}
+    ],
+    "stderr_bytes": 4225,
+    "stderr_sha256": "910722f6614d586b9244ccdbdc7f0cee36276bd7b6d35947a0db3c109f8b53d9",
+    "stdout_bytes": 723,
+    "stdout_sha256": "2bdde44525464dfb576bcf95fe057c589a899e6e2a3964f15427ae16e7f89163",
+    "wall_ns": 22611067247
+  }
+}

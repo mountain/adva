@@ -1,0 +1,36 @@
+{
+  "schema": "adva.research.profile-split-receiving-pair.v0",
+  "date": "2026-12-16",
+  "status": "Proposed/ValidationPending",
+  "problem": {
+    "question": "Can a historical checkpoint witness and the current Rust authority's profile-context refusal be retained as one typed pair without identifying the profiles or weakening native reception?",
+    "objects": ["bounded_self_compiler self-c1 checkpoint", "bounded_self_compiler self-c2 checkpoint", "historical data-machine v1 profile", "live data-machine v1 profile"],
+    "types": "Historical execution witness and live native refusal are distinct judgments joined only by an exact common non-profile context.",
+    "quantifiers": "Exactly two retained attempt-2 checkpoints; self-c1 forms the primary instance and self-c2 is one fresh reuse.",
+    "arithmetic_domain": "SHA-256 over canonical JSON/bytes plus the existing BLAKE3 profile identifiers; no arithmetic-universality judgment.",
+    "candidate_grammar": "profile-split receiving pair",
+    "success": "Program, input and fuel agree exactly; historical and live profiles differ; current Rust exits 2 with checkpoint context mismatch and no output; both pair records serialize and the second reuses the same relation boundary.",
+    "refusal": "Refuse equal profiles, any non-profile context drift, another exit/reason, creation of a live report, missing digest/binary provenance, or promotion of either half to live acceptance/equivalence.",
+    "residual": "No native receiver for historical-profile checkpoints is constructed; the pair records a boundary rather than crossing it."
+  },
+  "budget": {
+    "substantive_routes": 1,
+    "native_calls": 2,
+    "seconds_per_native_call": 30,
+    "candidates_per_route": 100000,
+    "search_candidates": 0,
+    "implementation_correction_replays": 0
+  },
+  "claim_boundary": {
+    "new_word_status": "Proposed",
+    "historical_evidence_rewritten": false,
+    "rust_semantics_changed": false,
+    "cross_profile_semantic_equivalence_claimed": false,
+    "historical_native_receiver_constructed": false,
+    "research_0090_global_coverage_discharged": false,
+    "research_0092_promoted": false,
+    "arithmetic_universality_supported": false,
+    "hypothesized_arithmetic_truth_supported": false,
+    "m6_filler_constructed": false
+  }
+}

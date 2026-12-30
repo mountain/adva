@@ -1,0 +1,40 @@
+{
+  "schema": "adva.research.evidence-profile-succession.ci-residual.v0",
+  "date": "2026-12-15",
+  "status": "Unknown/CheckpointContextMismatch",
+  "commit": "74a6170fe329f227bbebfaddb9e794cc3d51f1d1",
+  "workflow": {
+    "run_id": 49560947987,
+    "url": "https://github.com/mountain/adva/actions/runs/49560947987",
+    "conclusion": "failure"
+  },
+  "successful_jobs": [
+    "rust",
+    "python (3.11)",
+    "python (3.13)"
+  ],
+  "python_3_12": {
+    "job_id": 152600175873,
+    "full_pytest_step": "success",
+    "continuation_crosscheck": "success",
+    "frozen_third_instance_continuations": "success",
+    "frozen_observer_identity_collision": "success",
+    "failed_step": "Re-receive the frozen structured self compiler",
+    "command": "timeout 180s python experiments/bounded_self_compiler/native_receive.py",
+    "exit_code": 1,
+    "residual": "self-c1-receiving returned no report because the Rust authority refused the replay with 'adva: checkpoint context mismatch'."
+  },
+  "interpretation": {
+    "profile_receipt_correction_received": true,
+    "frozen_self_compiler_reception_closed": false,
+    "implementation_correction_replays_used": 1,
+    "further_implementation_correction_permitted_this_run": false,
+    "new_word_formed": false,
+    "research_0090_global_coverage_discharged": false,
+    "research_0092_promoted": false,
+    "arithmetic_universality_supported": false,
+    "hypothesized_arithmetic_truth_supported": false,
+    "m6_filler_constructed": false
+  },
+  "next_minimum_step": "In a later run, compare the self-c1 receiving checkpoint context fields against the current exact live profile inputs before deciding whether the retained checkpoint needs a historical-context receiver or whether the refusal is the intended terminal boundary."
+}
