@@ -1,0 +1,17 @@
+{
+  "schema": "external.0121-name-shard-audit.v1",
+  "base": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+  "question": "Where does the negative name shard lose its candidates: exact line sums, the four-fresh-XOR gate bound, or orbit size sixteen?",
+  "level": "external finite computation; refine the input and refusal boundary of search, not native word formation",
+  "source": "Research 0121 and ADR 0031; identical bit convention, original ordinal and ordered outputs, no import of native identities",
+  "domain": "Four ordered distinct nonzero masks over F2^4, no offsets; values and line sums in Z. Input x=4*r+c, bit j is parity(x & mask[j]), cell=1+binary value.",
+  "quantifiers": "All ordered distinct four-mask tuples in increasing lexicographic order; ordinal among invertible tuples only, zero-based modulo 6. Report all residues, with residue 4 the distinguished question.",
+  "grammar": "Inputs 1,2,4,8 with free fanout. Each gate uses two distinct available masks, creates their XOR as a fresh mask. At least four gates when all four outputs are non-inputs. Check a four-gate witness, or give an output-only saturation obstruction at this budget. Do not infer shortest lengths above four.",
+  "primary_lines": [[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]],
+  "reuse": "Same rows/columns, replace both ordinary diagonals by [1,6,11,12]. Same finite grammar and direct-sum acceptance. No orbit condition on this reuse boundary.",
+  "controls": "Malformed line [0,1,2,4] must refuse an affine guard; identity mask tuple on primary lines must fail with a concrete line residual.",
+  "route": "One exact audit: direct value enumeration as independent comparator for the affine line guard, plus replay of short circuits and raw rotation/reflection/complement orbit on primary survivors.",
+  "acceptance": "Exact equality of full ordered result lists between direct and guard routes (primary and reuse); independently check ranked ordinals against direct enumeration; positive gates replay, negative saturation gives residual output mask set; compare counts to retained negative shard where applicable.",
+  "protected": "A line sum of 34 has integer additive residual zero. Normality follows from bijection; no native characteristic-polynomial certificate or multiplicative unit test is produced. Neither equal values nor a finite orbit authorize M6, identities or changes to original history.",
+  "limits": "One run, at most 80000 tuple/row-attempt and gate-pair nodes including comparator, reuse, ranks and controls. 20 seconds supervisor total, 256 MiB address space, 128 KiB file output. At most one implementation correction if necessary; timeout/incomplete comparison is Unknown. Overall research about 20 minutes including preservation."
+}
