@@ -1,0 +1,18 @@
+{
+  "schema": "external.0121-one-auxiliary-continuation.v1",
+  "main": "6930599aa6132cdc5ec7165e0d1c8d8d09f3dee9",
+  "parent": "fb7d4c9cd559859ede23e1b28bdb266c931587c2",
+  "question": "Can one charged non-output XOR gate give a shortest construction of 7630 while keeping the recorded failed four-gate attempt's actual three-gate prefix? Which auxiliary masks work? Can the same descriptor be applied to a distinct retained candidate?",
+  "domain": "F2^4 linear forms encoded as masks 1..15; ordered target rows are distinct non-inputs. Integers only for indices and gate counts.",
+  "inputs": [1,2,4,8],
+  "fixtures": [
+    {"role":"primary","ordinal":7630,"target":[6,11,7,14],"prefix":[[2,4,6],[1,6,7],[6,8,14]],"four_gate_residual":[11]},
+    {"role":"fresh_reuse","ordinal":7822,"target":[6,13,7,14],"prefix":[[2,4,6],[1,6,7],[6,8,14]],"four_gate_residual":[13]}
+  ],
+  "quantifier": "For each fixture and each mask h in 1..15 outside inputs and target, classify realizability at five gates with exactly that one auxiliary mask, universally across this finite list. Do not extend to the other 22 candidates, offsets, other gates, erasure or another cost model.",
+  "grammar": "A gate uses two distinct available masks a<b and emits their fresh XOR. Inputs and persistent fanout are free; all gates including the single optional non-output gate are charged. For four gates the only new masks can be the four targets.",
+  "route": "A two-slot suffix enumeration after replaying the exact prefix, plus a from-scratch constrained reachability comparator. Both return all feasible auxiliary masks and a witness for each; they need not enumerate identical histories. Count the negative fixed point separately from positive construction and verify full traces via truth tables on all sixteen inputs.",
+  "acceptance": "Check target-only saturation of the original prefix; compare the complete feasible-mask sets for both methods on both fixtures. Replay all serialized traces, check five fresh results with a single named auxiliary, verify the prefix is unaltered for continuations. Replay missing-output rejection by dropping the final gate of a successful trace; refuse a reordered primary prefix that uses a mask before it is produced. A checked four-gate obstruction plus any checked five-gate trace proves exact minimum in this grammar.",
+  "protected": "The target row tuple and original line and orbit witnesses are unchanged; no new arithmetic value, native certificate, source identity, M6 filler or 0123 status. Prefix preservation means byte-equivalent gate triples in the same order, not identity of histories.",
+  "limits": "One round, one bounded experiment with comparator, at most 50000 counted gate-pair/state nodes and 20 seconds per attempt, earliest stop; 256 MiB address space and 96 KiB file output. At most one implementation correction; on partial output or disagreement retain Unknown. Overall research about 20 minutes including save."
+}
